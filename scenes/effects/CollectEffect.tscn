@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="GDScript" id="GDScript_col"]
+script/source = "extends Node2D
+
+func _ready() -> void:
+	var tween: Tween = create_tween()
+	scale = Vector2(0.5, 0.5)
+	modulate = Color(1.2, 1.2, 0.8, 1.0)
+	tween.tween_property(self, \"scale\", Vector2(1.8, 1.8), 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(self, \"modulate:a\", 0.0, 0.28)
+	tween.tween_callback(queue_free)
+
+func _draw() -> void:
+	draw_circle(Vector2.ZERO, 16.0, Color(1.0, 0.9, 0.2, 0.7))
+	draw_circle(Vector2.ZERO, 8.0, Color(1.0, 1.0, 1.0, 0.9))
+"
+
+[node name="CollectEffect" type="Node2D"]
+script = SubResource("GDScript_col")

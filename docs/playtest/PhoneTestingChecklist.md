@@ -1,0 +1,65 @@
+# Real Device Phone Testing Checklist
+## Crown Rush: Arena Showdown – Android QA Checklist
+
+**Tester Name:** ________________________  
+**Device Make & Model:** _________________  
+**Android OS Version:** __________________  
+**Display Size & Aspect Ratio:** _________  
+**Date Tested:** _________________________  
+
+---
+
+### Section 1: Installation & Launch
+- [ ] APK installs successfully without parse errors or missing permission alerts.
+- [ ] Game boots into Landscape orientation automatically.
+- [ ] Boot splash displays cleanly without letterboxing distortion.
+- [ ] Title Screen music starts smoothly without audio pops or clipping.
+- [ ] Tap to Play button responds instantaneously.
+
+---
+
+### Section 2: UI & Multi-Resolution Display
+- [ ] HUD elements (Health Bar, Crown Count, Timer, Pause) remain fully within safe screen boundaries.
+- [ ] Notch / Camera Cutout does not obscure buttons or critical gameplay info.
+- [ ] Text labels remain crisp and readable across different screen densities.
+- [ ] Level Select scroll container scrolls smoothly without touch conflict.
+- [ ] Back buttons on all menus return correctly to the previous screen.
+
+---
+
+### Section 3: Touch Controls & Responsiveness
+- [ ] Virtual analog stick tracks thumb movements accurately without sticking.
+- [ ] Virtual stick deadzone prevents unintended drifting when thumb is at rest.
+- [ ] Multi-touch support: Player can steer with left thumb while simultaneously pressing Fire or Boost with right thumb.
+- [ ] Touch control opacity setting in Settings adjusts visibility properly.
+- [ ] Touch buttons provide immediate visual and audio feedback.
+
+---
+
+### Section 4: Gameplay & Performance
+- [ ] Game maintains stable 60 FPS during heavy combat with multiple AI vehicles.
+- [ ] Crowns collect reliably upon contact.
+- [ ] Vehicle scales up visibly as crown count increases.
+- [ ] Enemy vehicles drop collected crowns upon destruction.
+- [ ] Mystery boxes grant Nitro, Shield, and Rapid Fire as expected.
+- [ ] Moving laser hazard in Level 3 and rotating laser in Level 5 deal accurate contact damage.
+- [ ] 3-star calculation awards stars accurately based on remaining time.
+
+---
+
+### Section 5: Persistence & Save Resilience
+- [ ] Clearing Level 1 unlocks Level 2 immediately.
+- [ ] Locked levels remain disabled with visible lock icons.
+- [ ] Best stars and high scores display on level cards.
+- [ ] Sound settings (Music/SFX toggle and sliders) persist after force-closing the app (`Swipe away` in Android Recents).
+- [ ] Reopening the app confirms unlocked level state is preserved from `user://save.cfg`.
+
+---
+
+### Section 6: Local Wi-Fi Multiplayer (2 Devices)
+- [ ] Device 1 (Host) displays correct local IPv4 address.
+- [ ] Device 2 (Guest) enters IP address and connects within 2 seconds.
+- [ ] Both cars spawn in `OnlineArena.tscn` at designated host and guest spawn points.
+- [ ] Vehicle movement is synchronized smoothly between both screens.
+- [ ] Crown collection updates both players' HUD counters in real-time.
+- [ ] Disconnection test: Turning off Wi-Fi on one device triggers *"The other player has disconnected."* alert without freezing or crashing either phone.

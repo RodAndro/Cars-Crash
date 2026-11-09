@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="54" viewBox="0 0 96 54">
+  <defs>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <!-- Chunky Offroad Wheels -->
+  <rect x="12" y="1" width="20" height="9" rx="3" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <rect x="64" y="1" width="20" height="9" rx="3" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <rect x="12" y="44" width="20" height="9" rx="3" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <rect x="64" y="44" width="20" height="9" rx="3" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <!-- Roll Cage & Body -->
+  <path d="M 12 12 L 72 12 L 88 22 L 88 32 L 72 42 L 12 42 Z" fill="url(#greenGrad)" stroke="#14532d" stroke-width="2"/>
+  <!-- External Cage Lines -->
+  <line x1="28" y1="12" x2="68" y2="42" stroke="#0f172a" stroke-width="2"/>
+  <line x1="28" y1="42" x2="68" y2="12" stroke="#0f172a" stroke-width="2"/>
+  <!-- Cannon -->
+  <circle cx="48" cy="27" r="6" fill="#0f172a"/>
+  <rect x="48" y="24" width="16" height="6" rx="2" fill="#334155"/>
+</svg>

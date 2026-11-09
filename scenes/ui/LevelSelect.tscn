@@ -1,0 +1,444 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/LevelSelect.gd" id="1_lselect"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_star_filled.svg" id="2_sfill"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_star_empty.svg" id="3_sempty"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_lock.svg" id="4_lock"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.1, 0.14, 0.22, 0.95)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lselect")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.09, 0.16, 1)
+
+[node name="HeaderLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 24.0
+offset_right = 250.0
+offset_bottom = 64.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_font_sizes/font_size = 30
+text = "CAMPAIGN MISSIONS"
+horizontal_alignment = 1
+
+[node name="LevelCardsScroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -560.0
+offset_top = -240.0
+offset_right = 560.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+vertical_scroll_mode = 0
+
+[node name="LevelCardsContainer" type="HBoxContainer" parent="LevelCardsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="LevelCard1" type="Button" parent="LevelCardsScroll/LevelCardsContainer"]
+custom_minimum_size = Vector2(195, 160)
+layout_mode = 2
+text = "LEVEL 1\nTraining Arena"
+
+[node name="LockIcon" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard1"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_lock")
+expand_mode = 1
+
+[node name="StarsBox" type="HBoxContainer" parent="LevelCardsScroll/LevelCardsContainer/LevelCard1"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = -32.0
+offset_right = 48.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard1/StarsBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_sempty")
+expand_mode = 1
+
+[node name="Star2" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard1/StarsBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_sempty")
+expand_mode = 1
+
+[node name="Star3" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard1/StarsBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_sempty")
+expand_mode = 1
+
+[node name="LevelCard2" type="Button" parent="LevelCardsScroll/LevelCardsContainer"]
+custom_minimum_size = Vector2(195, 160)
+layout_mode = 2
+text = "LEVEL 2\nDesert Clash"
+
+[node name="LockIcon" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard2"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_lock")
+expand_mode = 1
+
+[node name="StarsBox" type="HBoxContainer" parent="LevelCardsScroll/LevelCardsContainer/LevelCard2"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = -32.0
+offset_right = 48.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard2/StarsBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_sempty")
+expand_mode = 1
+
+[node name="Star2" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard2/StarsBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_sempty")
+expand_mode = 1
+
+[node name="Star3" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard2/StarsBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_sempty")
+expand_mode = 1
+
+[node name="LevelCard3" type="Button" parent="LevelCardsScroll/LevelCardsContainer"]
+custom_minimum_size = Vector2(195, 160)
+layout_mode = 2
+text = "LEVEL 3\nNeon Streets"
+
+[node name="LockIcon" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard3"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_lock")
+expand_mode = 1
+
+[node name="StarsBox" type="HBoxContainer" parent="LevelCardsScroll/LevelCardsContainer/LevelCard3"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = -32.0
+offset_right = 48.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard3/StarsBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_sempty")
+expand_mode = 1
+
+[node name="Star2" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard3/StarsBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_sempty")
+expand_mode = 1
+
+[node name="Star3" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard3/StarsBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_sempty")
+expand_mode = 1
+
+[node name="LevelCard4" type="Button" parent="LevelCardsScroll/LevelCardsContainer"]
+custom_minimum_size = Vector2(195, 160)
+layout_mode = 2
+text = "LEVEL 4\nJunkyard"
+
+[node name="LockIcon" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard4"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_lock")
+expand_mode = 1
+
+[node name="StarsBox" type="HBoxContainer" parent="LevelCardsScroll/LevelCardsContainer/LevelCard4"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = -32.0
+offset_right = 48.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard4/StarsBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_sempty")
+expand_mode = 1
+
+[node name="Star2" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard4/StarsBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_sempty")
+expand_mode = 1
+
+[node name="Star3" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard4/StarsBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_sempty")
+expand_mode = 1
+
+[node name="LevelCard5" type="Button" parent="LevelCardsScroll/LevelCardsContainer"]
+custom_minimum_size = Vector2(195, 160)
+layout_mode = 2
+text = "LEVEL 5\nChampion"
+
+[node name="LockIcon" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard5"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_lock")
+expand_mode = 1
+
+[node name="StarsBox" type="HBoxContainer" parent="LevelCardsScroll/LevelCardsContainer/LevelCard5"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = -32.0
+offset_right = 48.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard5/StarsBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_sempty")
+expand_mode = 1
+
+[node name="Star2" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard5/StarsBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_sempty")
+expand_mode = 1
+
+[node name="Star3" type="TextureRect" parent="LevelCardsScroll/LevelCardsContainer/LevelCard5/StarsBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_sempty")
+expand_mode = 1
+
+[node name="InfoPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = -40.0
+offset_right = 440.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="InfoPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LevelTitle" type="Label" parent="InfoPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEVEL 1: Training Arena"
+
+[node name="LevelDesc" type="Label" parent="InfoPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+text = "Master basic controls, collect 5 crowns, and take down rival cars."
+autowrap_mode = 3
+
+[node name="StatsGrid" type="GridContainer" parent="InfoPanel/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 30
+theme_override_constants/v_separation = 6
+columns = 4
+
+[node name="GoalTitle" type="Label" parent="InfoPanel/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.6, 0.75, 1)
+text = "Crown Goal:"
+
+[node name="GoalValue" type="Label" parent="InfoPanel/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+text = "5 Crowns"
+
+[node name="TimeTitle" type="Label" parent="InfoPanel/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.6, 0.75, 1)
+text = "Time Limit:"
+
+[node name="TimeValue" type="Label" parent="InfoPanel/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "90 Seconds"
+
+[node name="EnemiesTitle" type="Label" parent="InfoPanel/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.6, 0.75, 1)
+text = "Rivals:"
+
+[node name="EnemiesValue" type="Label" parent="InfoPanel/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.4, 0.4, 1)
+text = "1 Vehicle"
+
+[node name="DiffTitle" type="Label" parent="InfoPanel/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.6, 0.75, 1)
+text = "Difficulty:"
+
+[node name="DiffValue" type="Label" parent="InfoPanel/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.9, 0.4, 1)
+text = "Easy"
+
+[node name="StartBattleButton" type="Button" parent="InfoPanel"]
+custom_minimum_size = Vector2(240, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 22
+text = "START BATTLE"
+
+[node name="BackButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -80.0
+offset_right = 160.0
+offset_bottom = -30.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 18
+text = "< BACK"

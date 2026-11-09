@@ -1,0 +1,227 @@
+extends Node
+
+## Crown Rush: Arena Showdown - GameState Autoload
+## Manages persistent player progression, level data, settings, and runtime match states.
+
+const SAVE_PATH: String = "user://save.cfg"
+
+# Level Configuration Database
+const LEVEL_CONFIGS: Dictionary = {
+	1: {
+		"name": "Training Arena",
+		"goal": 5,
+		"time_limit": 90.0,
+		"enemies": 1,
+		"difficulty": "Easy",
+		"description": "Master vehicle handling, collect 5 crowns, and take down your first rival!",
+		"scene": "res://scenes/levels/Level01.tscn"
+	},
+	2: {
+		"name": "Desert Clash",
+		"goal": 7,
+		"time_limit": 85.0,
+		"enemies": 2,
+		"difficulty": "Easy",
+		"description": "Dodge rocky obstacles and out-collect 2 aggressive desert combatants!",
+		"scene": "res://scenes/levels/Level02.tscn"
+	},
+	3: {
+		"name": "Neon Streets",
+		"goal": 8,
+		"time_limit": 80.0,
+		"enemies": 3,
+		"difficulty": "Medium",
+		"description": "Speed through neon avenues with 3 rivals and hazardous moving barriers!",
+		"scene": "res://scenes/levels/Level03.tscn"
+	},
+	4: {
+		"name": "Junkyard Battle",
+		"goal": 10,
+		"time_limit": 75.0,
+		"enemies": 3,
+		"difficulty": "Hard",
+		"description": "Navigate tight scrap corridors and survive hardened, fast-firing AI cars!",
+		"scene": "res://scenes/levels/Level04.tscn"
+	},
+	5: {
+		"name": "Champion Arena",
+		"goal": 12,
+		"time_limit": 70.0,
+		"enemies": 4,
+		"difficulty": "Very Hard",
+		"description": "Grand Championship! 4 elite vehicles and rotating hazard traps clash for ultimate glory!",
+		"scene": "res://scenes/levels/Level05.tscn"
+	}
+}
+
+# Persistent Progression Data
+var unlocked_level: int = 1
+var level_stars: Dictionary = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+var level_high_scores: Dictionary = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+
+# Persistent Settings
+var music_enabled: bool = true
+var sfx_enabled: bool = true
+var music_volume: float = 0.8
+var sfx_volume: float = 0.9
+var player_name: String = "Player 1"
+var touch_controls_opacity: float = 0.85
+
+# Active Match Session Context
+var current_level_index: int = 1
+var is_online_match: bool = false
+var last_result: Dictionary = {
+	"won": false,
+	"level": 1,
+	"crowns": 0,
+	"stars": 0,
+	"time_remaining": 0.0,
+	"total_time": 90.0,
+	"reason": "",
+	"is_online": false,
+	"player_crowns": 0,
+	"opponent_crowns": 0
+}
+
+signal settings_changed
+signal progression_updated
+
+func _ready() -> void:
+	load_progress()
+	apply_settings()
+
+## Calculates stars earned based on remaining time percentage.
+## 3 stars: >= 50% time remaining
+## 2 stars: >= 25% time remaining
+## 1 star: cleared before time expires
+func calculate_stars(time_remaining: float, total_time: float) -> int:
+	if total_time <= 0.0:
+		return 1
+	var ratio: float = time_remaining / total_time
+	if ratio >= 0.50:
+		return 3
+	elif ratio >= 0.25:
+		return 2
+	else:
+		return 1
+
+## Process campaign match completion.
+## Online matches never unlock campaign levels.
+func record_campaign_result(level_idx: int, won: bool, crowns: int, time_remaining: float, total_time: float, reason: String = "") -> Dictionary:
+	var stars: int = 0
+	if won:
+		stars = calculate_stars(time_remaining, total_time)
+		# Update stars if better
+		if stars > level_stars.get(level_idx, 0):
+			level_stars[level_idx] = stars
+		# Update high score
+		if crowns > level_high_scores.get(level_idx, 0):
+			level_high_scores[level_idx] = crowns
+		# Unlock next level sequentially
+		if level_idx == unlocked_level and unlocked_level < 5:
+			unlocked_level += 1
+		save_progress()
+		emit_signal("progression_updated")
+	
+	last_result = {
+		"won": won,
+		"level": level_idx,
+		"crowns": crowns,
+		"stars": stars,
+		"time_remaining": time_remaining,
+		"total_time": total_time,
+		"reason": reason,
+		"is_online": false,
+		"player_crowns": crowns,
+		"opponent_crowns": 0
+	}
+	return last_result
+
+## Record online multiplayer match result
+func record_online_result(won: bool, is_draw: bool, player_crowns: int, opponent_crowns: int, reason: String = "") -> Dictionary:
+	last_result = {
+		"won": won,
+		"is_draw": is_draw,
+		"level": 0,
+		"crowns": player_crowns,
+		"stars": 0,
+		"time_remaining": 0.0,
+		"total_time": 90.0,
+		"reason": reason,
+		"is_online": true,
+		"player_crowns": player_crowns,
+		"opponent_crowns": opponent_crowns
+	}
+	return last_result
+
+## Saves progression and settings to user://save.cfg using ConfigFile
+func save_progress() -> void:
+	var config: ConfigFile = ConfigFile.new()
+	
+	# Progression section
+	config.set_value("progression", "unlocked_level", unlocked_level)
+	for lvl in range(1, 6):
+		config.set_value("progression", "stars_" + str(lvl), level_stars.get(lvl, 0))
+		config.set_value("progression", "highscore_" + str(lvl), level_high_scores.get(lvl, 0))
+	
+	# Settings section
+	config.set_value("settings", "music_enabled", music_enabled)
+	config.set_value("settings", "sfx_enabled", sfx_enabled)
+	config.set_value("settings", "music_volume", music_volume)
+	config.set_value("settings", "sfx_volume", sfx_volume)
+	config.set_value("settings", "player_name", player_name)
+	config.set_value("settings", "touch_controls_opacity", touch_controls_opacity)
+	
+	var err: Error = config.save(SAVE_PATH)
+	if err != OK:
+		push_warning("Failed to save progress to " + SAVE_PATH + " (Error code: " + str(err) + ")")
+
+## Loads progression and settings from user://save.cfg
+func load_progress() -> void:
+	var config: ConfigFile = ConfigFile.new()
+	var err: Error = config.load(SAVE_PATH)
+	if err != OK:
+		# Save file doesn't exist yet, write default values
+		save_progress()
+		return
+	
+	unlocked_level = config.get_value("progression", "unlocked_level", 1)
+	unlocked_level = clampi(unlocked_level, 1, 5)
+	
+	for lvl in range(1, 6):
+		level_stars[lvl] = config.get_value("progression", "stars_" + str(lvl), 0)
+		level_high_scores[lvl] = config.get_value("progression", "highscore_" + str(lvl), 0)
+		
+	music_enabled = config.get_value("settings", "music_enabled", true)
+	sfx_enabled = config.get_value("settings", "sfx_enabled", true)
+	music_volume = config.get_value("settings", "music_volume", 0.8)
+	sfx_volume = config.get_value("settings", "sfx_volume", 0.9)
+	player_name = config.get_value("settings", "player_name", "Player 1")
+	touch_controls_opacity = config.get_value("settings", "touch_controls_opacity", 0.85)
+
+## Applies current audio and UI settings
+func apply_settings() -> void:
+	emit_signal("settings_changed")
+	if has_node("/root/AudioManager"):
+		var audio: Node = get_node("/root/AudioManager")
+		if audio.has_method("update_volumes"):
+			audio.update_volumes()
+
+## Resets progression (useful for testing)
+func reset_progression_data() -> void:
+	unlocked_level = 1
+	for lvl in range(1, 6):
+		level_stars[lvl] = 0
+		level_high_scores[lvl] = 0
+	save_progress()
+	emit_signal("progression_updated")
+
+## Returns total stars accumulated across all levels
+func get_total_stars() -> int:
+	var total: int = 0
+	for lvl in level_stars:
+		total += level_stars[lvl]
+	return total
+
+func get_level_config(level_idx: int) -> Dictionary:
+	return LEVEL_CONFIGS.get(level_idx, LEVEL_CONFIGS[1])

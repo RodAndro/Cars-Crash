@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90">
+  <defs>
+    <radialGradient id="boostBtnGrad" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </radialGradient>
+  </defs>
+  <circle cx="45" cy="45" r="40" fill="url(#boostBtnGrad)" stroke="#fef3c7" stroke-width="3"/>
+  <!-- Lightning / Nitro Icon -->
+  <polygon points="48,16 26,44 42,44 38,72 64,40 48,40" fill="#ffffff" stroke="#78350f" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,19 @@
+# Godot 4+ specific ignores
+.godot/
+*.translation
+
+# Export artifacts
+*.apk
+*.aab
+*.exe
+*.zip
+*.pck
+
+# Mono/C# (if any)
+.mono/
+[Gg]odot[Ss]harp/
+
+# System and editor
+.DS_Store
+Thumbs.db
+*.tmp

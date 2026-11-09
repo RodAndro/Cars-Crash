@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="50%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+    <linearGradient id="car" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Rounded Rect -->
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="none" stroke="#38bdf8" stroke-width="3" opacity="0.4"/>
+  
+  <!-- Mini Vehicle Silhouette -->
+  <rect x="40" y="52" width="48" height="54" rx="10" fill="url(#car)"/>
+  <rect x="44" y="66" width="40" height="20" rx="4" fill="#0f172a" opacity="0.6"/>
+  <circle cx="38" cy="62" r="5" fill="#334155"/>
+  <circle cx="90" cy="62" r="5" fill="#334155"/>
+  <circle cx="38" cy="94" r="5" fill="#334155"/>
+  <circle cx="90" cy="94" r="5" fill="#334155"/>
+
+  <!-- Golden Crown On Top -->
+  <path d="M 36 44 L 46 22 L 64 36 L 82 22 L 92 44 Z" fill="url(#gold)" stroke="#78350f" stroke-width="2"/>
+  <circle cx="46" cy="22" r="4" fill="#fde047"/>
+  <circle cx="64" cy="34" r="5" fill="#ef4444"/>
+  <circle cx="82" cy="22" r="4" fill="#fde047"/>
+  <circle cx="64" cy="42" r="3" fill="#67e8f9"/>
+</svg>
