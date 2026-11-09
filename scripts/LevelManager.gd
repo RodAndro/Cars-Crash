@@ -43,6 +43,86 @@ func _ready() -> void:
 	
 	# Start background music if not playing
 	AudioManager.start_music()
+	
+	if level_index == 1 and not GameState.has_seen_tutorial:
+		_show_tutorial_overlay()
+
+func _show_tutorial_overlay() -> void:
+	var canvas: CanvasLayer = CanvasLayer.new()
+	canvas.layer = 20
+	add_child(canvas)
+	
+	var dim: ColorRect = ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.7)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	canvas.add_child(dim)
+	
+	var card: PanelContainer = PanelContainer.new()
+	card.custom_minimum_size = Vector2(560, 360)
+	card.set_anchors_preset(Control.PRESET_CENTER)
+	card.position = Vector2(-280, -180)
+	canvas.add_child(card)
+	
+	var style: StyleBoxFlat = StyleBoxFlat.new()
+	style.bg_color = Color(0.08, 0.12, 0.18, 0.98)
+	style.set_corner_radius_all(16)
+	style.content_margin_left = 32
+	style.content_margin_right = 32
+	style.content_margin_top = 24
+	style.content_margin_bottom = 24
+	card.add_theme_stylebox_override("panel", style)
+	
+	var vbox: VBoxContainer = VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 14)
+	card.add_child(vbox)
+	
+	var title: Label = Label.new()
+	title.text = "MISSION BRIEFING - HOW TO PLAY"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 22)
+	title.add_theme_color_override("font_color", Color(1, 0.85, 0.2, 1))
+	vbox.add_child(title)
+	
+	var tip1: Label = Label.new()
+	tip1.text = "1. DRIVING: Use Left Virtual Joystick (or WASD / Arrow Keys) to steer & accelerate."
+	tip1.add_theme_font_size_override("font_size", 15)
+	tip1.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vbox.add_child(tip1)
+	
+	var tip2: Label = Label.new()
+	tip2.text = "2. CROWNS: Collect crowns to increase bounty. Your car expands as bounty grows!"
+	tip2.add_theme_font_size_override("font_size", 15)
+	tip2.add_theme_color_override("font_color", Color(1, 0.9, 0.3, 1))
+	tip2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vbox.add_child(tip2)
+	
+	var tip3: Label = Label.new()
+	tip3.text = "3. COMBAT: Tap FIRE (or Space) to destroy rivals. Destroyed cars drop their crowns!"
+	tip3.add_theme_font_size_override("font_size", 15)
+	tip3.add_theme_color_override("font_color", Color(1, 0.4, 0.4, 1))
+	tip3.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vbox.add_child(tip3)
+	
+	var tip4: Label = Label.new()
+	tip4.text = "4. POWER-UPS: Crash into mystery boxes for Nitro Boost, Shield, or Rapid Fire."
+	tip4.add_theme_font_size_override("font_size", 15)
+	tip4.add_theme_color_override("font_color", Color(0.3, 0.8, 1, 1))
+	tip4.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vbox.add_child(tip4)
+	
+	var start_btn: Button = Button.new()
+	start_btn.text = "START BATTLE!"
+	start_btn.custom_minimum_size = Vector2(220, 48)
+	start_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	start_btn.add_theme_font_size_override("font_size", 18)
+	vbox.add_child(start_btn)
+	
+	start_btn.pressed.connect(func():
+		AudioManager.play_click()
+		GameState.has_seen_tutorial = true
+		GameState.save_progress()
+		canvas.queue_free()
+	)
 
 func _setup_player() -> void:
 	var spawn_pos: Vector2 = Vector2.ZERO

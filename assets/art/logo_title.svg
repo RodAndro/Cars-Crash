@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="180" viewBox="0 0 560 180">
+  <defs>
+    <linearGradient id="titleGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="20%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+    <linearGradient id="ribbonCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="50%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crown on Top Center -->
+  <path d="M 252 50 L 258 24 L 270 36 L 280 18 L 290 36 L 302 24 L 308 50 Z" fill="#fde047" stroke="#78350f" stroke-width="2.5"/>
+  <rect x="250" y="50" width="60" height="10" rx="3" fill="#b45309"/>
+  <circle cx="280" cy="18" r="4" fill="#38bdf8"/>
+  <circle cx="258" cy="24" r="3" fill="#ef4444"/>
+  <circle cx="302" cy="24" r="3" fill="#ef4444"/>
+
+  <!-- Main Title Shadow -->
+  <text x="280" y="112" font-family="'Segoe UI', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="64" fill="#0f172a" text-anchor="middle">CROWN RUSH</text>
+
+  <!-- Main Title Text -->
+  <text x="280" y="108" font-family="'Segoe UI', Impact, Arial, sans-serif" font-weight="900" font-style="italic" font-size="64" fill="url(#titleGold)" stroke="#78350f" stroke-width="4" text-anchor="middle">CROWN RUSH</text>
+
+  <!-- Ribbon Banner Behind Subtitle -->
+  <polygon points="120,132 440,132 425,165 135,165" fill="url(#ribbonCyan)" stroke="#38bdf8" stroke-width="2"/>
+  <polygon points="110,140 120,132 120,165 110,157" fill="#0c4a6e"/>
+  <polygon points="450,140 440,132 440,165 450,157" fill="#0c4a6e"/>
+
+  <!-- Subtitle Text -->
+  <text x="280" y="155" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="20" fill="#ffffff" letter-spacing="4" text-anchor="middle">ARENA SHOWDOWN</text>
+</svg>

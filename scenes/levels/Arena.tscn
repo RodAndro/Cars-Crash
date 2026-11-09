@@ -1,12 +1,14 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/LevelManager.gd" id="1_mgr"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="2_hud"]
 [ext_resource type="Texture2D" path="res://assets/art/tile_asphalt.svg" id="3_tile"]
-[ext_resource type="Texture2D" path="res://assets/art/obstacle_block.svg" id="4_block"]
-[ext_resource type="Texture2D" path="res://assets/art/rock_obstacle.svg" id="5_rock"]
-[ext_resource type="Script" path="res://scripts/HazardLaser.gd" id="6_laser_script"]
-[ext_resource type="Texture2D" path="res://assets/art/hazard_laser.svg" id="7_laser_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/arena_markings.svg" id="4_markings"]
+[ext_resource type="Texture2D" path="res://assets/art/wall_chevron.svg" id="5_chevrons"]
+[ext_resource type="Texture2D" path="res://assets/art/obstacle_block.svg" id="6_block"]
+[ext_resource type="Texture2D" path="res://assets/art/rock_obstacle.svg" id="7_rock"]
+[ext_resource type="Script" path="res://scripts/HazardLaser.gd" id="8_laser_script"]
+[ext_resource type="Texture2D" path="res://assets/art/hazard_laser.svg" id="9_laser_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
 size = Vector2(2600, 40)
@@ -37,8 +39,12 @@ texture = ExtResource("3_tile")
 region_enabled = true
 region_rect = Rect2(0, 0, 128, 128)
 
+[node name="CenterMarking" type="Sprite2D" parent="."]
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("4_markings")
+
 [node name="PlayerSpawn" type="Marker2D" parent="."]
-position = Vector2(0, 200)
+position = Vector2(0, 240)
 
 [node name="EnemySpawns" type="Node2D" parent="."]
 
@@ -88,6 +94,22 @@ shape = SubResource("RectangleShape2D_wall_v")
 position = Vector2(1220, 0)
 shape = SubResource("RectangleShape2D_wall_v")
 
+[node name="ChevronsTop" type="Sprite2D" parent="Walls"]
+texture_repeat = 2
+position = Vector2(0, -805)
+scale = Vector2(19, 1)
+texture = ExtResource("5_chevrons")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 32)
+
+[node name="ChevronsBottom" type="Sprite2D" parent="Walls"]
+texture_repeat = 2
+position = Vector2(0, 805)
+scale = Vector2(19, 1)
+texture = ExtResource("5_chevrons")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 32)
+
 [node name="Obstacles" type="Node2D" parent="."]
 
 [node name="Block1" type="StaticBody2D" parent="Obstacles"]
@@ -96,7 +118,7 @@ collision_layer = 2
 collision_mask = 5
 
 [node name="Sprite" type="Sprite2D" parent="Obstacles/Block1"]
-texture = ExtResource("4_block")
+texture = ExtResource("6_block")
 
 [node name="Collision" type="CollisionShape2D" parent="Obstacles/Block1"]
 shape = SubResource("RectangleShape2D_obs")
@@ -107,7 +129,7 @@ collision_layer = 2
 collision_mask = 5
 
 [node name="Sprite" type="Sprite2D" parent="Obstacles/Block2"]
-texture = ExtResource("4_block")
+texture = ExtResource("6_block")
 
 [node name="Collision" type="CollisionShape2D" parent="Obstacles/Block2"]
 shape = SubResource("RectangleShape2D_obs")

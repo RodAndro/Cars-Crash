@@ -19,6 +19,9 @@ var wander_timer: float = 0.0
 var stuck_timer: float = 0.0
 var last_position: Vector2 = Vector2.ZERO
 var respawn_position: Vector2 = Vector2.ZERO
+var bot_name_label: Label = null
+
+const BOT_NAMES: Array[String] = ["Rival Bot", "Viper", "Crusher", "Dusty", "Phantom"]
 
 func _ready() -> void:
 	super._ready()
@@ -26,8 +29,20 @@ func _ready() -> void:
 	respawn_position = global_position
 	last_position = global_position
 	_pick_new_wander_target()
+	
+	bot_name_label = Label.new()
+	bot_name_label.text = BOT_NAMES[randi() % BOT_NAMES.size()]
+	bot_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	bot_name_label.add_theme_font_size_override("font_size", 12)
+	bot_name_label.add_theme_color_override("font_color", Color(1.0, 0.45, 0.45, 1.0))
+	bot_name_label.position = Vector2(-50, -42)
+	bot_name_label.custom_minimum_size = Vector2(100, 18)
+	add_child(bot_name_label)
 
 func _physics_process(delta: float) -> void:
+	if is_instance_valid(bot_name_label):
+		bot_name_label.rotation = -rotation
+		
 	if is_destroyed:
 		input_throttle = 0.0
 		input_steer = 0.0

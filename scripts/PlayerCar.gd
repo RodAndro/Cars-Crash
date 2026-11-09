@@ -8,12 +8,30 @@ class_name PlayerCar
 var joystick_vector: Vector2 = Vector2.ZERO
 var touch_fire: bool = false
 var touch_boost: bool = false
+var name_label: Label = null
 
 func _ready() -> void:
 	super._ready()
 	add_to_group("player")
+	
+	# Apply selected vehicle skin
+	if sprite and GameState.has_method("get_player_skin_texture"):
+		sprite.texture = GameState.get_player_skin_texture()
+		
+	# Setup overhead player name label
+	name_label = Label.new()
+	name_label.text = GameState.player_name
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.add_theme_font_size_override("font_size", 13)
+	name_label.add_theme_color_override("font_color", Color(0.3, 0.9, 1.0, 1.0))
+	name_label.position = Vector2(-60, -42)
+	name_label.custom_minimum_size = Vector2(120, 20)
+	add_child(name_label)
 
 func _process(_delta: float) -> void:
+	# Keep overhead name label horizontal irrespective of vehicle rotation
+	if is_instance_valid(name_label):
+		name_label.rotation = -rotation
 	_gather_inputs()
 
 func _gather_inputs() -> void:

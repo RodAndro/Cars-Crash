@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Battle Circle -->
+  <circle cx="150" cy="150" r="140" fill="none" stroke="#f59e0b" stroke-width="4" stroke-opacity="0.35" stroke-dasharray="16,10"/>
+  <circle cx="150" cy="150" r="110" fill="url(#ringGrad)"/>
+  <circle cx="150" cy="150" r="70" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.2"/>
+  
+  <!-- Center Star/Crown Motif -->
+  <polygon points="150,90 162,125 198,125 168,146 180,180 150,158 120,180 132,146 102,125 138,125" fill="#fde047" opacity="0.3"/>
+</svg>

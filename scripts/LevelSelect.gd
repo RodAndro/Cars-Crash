@@ -5,23 +5,25 @@ extends Control
 ## and provides detailed objective mission briefings before starting.
 
 @onready var back_btn: Button = $BackButton
-@onready var start_battle_btn: Button = $InfoPanel/StartBattleButton
+@onready var start_battle_btn: Button = get_node_or_null("InfoPanel/VBox/StartBattleButton")
 @onready var level_buttons_container: HBoxContainer = $LevelCardsScroll/LevelCardsContainer
 
-@onready var info_title_label: Label = $InfoPanel/VBox/LevelTitle
-@onready var info_desc_label: Label = $InfoPanel/VBox/LevelDesc
-@onready var info_goal_label: Label = $InfoPanel/VBox/StatsGrid/GoalValue
-@onready var info_time_label: Label = $InfoPanel/VBox/StatsGrid/TimeValue
-@onready var info_enemies_label: Label = $InfoPanel/VBox/StatsGrid/EnemiesValue
-@onready var info_diff_label: Label = $InfoPanel/VBox/StatsGrid/DiffValue
+@onready var info_title_label: Label = get_node_or_null("InfoPanel/VBox/HeaderRow/LevelTitle")
+@onready var info_desc_label: Label = get_node_or_null("InfoPanel/VBox/LevelDesc")
+@onready var info_goal_label: Label = get_node_or_null("InfoPanel/VBox/StatsGrid/GoalValue")
+@onready var info_time_label: Label = get_node_or_null("InfoPanel/VBox/StatsGrid/TimeValue")
+@onready var info_enemies_label: Label = get_node_or_null("InfoPanel/VBox/StatsGrid/EnemiesValue")
+@onready var info_diff_label: Label = get_node_or_null("InfoPanel/VBox/HeaderRow/DiffValue")
 
 var selected_level: int = 1
 var star_filled_tex: Texture2D = preload("res://assets/icons/icon_star_filled.svg")
 var star_empty_tex: Texture2D = preload("res://assets/icons/icon_star_empty.svg")
 
 func _ready() -> void:
-	back_btn.pressed.connect(_on_back_pressed)
-	start_battle_btn.pressed.connect(_on_start_battle_pressed)
+	if back_btn:
+		back_btn.pressed.connect(_on_back_pressed)
+	if start_battle_btn:
+		start_battle_btn.pressed.connect(_on_start_battle_pressed)
 	
 	_setup_level_cards()
 	_select_level(GameState.unlocked_level)
@@ -60,12 +62,18 @@ func _select_level(lvl: int) -> void:
 	GameState.current_level_index = lvl
 	var cfg: Dictionary = GameState.get_level_config(lvl)
 	
-	info_title_label.text = "LEVEL " + str(lvl) + ": " + cfg.get("name", "")
-	info_desc_label.text = cfg.get("description", "")
-	info_goal_label.text = str(cfg.get("goal", 5)) + " Crowns"
-	info_time_label.text = str(int(cfg.get("time_limit", 90))) + " Seconds"
-	info_enemies_label.text = str(cfg.get("enemies", 1)) + " Vehicles"
-	info_diff_label.text = cfg.get("difficulty", "Easy")
+	if info_title_label:
+		info_title_label.text = "LEVEL " + str(lvl) + ": " + cfg.get("name", "")
+	if info_desc_label:
+		info_desc_label.text = cfg.get("description", "")
+	if info_goal_label:
+		info_goal_label.text = str(cfg.get("goal", 5)) + " Crowns"
+	if info_time_label:
+		info_time_label.text = str(int(cfg.get("time_limit", 90))) + " Seconds"
+	if info_enemies_label:
+		info_enemies_label.text = str(cfg.get("enemies", 1)) + " Vehicles"
+	if info_diff_label:
+		info_diff_label.text = "Difficulty: " + cfg.get("difficulty", "Easy")
 	
 	AudioManager.play_click()
 

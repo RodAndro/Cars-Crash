@@ -12,15 +12,17 @@ def write_file(filename, content):
 
 # Helper template generator for Level scenes
 def generate_level_tscn(level_idx, tile_art, obstacles_code, bounds_str, extra_nodes=""):
-    return f"""[gd_scene load_steps=9 format=3]
+    return f"""[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/LevelManager.gd" id="1_mgr"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="2_hud"]
 [ext_resource type="Texture2D" path="{tile_art}" id="3_tile"]
-[ext_resource type="Texture2D" path="res://assets/art/obstacle_block.svg" id="4_block"]
-[ext_resource type="Texture2D" path="res://assets/art/rock_obstacle.svg" id="5_rock"]
-[ext_resource type="Script" path="res://scripts/HazardLaser.gd" id="6_laser_script"]
-[ext_resource type="Texture2D" path="res://assets/art/hazard_laser.svg" id="7_laser_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/arena_markings.svg" id="4_markings"]
+[ext_resource type="Texture2D" path="res://assets/art/wall_chevron.svg" id="5_chevrons"]
+[ext_resource type="Texture2D" path="res://assets/art/obstacle_block.svg" id="6_block"]
+[ext_resource type="Texture2D" path="res://assets/art/rock_obstacle.svg" id="7_rock"]
+[ext_resource type="Script" path="res://scripts/HazardLaser.gd" id="8_laser_script"]
+[ext_resource type="Texture2D" path="res://assets/art/hazard_laser.svg" id="9_laser_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
 size = Vector2(2600, 40)
@@ -51,8 +53,12 @@ texture = ExtResource("3_tile")
 region_enabled = true
 region_rect = Rect2(0, 0, 128, 128)
 
+[node name="CenterMarking" type="Sprite2D" parent="."]
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("4_markings")
+
 [node name="PlayerSpawn" type="Marker2D" parent="."]
-position = Vector2(0, 200)
+position = Vector2(0, 240)
 
 [node name="EnemySpawns" type="Node2D" parent="."]
 
@@ -102,12 +108,26 @@ shape = SubResource("RectangleShape2D_wall_v")
 position = Vector2(1220, 0)
 shape = SubResource("RectangleShape2D_wall_v")
 
+[node name="ChevronsTop" type="Sprite2D" parent="Walls"]
+texture_repeat = 2
+position = Vector2(0, -805)
+scale = Vector2(19, 1)
+texture = ExtResource("5_chevrons")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 32)
+
+[node name="ChevronsBottom" type="Sprite2D" parent="Walls"]
+texture_repeat = 2
+position = Vector2(0, 805)
+scale = Vector2(19, 1)
+texture = ExtResource("5_chevrons")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 32)
+
 {obstacles_code}
 {extra_nodes}
 """
 
-# Obstacles configurations
-# Level 1: Soft layout, 4 blocks
 obs_l1 = """[node name="Obstacles" type="Node2D" parent="."]
 
 [node name="Block1" type="StaticBody2D" parent="Obstacles"]
@@ -116,7 +136,7 @@ collision_layer = 2
 collision_mask = 5
 
 [node name="Sprite" type="Sprite2D" parent="Obstacles/Block1"]
-texture = ExtResource("4_block")
+texture = ExtResource("6_block")
 
 [node name="Collision" type="CollisionShape2D" parent="Obstacles/Block1"]
 shape = SubResource("RectangleShape2D_obs")
@@ -127,13 +147,12 @@ collision_layer = 2
 collision_mask = 5
 
 [node name="Sprite" type="Sprite2D" parent="Obstacles/Block2"]
-texture = ExtResource("4_block")
+texture = ExtResource("6_block")
 
 [node name="Collision" type="CollisionShape2D" parent="Obstacles/Block2"]
 shape = SubResource("RectangleShape2D_obs")
 """
 
-# Level 2: Desert rocks
 obs_l2 = """[node name="Obstacles" type="Node2D" parent="."]
 
 [node name="Rock1" type="StaticBody2D" parent="Obstacles"]
@@ -142,7 +161,7 @@ collision_layer = 2
 collision_mask = 5
 
 [node name="Sprite" type="Sprite2D" parent="Obstacles/Rock1"]
-texture = ExtResource("5_rock")
+texture = ExtResource("7_rock")
 
 [node name="Collision" type="CollisionShape2D" parent="Obstacles/Rock1"]
 shape = SubResource("CircleShape2D_rock")
@@ -153,7 +172,7 @@ collision_layer = 2
 collision_mask = 5
 
 [node name="Sprite" type="Sprite2D" parent="Obstacles/Rock2"]
-texture = ExtResource("5_rock")
+texture = ExtResource("7_rock")
 
 [node name="Collision" type="CollisionShape2D" parent="Obstacles/Rock2"]
 shape = SubResource("CircleShape2D_rock")
@@ -164,7 +183,7 @@ collision_layer = 2
 collision_mask = 5
 
 [node name="Sprite" type="Sprite2D" parent="Obstacles/Rock3"]
-texture = ExtResource("5_rock")
+texture = ExtResource("7_rock")
 
 [node name="Collision" type="CollisionShape2D" parent="Obstacles/Rock3"]
 shape = SubResource("CircleShape2D_rock")
@@ -175,13 +194,12 @@ collision_layer = 2
 collision_mask = 5
 
 [node name="Sprite" type="Sprite2D" parent="Obstacles/Rock4"]
-texture = ExtResource("5_rock")
+texture = ExtResource("7_rock")
 
 [node name="Collision" type="CollisionShape2D" parent="Obstacles/Rock4"]
 shape = SubResource("CircleShape2D_rock")
 """
 
-# Level 3: Neon streets + moving laser
 obs_l3 = """[node name="Obstacles" type="Node2D" parent="."]
 
 [node name="Block1" type="StaticBody2D" parent="Obstacles"]
@@ -190,7 +208,7 @@ collision_layer = 2
 collision_mask = 5
 
 [node name="Sprite" type="Sprite2D" parent="Obstacles/Block1"]
-texture = ExtResource("4_block")
+texture = ExtResource("6_block")
 
 [node name="Collision" type="CollisionShape2D" parent="Obstacles/Block1"]
 shape = SubResource("RectangleShape2D_obs")
@@ -201,7 +219,7 @@ collision_layer = 2
 collision_mask = 5
 
 [node name="Sprite" type="Sprite2D" parent="Obstacles/Block2"]
-texture = ExtResource("4_block")
+texture = ExtResource("6_block")
 
 [node name="Collision" type="CollisionShape2D" parent="Obstacles/Block2"]
 shape = SubResource("RectangleShape2D_obs")
@@ -212,19 +230,18 @@ shape = SubResource("RectangleShape2D_obs")
 position = Vector2(0, -150)
 collision_layer = 2
 collision_mask = 1
-script = ExtResource("6_laser_script")
+script = ExtResource("8_laser_script")
 oscillate_speed = 0.5
 oscillate_distance = 320.0
 oscillate_axis = Vector2(1, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Hazards/LaserBeam1"]
-texture = ExtResource("7_laser_tex")
+texture = ExtResource("9_laser_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/LaserBeam1"]
 shape = SubResource("RectangleShape2D_laser")
 """
 
-# Level 4: Junkyard barricades
 obs_l4 = """[node name="Obstacles" type="Node2D" parent="."]
 
 [node name="Block1" type="StaticBody2D" parent="Obstacles"]
@@ -233,7 +250,7 @@ collision_layer = 2
 collision_mask = 5
 
 [node name="Sprite" type="Sprite2D" parent="Obstacles/Block1"]
-texture = ExtResource("4_block")
+texture = ExtResource("6_block")
 
 [node name="Collision" type="CollisionShape2D" parent="Obstacles/Block1"]
 shape = SubResource("RectangleShape2D_obs")
@@ -244,7 +261,7 @@ collision_layer = 2
 collision_mask = 5
 
 [node name="Sprite" type="Sprite2D" parent="Obstacles/Block2"]
-texture = ExtResource("4_block")
+texture = ExtResource("6_block")
 
 [node name="Collision" type="CollisionShape2D" parent="Obstacles/Block2"]
 shape = SubResource("RectangleShape2D_obs")
@@ -255,7 +272,7 @@ collision_layer = 2
 collision_mask = 5
 
 [node name="Sprite" type="Sprite2D" parent="Obstacles/Block3"]
-texture = ExtResource("4_block")
+texture = ExtResource("6_block")
 
 [node name="Collision" type="CollisionShape2D" parent="Obstacles/Block3"]
 shape = SubResource("RectangleShape2D_obs")
@@ -266,13 +283,12 @@ collision_layer = 2
 collision_mask = 5
 
 [node name="Sprite" type="Sprite2D" parent="Obstacles/Block4"]
-texture = ExtResource("4_block")
+texture = ExtResource("6_block")
 
 [node name="Collision" type="CollisionShape2D" parent="Obstacles/Block4"]
 shape = SubResource("RectangleShape2D_obs")
 """
 
-# Level 5: Champion Arena rotating laser
 obs_l5 = """[node name="Obstacles" type="Node2D" parent="."]
 
 [node name="Block1" type="StaticBody2D" parent="Obstacles"]
@@ -281,7 +297,7 @@ collision_layer = 2
 collision_mask = 5
 
 [node name="Sprite" type="Sprite2D" parent="Obstacles/Block1"]
-texture = ExtResource("4_block")
+texture = ExtResource("6_block")
 
 [node name="Collision" type="CollisionShape2D" parent="Obstacles/Block1"]
 shape = SubResource("RectangleShape2D_obs")
@@ -292,7 +308,7 @@ collision_layer = 2
 collision_mask = 5
 
 [node name="Sprite" type="Sprite2D" parent="Obstacles/Block2"]
-texture = ExtResource("4_block")
+texture = ExtResource("6_block")
 
 [node name="Collision" type="CollisionShape2D" parent="Obstacles/Block2"]
 shape = SubResource("RectangleShape2D_obs")
@@ -303,11 +319,11 @@ shape = SubResource("RectangleShape2D_obs")
 position = Vector2(0, 0)
 collision_layer = 2
 collision_mask = 1
-script = ExtResource("6_laser_script")
+script = ExtResource("8_laser_script")
 rotate_speed = 1.2
 
 [node name="Sprite2D" type="Sprite2D" parent="Hazards/RotatingLaser"]
-texture = ExtResource("7_laser_tex")
+texture = ExtResource("9_laser_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/RotatingLaser"]
 shape = SubResource("RectangleShape2D_laser")
@@ -323,4 +339,4 @@ write_file("Level03.tscn", generate_level_tscn(3, "res://assets/art/tile_neon.sv
 write_file("Level04.tscn", generate_level_tscn(4, "res://assets/art/tile_junkyard.svg", obs_l4, tight_bounds))
 write_file("Level05.tscn", generate_level_tscn(5, "res://assets/art/tile_champion.svg", obs_l5, standard_bounds))
 
-print("All 5 levels and base Arena scene successfully generated!")
+print("All arena levels regenerated with stadium markings and chevron racing barriers!")

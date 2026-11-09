@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
+  <defs>
+    <radialGradient id="podiumGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="40%" stop-color="#0284c7" stop-opacity="0.25"/>
+      <stop offset="75%" stop-color="#0f172a" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coreSpot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="100" rx="190" ry="85" fill="url(#podiumGrad)"/>
+  <ellipse cx="200" cy="100" rx="150" ry="55" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.6" stroke-dasharray="12,8"/>
+  <ellipse cx="200" cy="100" rx="90" ry="30" fill="url(#coreSpot)"/>
+</svg>

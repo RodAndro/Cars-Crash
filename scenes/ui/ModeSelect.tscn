@@ -1,24 +1,80 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ModeSelect.gd" id="1_mode"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
-bg_color = Color(0.1, 0.14, 0.22, 0.95)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
-content_margin_left = 32.0
-content_margin_top = 28.0
-content_margin_right = 32.0
-content_margin_bottom = 28.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_offline"]
+bg_color = Color(0.08, 0.12, 0.2, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.14, 0.55, 0.95, 0.7)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 28.0
+content_margin_top = 26.0
+content_margin_right = 28.0
+content_margin_bottom = 26.0
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 12
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_online"]
+bg_color = Color(0.08, 0.12, 0.2, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.95, 0.6, 0.15, 0.7)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 28.0
+content_margin_top = 26.0
+content_margin_right = 28.0
+content_margin_bottom = 26.0
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 12
+shadow_offset = Vector2(0, 4)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_blue"]
-bg_color = Color(0.14, 0.55, 0.95, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+bg_color = Color(0.08, 0.48, 0.88, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.4, 0.8, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_gold"]
+bg_color = Color(0.85, 0.5, 0.1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(1, 0.8, 0.3, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back"]
+bg_color = Color(0.1, 0.15, 0.24, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.25, 0.35, 0.5, 0.8)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [node name="ModeSelect" type="Control"]
 layout_mode = 3
@@ -36,21 +92,27 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.06, 0.09, 0.16, 1)
+color = Color(0.05, 0.07, 0.13, 1)
 
-[node name="HeaderLabel" type="Label" parent="."]
+[node name="HeaderBox" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -250.0
-offset_top = 40.0
-offset_right = 250.0
-offset_bottom = 80.0
+offset_left = -300.0
+offset_top = 34.0
+offset_right = 300.0
+offset_bottom = 90.0
 grow_horizontal = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
-theme_override_font_sizes/font_size = 32
-text = "SELECT GAME MODE"
+theme_override_constants/separation = 4
+
+[node name="HeaderLabel" type="Label" parent="HeaderBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0.35, 0.2, 0.05, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 34
+text = "SELECT BATTLE MODE"
 horizontal_alignment = 1
 
 [node name="ModeContainer" type="HBoxContainer" parent="."]
@@ -60,87 +122,102 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -440.0
+offset_left = -460.0
 offset_top = -140.0
-offset_right = 440.0
-offset_bottom = 150.0
+offset_right = 460.0
+offset_bottom = 170.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 40
+theme_override_constants/separation = 36
+alignment = 1
 
 [node name="OfflineCard" type="PanelContainer" parent="ModeContainer"]
-custom_minimum_size = Vector2(380, 0)
+custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_offline")
 
 [node name="VBox" type="VBoxContainer" parent="ModeContainer/OfflineCard"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 16
+
+[node name="Tag" type="Label" parent="ModeContainer/OfflineCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "SINGLE PLAYER • OFFLINE"
 
 [node name="Title" type="Label" parent="ModeContainer/OfflineCard/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.3, 0.8, 1, 1)
-theme_override_font_sizes/font_size = 24
-text = "OFFLINE CAMPAIGN"
-horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "CAMPAIGN SHOWDOWN"
 
 [node name="Desc" type="Label" parent="ModeContainer/OfflineCard/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.7, 0.8, 0.9, 1)
+theme_override_colors/font_color = Color(0.7, 0.8, 0.92, 1)
 theme_override_font_sizes/font_size = 15
-text = "Play 5 progressively challenging levels against computer AI rivals.
-No internet or Wi-Fi required! Works in airplane mode."
+text = "Conquer 5 progressively challenging arenas against AI combatants. Earn up to 15 Stars!
+
+Works 100% offline in Airplane Mode."
 autowrap_mode = 3
 
-[node name="OfflineButton" type="Button" parent="ModeContainer/OfflineCard"]
-custom_minimum_size = Vector2(0, 52)
+[node name="OfflineButton" type="Button" parent="ModeContainer/OfflineCard/VBox"]
+custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
-size_flags_vertical = 8
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
 text = "ENTER CAMPAIGN"
 
 [node name="OnlineCard" type="PanelContainer" parent="ModeContainer"]
-custom_minimum_size = Vector2(380, 0)
+custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_online")
 
 [node name="VBox" type="VBoxContainer" parent="ModeContainer/OnlineCard"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 16
+
+[node name="Tag" type="Label" parent="ModeContainer/OnlineCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7, 0.3, 1)
+theme_override_font_sizes/font_size = 14
+text = "LOCAL 2-PLAYER • WI-FI"
 
 [node name="Title" type="Label" parent="ModeContainer/OnlineCard/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.5, 0.2, 1)
-theme_override_font_sizes/font_size = 24
-text = "ONLINE MULTIPLAYER"
-horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "WI-FI MULTIPLAYER"
 
 [node name="Desc" type="Label" parent="ModeContainer/OnlineCard/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.7, 0.8, 0.9, 1)
+theme_override_colors/font_color = Color(0.7, 0.8, 0.92, 1)
 theme_override_font_sizes/font_size = 15
-text = "Real-time 2-player local arena match using high-level ENet networking over the same Wi-Fi network."
+text = "Compete real-time against a rival phone connected to the same Wi-Fi.
+
+Synchronized 90-second crown rush arena match!"
 autowrap_mode = 3
 
-[node name="OnlineButton" type="Button" parent="ModeContainer/OnlineCard"]
-custom_minimum_size = Vector2(0, 52)
+[node name="OnlineButton" type="Button" parent="ModeContainer/OnlineCard/VBox"]
+custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
-size_flags_vertical = 8
 theme_override_font_sizes/font_size = 20
-text = "LOCAL WI-FI LOBBY"
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_gold")
+text = "OPEN WI-FI LOBBY"
 
 [node name="BackButton" type="Button" parent="."]
+custom_minimum_size = Vector2(130, 46)
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 40.0
-offset_top = -80.0
-offset_right = 160.0
-offset_bottom = -30.0
+offset_left = 36.0
+offset_top = -74.0
+offset_right = 166.0
+offset_bottom = -28.0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 18
-text = "< BACK"
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_back")
+text = "◀  BACK"

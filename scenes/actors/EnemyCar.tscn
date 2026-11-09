@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/EnemyAI.gd" id="1_enemy"]
-[ext_resource type="Texture2D" path="res://assets/art/enemy_car_red.svg" id="2_body"]
-[ext_resource type="Texture2D" path="res://assets/art/shield_bubble.svg" id="3_shield"]
-[ext_resource type="Texture2D" path="res://assets/art/nitro_flame.svg" id="4_nitro"]
+[ext_resource type="Texture2D" path="res://assets/art/car_shadow.svg" id="2_shadow"]
+[ext_resource type="Texture2D" path="res://assets/art/enemy_car_red.svg" id="3_body"]
+[ext_resource type="Texture2D" path="res://assets/art/shield_bubble.svg" id="4_shield"]
+[ext_resource type="Texture2D" path="res://assets/art/nitro_flame.svg" id="5_nitro"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ecar"]
 radius = 20.0
@@ -14,8 +15,13 @@ collision_layer = 1
 collision_mask = 3
 script = ExtResource("1_enemy")
 
+[node name="GroundShadow" type="Sprite2D" parent="."]
+position = Vector2(0, 4)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_shadow")
+
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_body")
+texture = ExtResource("3_body")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 rotation = 1.5708
@@ -27,11 +33,11 @@ position = Vector2(46, 0)
 [node name="ShieldSprite" type="Sprite2D" parent="."]
 visible = false
 scale = Vector2(0.85, 0.85)
-texture = ExtResource("3_shield")
+texture = ExtResource("4_shield")
 
 [node name="NitroFlame" type="Sprite2D" parent="."]
 visible = false
 position = Vector2(-48, 0)
 rotation = 3.14159
 scale = Vector2(0.8, 0.8)
-texture = ExtResource("4_nitro")
+texture = ExtResource("5_nitro")
