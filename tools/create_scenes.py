@@ -1,6 +1,6 @@
 import os
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = r"c:\Users\Rodan\Projects\Cars-Crash"
 
 def write_scene(rel_path, content):
     full_path = os.path.join(BASE_DIR, rel_path)

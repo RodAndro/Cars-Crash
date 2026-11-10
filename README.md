@@ -91,7 +91,6 @@ res://
 ├── scripts/                    # GDScript source controllers
 ├── assets/                     # Original vector art and icons
 └── docs/                       # GDD, Credits, changelog, report, and playtest templates
-├── tools/                      # Scene and asset generators, report builder, project verifier
 ```
 
 ---

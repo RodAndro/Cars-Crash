@@ -21,8 +21,7 @@ from reportlab.platypus import (
 )
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-OUTPUT = PROJECT_ROOT / "docs" / "Crown_Rush_Project_Report.pdf"
+OUTPUT = Path(__file__).with_name("Crown_Rush_Project_Report.pdf")
 PAGE_WIDTH, PAGE_HEIGHT = letter
 NAVY = colors.HexColor("#102334")
 NAVY_DARK = colors.HexColor("#0A1723")

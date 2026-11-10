@@ -1,22 +1,13 @@
 # Godot 4+ specific ignores
 .godot/
 *.translation
-__pycache__/
-.commandcode/
 
 # Export artifacts
 *.apk
 *.aab
-*.ipa
 *.exe
 *.zip
 *.pck
-*.idsig
-*.keystore
-*.jks
-/build/
-/export/
-/android/
 
 # Mono/C# (if any)
 .mono/

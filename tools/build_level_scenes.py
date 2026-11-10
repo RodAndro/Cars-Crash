@@ -1,6 +1,6 @@
 import os
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = r"c:\Users\Rodan\Projects\Cars-Crash"
 LEVELS_DIR = os.path.join(BASE_DIR, "scenes", "levels")
 os.makedirs(LEVELS_DIR, exist_ok=True)
 

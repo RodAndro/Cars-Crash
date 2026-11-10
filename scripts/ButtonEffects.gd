@@ -80,7 +80,7 @@ func _update_button_appearance(button: BaseButton) -> void:
 		target_modulate = base_modulate.darkened(0.14)
 	elif is_hovered:
 		target_modulate = base_modulate.darkened(0.06)
-
+	
 	var active_tween: Variant = button.get_meta("button_effects_tween", null)
 	if active_tween is Tween and active_tween.is_running():
 		active_tween.kill()
