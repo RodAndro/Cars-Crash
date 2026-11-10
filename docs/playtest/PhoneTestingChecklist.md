@@ -56,10 +56,12 @@
 
 ---
 
-### Section 6: Local Wi-Fi Multiplayer (2 Devices)
-- [ ] Device 1 (Host) displays correct local IPv4 address.
-- [ ] Device 2 (Guest) enters IP address and connects within 2 seconds.
-- [ ] Both cars spawn in `OnlineArena.tscn` at designated host and guest spawn points.
-- [ ] Vehicle movement is synchronized smoothly between both screens.
-- [ ] Crown collection updates both players' HUD counters in real-time.
-- [ ] Disconnection test: Turning off Wi-Fi on one device triggers *"The other player has disconnected."* alert without freezing or crashing either phone.
+### Section 6: Local Wi-Fi Multiplayer (2-4 Devices)
+- [ ] Host displays its local IPv4 address and supports 1-3 guests on the same Wi-Fi.
+- [ ] Each guest enters the host IP and joins the lobby.
+- [ ] Host sees the live player count and starts the match only when ready.
+- [ ] All 2-4 cars spawn at distinct positions and only their owner controls each car.
+- [ ] Every player's movement and crown score synchronize on all devices.
+- [ ] Firing from each device shows the projectile on every peer; only the host applies hit damage and broadcasts health/elimination.
+- [ ] Final standings list every connected player.
+- [ ] Disconnect test: a guest leaving updates remaining players; fewer than two players ends the session cleanly.

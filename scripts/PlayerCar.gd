@@ -17,22 +17,24 @@ func _ready() -> void:
 	# Apply selected vehicle skin
 	if sprite and GameState.has_method("get_player_skin_texture"):
 		sprite.texture = GameState.get_player_skin_texture()
-		
-	# Setup overhead player name label
-	name_label = Label.new()
-	name_label.text = GameState.player_name
-	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_label.add_theme_font_size_override("font_size", 13)
-	name_label.add_theme_color_override("font_color", Color(0.3, 0.9, 1.0, 1.0))
-	name_label.position = Vector2(-60, -42)
-	name_label.custom_minimum_size = Vector2(120, 20)
-	add_child(name_label)
+	var display_name: String = GameState.player_name
+	if GameState.is_online_match and not is_multiplayer_authority():
+		display_name = "Player " + str(get_multiplayer_authority())
+	name_label = create_vehicle_name_label(display_name, Color(0.3, 0.9, 1.0, 1.0))
 
 func _process(_delta: float) -> void:
-	# Keep overhead name label horizontal irrespective of vehicle rotation
-	if is_instance_valid(name_label):
-		name_label.rotation = -rotation
+	if not is_multiplayer_authority():
+		return
 	_gather_inputs()
+
+func _physics_process(delta: float) -> void:
+	if is_multiplayer_authority():
+		super._physics_process(delta)
+	elif GameState.is_online_match:
+		_process_powerups(delta)
+		_process_visual_scaling(delta)
+	if is_instance_valid(name_label):
+		update_vehicle_name_label(name_label)
 
 func _gather_inputs() -> void:
 	if is_destroyed:
@@ -46,17 +48,17 @@ func _gather_inputs() -> void:
 	var kb_throttle: float = 0.0
 	var kb_steer: float = 0.0
 	
-	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP) or Input.is_action_pressed("move_up"):
+	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP) or _action_pressed("move_up"):
 		kb_throttle += 1.0
-	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN) or Input.is_action_pressed("move_down"):
+	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN) or _action_pressed("move_down"):
 		kb_throttle -= 1.0
-	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT) or Input.is_action_pressed("move_right"):
+	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT) or _action_pressed("move_right"):
 		kb_steer += 1.0
-	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT) or Input.is_action_pressed("move_left"):
+	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT) or _action_pressed("move_left"):
 		kb_steer -= 1.0
 		
-	var kb_fire: bool = Input.is_key_pressed(KEY_SPACE) or Input.is_action_pressed("fire")
-	var kb_boost: bool = Input.is_key_pressed(KEY_SHIFT) or Input.is_action_pressed("boost")
+	var kb_fire: bool = Input.is_key_pressed(KEY_SPACE) or _action_pressed("fire")
+	var kb_boost: bool = Input.is_key_pressed(KEY_SHIFT) or _action_pressed("boost")
 	
 	# Mobile Virtual Joystick Handling
 	if joystick_vector.length_squared() > 0.04:
@@ -81,6 +83,9 @@ func _gather_inputs() -> void:
 		
 	input_fire = kb_fire or touch_fire
 	input_boost = kb_boost or touch_boost
+
+func _action_pressed(action_name: StringName) -> bool:
+	return InputMap.has_action(action_name) and Input.is_action_pressed(action_name)
 
 ## Public hooks for Virtual Joystick and Touch Buttons
 func set_joystick_input(vec: Vector2) -> void:

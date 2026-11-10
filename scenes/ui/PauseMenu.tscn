@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/PauseMenu.gd" id="1_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PageAtmosphere.tscn" id="2_atmosphere"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
 bg_color = Color(0.06, 0.09, 0.16, 0.96)
@@ -55,6 +56,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.02, 0.04, 0.08, 0.72)
+
+[node name="PageAtmosphere" parent="." instance=ExtResource("2_atmosphere")]
 
 [node name="CenterCard" type="PanelContainer" parent="."]
 anchors_preset = 8

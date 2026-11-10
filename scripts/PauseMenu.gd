@@ -26,7 +26,7 @@ func _on_resume_pressed() -> void:
 func _on_restart_pressed() -> void:
 	AudioManager.play_click()
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	SceneTransitions.reload_current_scene()
 	queue_free()
 
 func _on_sound_toggled(toggled_on: bool) -> void:
@@ -40,5 +40,5 @@ func _on_menu_pressed() -> void:
 	AudioManager.play_click()
 	get_tree().paused = false
 	Net.disconnect_match()
-	get_tree().change_scene_to_file("res://scenes/ui/MainMenu.tscn")
+	SceneTransitions.change_to("res://scenes/ui/MainMenu.tscn")
 	queue_free()

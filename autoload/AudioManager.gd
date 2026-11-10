@@ -34,6 +34,8 @@ func _ready() -> void:
 
 ## Updates audio levels and mutes based on GameState settings
 func update_volumes() -> void:
+	if not is_instance_valid(music_player):
+		return
 	var sfx_vol_db: float = linear_to_db(GameState.sfx_volume) if GameState.sfx_enabled else -80.0
 	var music_vol_db: float = linear_to_db(GameState.music_volume) if GameState.music_enabled else -80.0
 	

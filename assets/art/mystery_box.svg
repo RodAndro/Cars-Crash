@@ -1,16 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="boxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fbbf24"/>
-      <stop offset="100%" stop-color="#d97706"/>
+    <linearGradient id="shell" x1="0" y1="0" x2="0.9" y2="1">
+      <stop stop-color="#fef3c7"/><stop offset="0.24" stop-color="#fbbf24"/>
+      <stop offset="0.7" stop-color="#d97706"/><stop offset="1" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#dbeafe"/><stop offset="0.5" stop-color="#64748b"/><stop offset="1" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#67e8f9"/><stop offset="1" stop-color="#0284c7"/>
     </linearGradient>
   </defs>
-  <rect x="6" y="6" width="52" height="52" rx="10" fill="url(#boxGrad)" stroke="#78350f" stroke-width="3"/>
-  <!-- Corner Metal Rivets -->
-  <rect x="6" y="6" width="12" height="12" rx="3" fill="#92400e"/>
-  <rect x="46" y="6" width="12" height="12" rx="3" fill="#92400e"/>
-  <rect x="6" y="46" width="12" height="12" rx="3" fill="#92400e"/>
-  <rect x="46" y="46" width="12" height="12" rx="3" fill="#92400e"/>
-  <!-- Glowing Question Mark -->
-  <text x="32" y="44" font-family="Arial, sans-serif" font-weight="900" font-size="34" fill="#ffffff" text-anchor="middle" stroke="#78350f" stroke-width="2">?</text>
+  <ellipse cx="32" cy="58" rx="23" ry="4" fill="#020617" opacity="0.42"/>
+  <rect x="5" y="5" width="54" height="54" rx="10" fill="#101827" stroke="#020617" stroke-width="2"/>
+  <rect x="8" y="8" width="48" height="48" rx="7" fill="url(#shell)" stroke="#78350f" stroke-width="1.5"/>
+  <path d="M10 15h44M10 49h44" stroke="#451a03" stroke-width="3" opacity="0.7"/>
+  <path d="M14 9v46m36-46v46" stroke="url(#metal)" stroke-width="4"/>
+  <path d="M17 11h30v42H17z" fill="#854d0e" opacity="0.32"/>
+  <path d="M32 14l14 8v20l-14 8-14-8V22z" fill="#172033" stroke="#fef3c7" stroke-width="1.4"/>
+  <path d="M32 17l11 6v3L32 20l-11 6v-3z" fill="url(#core)" opacity="0.85"/>
+  <path d="M24 25c.6-4 3.6-6 7.7-6 4.7 0 7.6 2.7 7.6 6.4 0 3.6-2 5-4.9 7.2-2.2 1.6-3 2.8-3 5.5" fill="none" stroke="#fffdf5" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="31.5" cy="43" r="2.2" fill="#fffdf5"/>
+  <g fill="url(#metal)" stroke="#1e293b" stroke-width="0.8">
+    <circle cx="11" cy="11" r="2.5"/><circle cx="53" cy="11" r="2.5"/>
+    <circle cx="11" cy="53" r="2.5"/><circle cx="53" cy="53" r="2.5"/>
+  </g>
+  <g fill="#fef3c7"><circle cx="11" cy="11" r="0.7"/><circle cx="53" cy="11" r="0.7"/><circle cx="11" cy="53" r="0.7"/><circle cx="53" cy="53" r="0.7"/></g>
+  <path d="M20 53h24" stroke="#67e8f9" stroke-width="1.5" stroke-linecap="round"/>
 </svg>

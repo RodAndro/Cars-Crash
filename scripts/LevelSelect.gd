@@ -33,6 +33,9 @@ func _setup_level_cards() -> void:
 		var card_btn: Button = level_buttons_container.get_node_or_null("LevelCard" + str(lvl))
 		if card_btn == null:
 			continue
+		for child in card_btn.find_children("*", "Control", true, false):
+			var visual_control: Control = child as Control
+			visual_control.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			
 		var is_unlocked: bool = (lvl <= GameState.unlocked_level)
 		card_btn.disabled = not is_unlocked
@@ -81,8 +84,8 @@ func _on_start_battle_pressed() -> void:
 	AudioManager.play_click()
 	var cfg: Dictionary = GameState.get_level_config(selected_level)
 	var scene_path: String = cfg.get("scene", "res://scenes/levels/Level01.tscn")
-	get_tree().change_scene_to_file(scene_path)
+	SceneTransitions.change_to(scene_path)
 
 func _on_back_pressed() -> void:
 	AudioManager.play_click()
-	get_tree().change_scene_to_file("res://scenes/ui/ModeSelect.tscn")
+	SceneTransitions.change_to(GameState.menu_return_scene)

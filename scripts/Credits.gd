@@ -9,4 +9,4 @@ func _ready() -> void:
 
 func _on_back_pressed() -> void:
 	AudioManager.play_click()
-	get_tree().change_scene_to_file("res://scenes/ui/MainMenu.tscn")
+	SceneTransitions.change_to("res://scenes/ui/MainMenu.tscn")

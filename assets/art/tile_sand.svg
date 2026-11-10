@@ -1,5 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect width="128" height="128" fill="#d97706" opacity="0.85"/>
-  <path d="M 0 30 Q 32 10 64 30 T 128 30" fill="none" stroke="#b45309" stroke-width="2" opacity="0.4"/>
-  <path d="M 0 90 Q 32 70 64 90 T 128 90" fill="none" stroke="#b45309" stroke-width="2" opacity="0.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="358" viewBox="0 0 512 358">
+  <defs>
+    <linearGradient id="sand" x1="0" y1="0" x2="0.9" y2="1">
+      <stop stop-color="#e4c17e"/>
+      <stop offset="0.52" stop-color="#c99a58"/>
+      <stop offset="1" stop-color="#a9743d"/>
+    </linearGradient>
+    <pattern id="grain" width="28" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="6" r="1.3" fill="#fff0c4" opacity="0.3"/>
+      <circle cx="19" cy="17" r="1.5" fill="#734b2a" opacity="0.22"/>
+      <path d="M10 21l5-2M23 3l3 1" stroke="#fff0c4" stroke-width="1" opacity="0.25"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="358" fill="url(#sand)"/>
+  <rect width="512" height="358" fill="url(#grain)"/>
+  <path d="M-20 62c75-34 134-28 202 8s132 39 205 6 108-37 153-18M-20 81c83-33 137-19 202 13s131 34 202 5 113-29 153-14M-20 284c73-31 137-29 208 3s130 37 201 8 103-32 153-17" fill="none" stroke="#f3d9a1" stroke-width="3" opacity="0.38"/>
+  <path d="M0 132c68-27 119-16 174 8 51 22 107 23 162 0 70-30 123-27 176-8v63c-57-17-112-15-170 11-63 28-132 23-193-3-54-23-98-28-149-8z" fill="#d8af70" opacity="0.28"/>
+  <path d="M24 221c45-19 88-17 128 2m-130 9c43-18 83-16 121 3m238-185c39-15 76-13 112 4m-112 9c35-13 68-11 101 4" fill="none" stroke="#8f6237" stroke-width="4" stroke-linecap="round" opacity="0.42"/>
+  <path d="M197 67c26 12 37 30 35 52m8-47c25 15 34 34 28 54m-97 145c29-16 56-15 81 5m10-15c22-11 45-9 68 7" fill="none" stroke="#80603d" stroke-width="5" stroke-dasharray="3 9" stroke-linecap="round" opacity="0.45"/>
+  <g fill="#70543a" stroke="#a37a4d" stroke-width="3">
+    <path d="M67 115l18-15 22 5 12 17-13 17-28 1-14-12z"/>
+    <path d="M380 92l15-14 21 4 13 16-10 18-25 3-16-12z"/>
+    <path d="M300 294l19-17 24 6 9 18-17 17-25-3z"/>
+    <path d="M455 230l12-10 17 4 6 13-13 13-18-4z"/>
+  </g>
+  <g fill="none" stroke="#557343" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M148 178v-25m0 10-12-10m12 18 12-12M430 300v-28m0 12-13-11m13 19 13-13"/>
+    <path d="M24 279v-19m0 9-9-8m9 14 9-9" stroke-width="5"/>
+  </g>
+  <g fill="#71824b" opacity="0.8">
+    <path d="M167 183q-18-17-29-2 12 12 29 2m1 1q8-20 23-13-4 17-23 13M451 303q-16-15-26-2 11 11 26 2m1 1q8-18 21-12-4 15-21 12"/>
+    <circle cx="25" cy="264" r="7"/><circle cx="37" cy="267" r="5"/>
+  </g>
+  <path d="M38 27h436v304H38z" fill="none" stroke="#f0d7a4" stroke-width="3" stroke-dasharray="18 13" opacity="0.45"/>
 </svg>

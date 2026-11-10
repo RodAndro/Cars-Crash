@@ -1,6 +1,6 @@
 import os
 
-BASE_DIR = r"c:\Users\Rodan\Projects\Cars-Crash"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEVELS_DIR = os.path.join(BASE_DIR, "scenes", "levels")
 os.makedirs(LEVELS_DIR, exist_ok=True)
 
@@ -11,8 +11,8 @@ def write_file(filename, content):
     print("Created level scene:", filename)
 
 # Helper template generator for Level scenes
-def generate_level_tscn(level_idx, tile_art, obstacles_code, bounds_str, extra_nodes=""):
-    return f"""[gd_scene load_steps=11 format=3]
+def generate_level_tscn(level_idx, tile_art, obstacles_code, bounds_str, extra_nodes="", accent_color="Color(1, 1, 1, 1)", floor_tint="Color(1, 1, 1, 1)"):
+    return f"""[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/LevelManager.gd" id="1_mgr"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="2_hud"]
@@ -48,13 +48,14 @@ arena_bounds = {bounds_str}
 
 [node name="Floor" type="Sprite2D" parent="."]
 texture_repeat = 2
-scale = Vector2(20, 14)
+scale = Vector2(1.667, 1.667)
+modulate = {floor_tint}
 texture = ExtResource("3_tile")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 128)
+region_rect = Rect2(0, 0, 1536, 1074)
 
 [node name="CenterMarking" type="Sprite2D" parent="."]
-scale = Vector2(1.8, 1.8)
+scale = Vector2(0.9, 0.9)
 texture = ExtResource("4_markings")
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
@@ -111,18 +112,40 @@ shape = SubResource("RectangleShape2D_wall_v")
 [node name="ChevronsTop" type="Sprite2D" parent="Walls"]
 texture_repeat = 2
 position = Vector2(0, -805)
-scale = Vector2(19, 1)
+scale = Vector2(2.375, 0.125)
+modulate = {accent_color}
 texture = ExtResource("5_chevrons")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 32)
+region_rect = Rect2(0, 0, 1024, 256)
 
 [node name="ChevronsBottom" type="Sprite2D" parent="Walls"]
 texture_repeat = 2
 position = Vector2(0, 805)
-scale = Vector2(19, 1)
+scale = Vector2(2.375, 0.125)
+modulate = {accent_color}
 texture = ExtResource("5_chevrons")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 32)
+region_rect = Rect2(0, 0, 1024, 256)
+
+[node name="ChevronsLeft" type="Sprite2D" parent="Walls"]
+texture_repeat = 2
+position = Vector2(-1205, 0)
+rotation = 1.5708
+scale = Vector2(1.613, 0.125)
+modulate = {accent_color}
+texture = ExtResource("5_chevrons")
+region_enabled = true
+region_rect = Rect2(0, 0, 1024, 256)
+
+[node name="ChevronsRight" type="Sprite2D" parent="Walls"]
+texture_repeat = 2
+position = Vector2(1205, 0)
+rotation = 1.5708
+scale = Vector2(1.613, 0.125)
+modulate = {accent_color}
+texture = ExtResource("5_chevrons")
+region_enabled = true
+region_rect = Rect2(0, 0, 1024, 256)
 
 {obstacles_code}
 {extra_nodes}
@@ -331,12 +354,26 @@ shape = SubResource("RectangleShape2D_laser")
 
 standard_bounds = 'Rect2(-1100, -750, 2200, 1500)'
 tight_bounds = 'Rect2(-900, -600, 1800, 1200)'
+theme_accents = {
+    1: "Color(0.94, 0.97, 1, 1)",
+    2: "Color(1, 0.72, 0.4, 1)",
+    3: "Color(0.35, 0.9, 1, 1)",
+    4: "Color(0.84, 0.68, 0.48, 1)",
+    5: "Color(1, 0.84, 0.38, 1)"
+}
+theme_floor_tints = {
+    1: "Color(0.88, 0.9, 0.92, 1)",
+    2: "Color(0.82, 0.8, 0.74, 1)",
+    3: "Color(0.72, 0.78, 0.84, 1)",
+    4: "Color(0.8, 0.81, 0.8, 1)",
+    5: "Color(0.82, 0.8, 0.73, 1)"
+}
 
-write_file("Arena.tscn", generate_level_tscn(1, "res://assets/art/tile_asphalt.svg", obs_l1, standard_bounds))
-write_file("Level01.tscn", generate_level_tscn(1, "res://assets/art/tile_asphalt.svg", obs_l1, standard_bounds))
-write_file("Level02.tscn", generate_level_tscn(2, "res://assets/art/tile_sand.svg", obs_l2, standard_bounds))
-write_file("Level03.tscn", generate_level_tscn(3, "res://assets/art/tile_neon.svg", obs_l3, standard_bounds))
-write_file("Level04.tscn", generate_level_tscn(4, "res://assets/art/tile_junkyard.svg", obs_l4, tight_bounds))
-write_file("Level05.tscn", generate_level_tscn(5, "res://assets/art/tile_champion.svg", obs_l5, standard_bounds))
+write_file("Arena.tscn", generate_level_tscn(1, "res://assets/art/tile_asphalt.svg", obs_l1, standard_bounds, accent_color=theme_accents[1], floor_tint=theme_floor_tints[1]))
+write_file("Level01.tscn", generate_level_tscn(1, "res://assets/art/tile_asphalt.svg", obs_l1, standard_bounds, accent_color=theme_accents[1], floor_tint=theme_floor_tints[1]))
+write_file("Level02.tscn", generate_level_tscn(2, "res://assets/art/tile_sand.svg", obs_l2, standard_bounds, accent_color=theme_accents[2], floor_tint=theme_floor_tints[2]))
+write_file("Level03.tscn", generate_level_tscn(3, "res://assets/art/tile_neon.svg", obs_l3, standard_bounds, accent_color=theme_accents[3], floor_tint=theme_floor_tints[3]))
+write_file("Level04.tscn", generate_level_tscn(4, "res://assets/art/tile_junkyard.svg", obs_l4, tight_bounds, accent_color=theme_accents[4], floor_tint=theme_floor_tints[4]))
+write_file("Level05.tscn", generate_level_tscn(5, "res://assets/art/tile_champion.svg", obs_l5, standard_bounds, accent_color=theme_accents[5], floor_tint=theme_floor_tints[5]))
 
 print("All arena levels regenerated with stadium markings and chevron racing barriers!")

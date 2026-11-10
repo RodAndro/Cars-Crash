@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/Lobby.gd" id="1_lobby"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PageAtmosphere.tscn" id="2_atmosphere"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
 bg_color = Color(0.08, 0.12, 0.2, 0.94)
@@ -104,6 +105,8 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.05, 0.07, 0.13, 1)
 
+[node name="PageAtmosphere" parent="." instance=ExtResource("2_atmosphere")]
+
 [node name="HeaderLabel" type="Label" parent="."]
 layout_mode = 1
 anchors_preset = 5
@@ -202,8 +205,22 @@ theme_override_constants/separation = 6
 layout_mode = 2
 theme_override_colors/font_color = Color(0.35, 0.95, 0.5, 1)
 theme_override_font_sizes/font_size = 18
-text = "Local Wi-Fi IP Address:"
+text = "Local Wi-Fi IP addresses:"
 horizontal_alignment = 1
+
+[node name="PlayerCountLabel" type="Label" parent="Card/Content/HostInfoBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Players connected: 1 / 4"
+horizontal_alignment = 1
+
+[node name="StartMatchButton" type="Button" parent="Card/Content/HostInfoBox/VBox"]
+custom_minimum_size = Vector2(230, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_host")
+text = "START MATCH"
 
 [node name="BackButton" type="Button" parent="."]
 custom_minimum_size = Vector2(130, 46)

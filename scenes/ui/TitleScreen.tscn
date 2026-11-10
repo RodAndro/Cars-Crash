@@ -1,13 +1,15 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/TitleScreen.gd" id="1_title"]
-[ext_resource type="Texture2D" path="res://assets/art/logo_title.svg" id="2_logo"]
-[ext_resource type="Texture2D" path="res://assets/art/podium_glow.svg" id="3_podium"]
-[ext_resource type="Texture2D" path="res://assets/art/car_shadow.svg" id="4_shadow"]
-[ext_resource type="Texture2D" path="res://assets/art/player_car.svg" id="5_car"]
+[ext_resource type="Texture2D" path="res://assets/art/podium_glow.svg" id="2_podium"]
+[ext_resource type="Texture2D" path="res://assets/art/car_shadow.svg" id="3_shadow"]
+[ext_resource type="Texture2D" path="res://assets/art/player_car.svg" id="4_car"]
+[ext_resource type="Texture2D" path="res://assets/art/tile_asphalt.svg" id="5_asphalt"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_star_filled.svg" id="6_star"]
+[ext_resource type="Texture2D" path="res://assets/art/crown.svg" id="7_crown"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
-bg_color = Color(0.08, 0.48, 0.88, 1)
+bg_color = Color(0.04, 0.42, 0.82, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -20,6 +22,33 @@ corner_radius_bottom_left = 22
 shadow_color = Color(0, 0, 0, 0.5)
 shadow_size = 10
 shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.08, 0.56, 0.96, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.55, 0.9, 1, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 14
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.03, 0.32, 0.66, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3, 0.72, 0.98, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
 bg_color = Color(0.08, 0.12, 0.2, 0.85)
@@ -36,6 +65,30 @@ content_margin_left = 18.0
 content_margin_top = 6.0
 content_margin_right = 18.0
 content_margin_bottom = 6.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_stars"]
+emission_shape = 3
+emission_box_extents = Vector3(640, 360, 1)
+direction = Vector3(0, -1, 0)
+spread = 42.0
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
+gravity = Vector3(0, -2, 0)
+scale_min = 0.08
+scale_max = 0.2
+color = Color(0.36, 0.84, 1, 0.8)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_crowns"]
+emission_shape = 3
+emission_box_extents = Vector3(640, 360, 1)
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 3.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, -1, 0)
+scale_min = 0.06
+scale_max = 0.14
+color = Color(1, 0.78, 0.28, 0.82)
 
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
@@ -55,27 +108,83 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.05, 0.07, 0.13, 1)
 
-[node name="LogoContainer" type="Control" parent="."]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -280.0
-offset_top = 28.0
-offset_right = 280.0
-offset_bottom = 208.0
-grow_horizontal = 2
-
-[node name="LogoTexture" type="TextureRect" parent="LogoContainer"]
+[node name="AsphaltPattern" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_logo")
+texture = ExtResource("5_asphalt")
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 1
+modulate = Color(0.55, 0.7, 0.9, 0.12)
+mouse_filter = 2
+
+[node name="ParticleLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StarParticles" type="GPUParticles2D" parent="ParticleLayer"]
+position = Vector2(640, 360)
+emitting = true
+amount = 28
+lifetime = 9.0
+preprocess = 0.0
+visibility_rect = Rect2(-700, -400, 1400, 800)
+process_material = SubResource("ParticleProcessMaterial_stars")
+texture = ExtResource("6_star")
+
+[node name="CrownParticles" type="GPUParticles2D" parent="ParticleLayer"]
+position = Vector2(640, 360)
+emitting = true
+amount = 14
+lifetime = 11.0
+preprocess = 0.0
+visibility_rect = Rect2(-700, -400, 1400, 800)
+process_material = SubResource("ParticleProcessMaterial_crowns")
+texture = ExtResource("7_crown")
+
+[node name="BrandTitle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -340.0
+offset_top = 44.0
+offset_right = 340.0
+offset_bottom = 112.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.28, 1)
+theme_override_colors/font_outline_color = Color(0.32, 0.14, 0.03, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 56
+text = "CROWN RUSH"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="BrandSubtitle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 112.0
+offset_right = 260.0
+offset_bottom = 146.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.32, 0.84, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "ARENA SHOWDOWN"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
 
 [node name="ShowcasePodium" type="Control" parent="."]
 layout_mode = 1
@@ -84,10 +193,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -20.0
-offset_right = 200.0
-offset_bottom = 180.0
+offset_left = -260.0
+offset_top = -90.0
+offset_right = 260.0
+offset_bottom = 110.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -99,7 +208,7 @@ anchor_bottom = 1.0
 offset_top = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_podium")
+texture = ExtResource("2_podium")
 expand_mode = 1
 stretch_mode = 5
 
@@ -110,13 +219,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -75.0
-offset_top = 22.0
-offset_right = 75.0
-offset_bottom = 78.0
+offset_left = -110.0
+offset_top = 38.0
+offset_right = 110.0
+offset_bottom = 94.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("4_shadow")
+texture = ExtResource("3_shadow")
 expand_mode = 1
 stretch_mode = 5
 
@@ -127,14 +236,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -70.0
-offset_top = 5.0
-offset_right = 70.0
-offset_bottom = 65.0
+offset_left = -110.0
+offset_top = -12.0
+offset_right = 110.0
+offset_bottom = 82.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(70, 30)
-texture = ExtResource("5_car")
+pivot_offset = Vector2(110, 47)
+texture = ExtResource("4_car")
 expand_mode = 1
 stretch_mode = 5
 
@@ -162,6 +271,8 @@ theme_override_colors/font_outline_color = Color(0.05, 0.2, 0.4, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 text = "TAP TO PLAY"
 
 [node name="CourseBadge" type="PanelContainer" parent="."]
@@ -183,5 +294,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.75, 0.9, 1)
 theme_override_font_sizes/font_size = 14
-text = "ITSD 85 • Mobile Game Development Demo"
+text = "Created by Rod Andro Cutillar"
 horizontal_alignment = 1
+mouse_filter = 2

@@ -17,10 +17,11 @@ script = ExtResource("1_online")
 
 [node name="Floor" type="Sprite2D" parent="."]
 texture_repeat = 2
-scale = Vector2(20, 14)
+scale = Vector2(1.667, 1.667)
+modulate = Color(0.82, 0.8, 0.73, 1)
 texture = ExtResource("3_tile")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 128)
+region_rect = Rect2(0, 0, 1536, 1074)
 
 [node name="HostSpawn" type="Marker2D" parent="."]
 position = Vector2(-350, 0)
@@ -28,6 +29,12 @@ position = Vector2(-350, 0)
 [node name="GuestSpawn" type="Marker2D" parent="."]
 position = Vector2(350, 0)
 rotation = 3.14159
+
+[node name="PlayerSpawn3" type="Marker2D" parent="."]
+position = Vector2(0, -350)
+
+[node name="PlayerSpawn4" type="Marker2D" parent="."]
+position = Vector2(0, 350)
 
 [node name="Walls" type="StaticBody2D" parent="."]
 collision_layer = 2

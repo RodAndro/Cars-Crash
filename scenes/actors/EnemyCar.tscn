@@ -21,6 +21,7 @@ scale = Vector2(0.9, 0.9)
 texture = ExtResource("2_shadow")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_body")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

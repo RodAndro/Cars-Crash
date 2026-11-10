@@ -6,10 +6,16 @@
     </linearGradient>
   </defs>
   <!-- Outer Battle Circle -->
-  <circle cx="150" cy="150" r="140" fill="none" stroke="#f59e0b" stroke-width="4" stroke-opacity="0.35" stroke-dasharray="16,10"/>
+  <circle cx="150" cy="150" r="140" fill="none" stroke="#f59e0b" stroke-width="4" stroke-opacity="0.5" stroke-dasharray="16,10"/>
+  <circle cx="150" cy="150" r="124" fill="none" stroke="#f8d477" stroke-width="1.5" stroke-opacity="0.42"/>
   <circle cx="150" cy="150" r="110" fill="url(#ringGrad)"/>
-  <circle cx="150" cy="150" r="70" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.2"/>
+  <circle cx="150" cy="150" r="86" fill="none" stroke="#d7dee5" stroke-width="1.5" stroke-opacity="0.25" stroke-dasharray="3 8"/>
+  <circle cx="150" cy="150" r="70" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.3"/>
   
   <!-- Center Star/Crown Motif -->
   <polygon points="150,90 162,125 198,125 168,146 180,180 150,158 120,180 132,146 102,125 138,125" fill="#fde047" opacity="0.3"/>
+  <path d="M150 40v28m0 164v28M40 150h28m164 0h28" stroke="#f8d477" stroke-width="3" stroke-opacity="0.5"/>
+  <g fill="#fcd34d" opacity="0.72">
+    <circle cx="150" cy="10" r="3"/><circle cx="150" cy="290" r="3"/><circle cx="10" cy="150" r="3"/><circle cx="290" cy="150" r="3"/>
+  </g>
 </svg>

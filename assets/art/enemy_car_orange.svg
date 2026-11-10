@@ -4,13 +4,17 @@
       <stop offset="0%" stop-color="#c2410c"/>
       <stop offset="100%" stop-color="#f97316"/>
     </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffedd5"/><stop offset="0.32" stop-color="#38251e"/><stop offset="1" stop-color="#111318"/></linearGradient>
   </defs>
-  <rect x="14" y="2" width="18" height="8" rx="3" fill="#18181b"/>
-  <rect x="64" y="2" width="18" height="8" rx="3" fill="#18181b"/>
-  <rect x="14" y="44" width="18" height="8" rx="3" fill="#18181b"/>
-  <rect x="64" y="44" width="18" height="8" rx="3" fill="#18181b"/>
-  <path d="M 10 12 L 78 12 L 94 27 L 78 42 L 10 42 Z" fill="url(#orangeGrad)" stroke="#7c2d12" stroke-width="2"/>
-  <polygon points="34,16 66,16 56,38 34,38" fill="#18181b"/>
-  <circle cx="46" cy="27" r="5" fill="#f97316"/>
-  <rect x="46" y="25" width="16" height="4" fill="#27272a"/>
+  <g fill="#15171b" stroke="#05070b" stroke-width="1"><rect x="13" y="2" width="19" height="11" rx="4"/><rect x="66" y="2" width="19" height="11" rx="4"/><rect x="13" y="41" width="19" height="11" rx="4"/><rect x="66" y="41" width="19" height="11" rx="4"/></g>
+  <g stroke="#71717a" stroke-width="1"><path d="M17 4v7m5-7v7m5-7v7m43-7v7m5-7v7m5-7v7M17 43v7m5-7v7m5-7v7m43-7v7m5-7v7m5-7v7"/></g>
+  <path d="M4 20l9-10h59l12 5 12 9v6l-12 9-12 5H13L4 34l-3-7z" fill="url(#orangeGrad)" stroke="#7c2d12" stroke-width="2"/>
+  <path d="M4 20l13-4 9 11-9 11-13-4m72-20 8 4 9 9v2l-9 8-9-5 5-9z" fill="#c2410c" stroke="#fed7aa" stroke-width="1"/>
+  <path d="M15 20h16l8 7-8 7H15l-5-7z" fill="#fdba74" opacity="0.8"/>
+  <path d="M35 13h26l13 8-5 15-12 7H36l-9-9V22z" fill="url(#glass)" stroke="#ffedd5" stroke-width="1.2"/>
+  <path d="M34 16h8v22h-8zm13 0h10l9 6v4H47z" fill="#fff7ed" opacity="0.18"/>
+  <path d="M16 23h18l3 3H15zm0 6h18l-3 3H15m49-12h9l4 3H69z" fill="#fff7ed" opacity="0.82"/>
+  <circle cx="47" cy="27" r="6.5" fill="#2a211e" stroke="#fdba74" stroke-width="1.5"/><circle cx="47" cy="27" r="3" fill="#fb923c"/>
+  <path d="M47 24h20v6H47zm20 1h14v4H67z" fill="#27272a" stroke="#7c2d12" stroke-width="1"/>
+  <path d="M1 22h8v4H1zm0 6h8v4H1" fill="#fef3c7"/><path d="M19 13h8m42 28h8" stroke="#7c2d12" stroke-width="1.5"/>
 </svg>

@@ -1,6 +1,6 @@
 import os
 
-BASE_DIR = r"c:\Users\Rodan\Projects\Cars-Crash"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UI_DIR = os.path.join(BASE_DIR, "scenes", "ui")
 os.makedirs(UI_DIR, exist_ok=True)
 
@@ -126,7 +126,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/font_color = Color(0.4, 0.5, 0.65, 1)
 theme_override_font_sizes/font_size = 14
-text = "ITSD 85 - Mobile Game Development Demo"
+text = "GAME BY: ROD ANDRO CUTILLAR"
 horizontal_alignment = 1
 """
 

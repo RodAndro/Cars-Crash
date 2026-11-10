@@ -1,6 +1,6 @@
 import os
 
-BASE_DIR = r"c:\Users\Rodan\Projects\Cars-Crash"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UI_DIR = os.path.join(BASE_DIR, "scenes", "ui")
 ACTORS_DIR = os.path.join(BASE_DIR, "scenes", "actors")
 LEVELS_DIR = os.path.join(BASE_DIR, "scenes", "levels")
@@ -199,7 +199,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.75, 0.9, 1)
 theme_override_font_sizes/font_size = 14
-text = "ITSD 85 • Mobile Game Development Demo"
+text = "GAME • ROD ANDRO CUTILLAR"
 horizontal_alignment = 1
 """
 

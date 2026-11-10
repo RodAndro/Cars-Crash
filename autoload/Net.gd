@@ -1,10 +1,10 @@
 extends Node
 
 ## Crown Rush: Arena Showdown - Net Autoload
-## Handles high-level ENet peer networking for local Wi-Fi 2-player arena battles.
+## Handles high-level ENet peer networking for local Wi-Fi battles with 2-4 players.
 
 const DEFAULT_PORT: int = 7777
-const MAX_PLAYERS: int = 2
+const MAX_PLAYERS: int = 4
 const ONLINE_ARENA_PATH: String = "res://scenes/levels/OnlineArena.tscn"
 
 # State
@@ -14,6 +14,8 @@ var is_connected_to_match: bool = false
 var opponent_peer_id: int = 0
 var local_peer_id: int = 1
 var host_ip: String = ""
+var player_peer_ids: Array[int] = []
+var is_match_started: bool = false
 
 # Signals for UI and Gameplay handlers
 signal host_started(ip_list: Array[String], port: int)
@@ -23,6 +25,7 @@ signal connected_ok
 signal connect_failed(error_message: String)
 signal match_disconnected(reason: String)
 signal match_start_requested
+signal lobby_updated(player_ids: Array[int])
 
 func _ready() -> void:
 	# Connect to Godot multiplayer signals
@@ -36,7 +39,7 @@ func _ready() -> void:
 func host_game(port: int = DEFAULT_PORT) -> Error:
 	disconnect_match()
 	peer = ENetMultiplayerPeer.new()
-	var err: Error = peer.create_server(port, MAX_PLAYERS)
+	var err: Error = peer.create_server(port, MAX_PLAYERS - 1)
 	if err != OK:
 		peer = null
 		return err
@@ -46,9 +49,12 @@ func host_game(port: int = DEFAULT_PORT) -> Error:
 	is_connected_to_match = false
 	local_peer_id = 1
 	opponent_peer_id = 0
+	player_peer_ids = [1]
+	is_match_started = false
 	
 	var ips: Array[String] = get_local_ip_addresses()
 	emit_signal("host_started", ips, port)
+	emit_signal("lobby_updated", get_active_player_ids())
 	return OK
 
 ## Connects to a host game at the target IP address and port
@@ -84,6 +90,8 @@ func disconnect_match(reason: String = "") -> void:
 	is_connected_to_match = false
 	opponent_peer_id = 0
 	local_peer_id = 1
+	player_peer_ids.clear()
+	is_match_started = false
 	
 	if was_connected and not reason.is_empty():
 		emit_signal("match_disconnected", reason)
@@ -110,43 +118,89 @@ func get_primary_ip() -> String:
 	var ips: Array[String] = get_local_ip_addresses()
 	return ips[0] if not ips.is_empty() else "127.0.0.1"
 
+func get_active_player_ids() -> Array[int]:
+	var ids: Array[int] = []
+	for peer_id in player_peer_ids:
+		ids.append(peer_id)
+	return ids
+
+func request_start_match() -> bool:
+	if not is_host or is_match_started or player_peer_ids.size() < 2 or player_peer_ids.size() > MAX_PLAYERS:
+		return false
+	is_match_started = true
+	rpc("rpc_start_match")
+	return true
+
 # --- Godot Multiplayer Signal Callbacks ---
 
 func _on_peer_connected(id: int) -> void:
-	opponent_peer_id = id
-	is_connected_to_match = true
+	if is_match_started and is_host:
+		peer.disconnect_peer(id)
+		return
+	if not player_peer_ids.has(id):
+		player_peer_ids.append(id)
+		player_peer_ids.sort()
+	_update_primary_opponent_peer_id()
+	is_connected_to_match = player_peer_ids.size() > 1
 	emit_signal("peer_joined", id)
-	
-	# If we are host and opponent just joined, trigger match start!
 	if is_host:
-		# Short delay to allow client handshake to complete
-		get_tree().create_timer(0.4).timeout.connect(func():
-			rpc("rpc_start_match")
-		)
+		rpc("rpc_sync_lobby_players", get_active_player_ids())
+	emit_signal("lobby_updated", get_active_player_ids())
 
 func _on_peer_disconnected(id: int) -> void:
-	if id == opponent_peer_id or not is_host:
-		var reason: String = "The other player has disconnected."
-		disconnect_match(reason)
-		emit_signal("peer_left", id)
+	if player_peer_ids.has(id):
+		player_peer_ids.erase(id)
+	_update_primary_opponent_peer_id()
+	emit_signal("peer_left", id)
+	emit_signal("lobby_updated", get_active_player_ids())
+	if is_host:
+		rpc("rpc_sync_lobby_players", get_active_player_ids())
+	if is_match_started and player_peer_ids.size() < 2:
+		disconnect_match("Not enough players remain to continue the match.")
 
 func _on_connected_to_server() -> void:
 	local_peer_id = multiplayer.get_unique_id()
+	player_peer_ids = [1, local_peer_id]
+	player_peer_ids.sort()
+	_update_primary_opponent_peer_id()
 	is_connected_to_match = true
 	emit_signal("connected_ok")
+	emit_signal("lobby_updated", get_active_player_ids())
 
 func _on_connection_failed() -> void:
 	disconnect_match()
 	emit_signal("connect_failed", "Unable to connect. Check that both devices are connected to the same Wi-Fi network and verify the host IP address.")
 
 func _on_server_disconnected() -> void:
-	var reason: String = "The other player has disconnected."
+	var reason: String = "The host has disconnected."
 	disconnect_match(reason)
+
+func _update_primary_opponent_peer_id() -> void:
+	opponent_peer_id = 0
+	for peer_id in player_peer_ids:
+		if peer_id != local_peer_id:
+			opponent_peer_id = peer_id
+			return
 
 # --- Remote Procedure Calls ---
 
+@rpc("authority", "call_remote", "reliable")
+func rpc_sync_lobby_players(peer_ids: Array[int]) -> void:
+	var previous_peer_ids: Array[int] = player_peer_ids.duplicate()
+	player_peer_ids.clear()
+	for peer_id in peer_ids:
+		if not player_peer_ids.has(peer_id):
+			player_peer_ids.append(peer_id)
+	player_peer_ids.sort()
+	_update_primary_opponent_peer_id()
+	for previous_peer_id in previous_peer_ids:
+		if not player_peer_ids.has(previous_peer_id):
+			emit_signal("peer_left", previous_peer_id)
+	emit_signal("lobby_updated", get_active_player_ids())
+
 @rpc("authority", "call_local", "reliable")
 func rpc_start_match() -> void:
+	is_match_started = true
 	GameState.is_online_match = true
+	GameState.is_endless_mode = false
 	emit_signal("match_start_requested")
-	get_tree().change_scene_to_file(ONLINE_ARENA_PATH)

@@ -1,6 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect width="128" height="128" fill="#1e293b"/>
-  <rect x="1" y="1" width="126" height="126" fill="none" stroke="#334155" stroke-width="1" opacity="0.4"/>
-  <circle cx="24" cy="40" r="2" fill="#0f172a" opacity="0.4"/>
-  <circle cx="88" cy="92" r="3" fill="#0f172a" opacity="0.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="358" viewBox="0 0 512 358">
+  <defs>
+    <linearGradient id="road" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#39434a"/>
+      <stop offset="0.55" stop-color="#28323a"/>
+      <stop offset="1" stop-color="#202a31"/>
+    </linearGradient>
+    <pattern id="aggregate" width="34" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="7" r="1.2" fill="#82909a" opacity="0.26"/>
+      <circle cx="23" cy="19" r="1" fill="#0d151b" opacity="0.42"/>
+      <path d="M11 25l4-1M28 4l3 1" stroke="#7c8991" stroke-width="1" opacity="0.18"/>
+    </pattern>
+    <linearGradient id="oil" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#121b22" stop-opacity="0.62"/>
+      <stop offset="0.6" stop-color="#53616a" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#10171d" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="358" fill="url(#road)"/>
+  <rect width="512" height="358" fill="url(#aggregate)"/>
+  <path d="M0 26H512M0 332H512" stroke="#111a20" stroke-width="16" opacity="0.44"/>
+  <path d="M0 31H512M0 327H512" stroke="#e8b94f" stroke-width="3" stroke-dasharray="30 18" opacity="0.72"/>
+  <path d="M42 0V358M470 0V358" stroke="#11191f" stroke-width="8" opacity="0.28"/>
+  <path d="M54 0V358M458 0V358" stroke="#d7dce0" stroke-width="2" stroke-dasharray="18 21" opacity="0.32"/>
+  <path d="M85 57c34 20 32 47 4 67m0 0c-17 13-13 35 12 49m290-126c-32 19-28 43-5 60m-12 103c33-16 36-39 14-58" fill="none" stroke="#111a20" stroke-width="8" stroke-linecap="round" opacity="0.42"/>
+  <path d="M118 212l-19 13 7 11-17 15m257-194 14 12-8 12 19 14m-86 173 17-11-4-14 16-9" fill="none" stroke="#141d23" stroke-width="3" opacity="0.68"/>
+  <ellipse cx="190" cy="97" rx="33" ry="13" fill="url(#oil)" transform="rotate(-22 190 97)"/>
+  <ellipse cx="352" cy="251" rx="27" ry="10" fill="url(#oil)" transform="rotate(18 352 251)"/>
+  <path d="M170 294c20-17 39-17 59 0m-55 7c17-13 34-13 51 0m148-246c-17-12-34-12-51 0" fill="none" stroke="#0d151a" stroke-width="4" stroke-linecap="round" opacity="0.36"/>
+  <g fill="#a3adb3" opacity="0.42">
+    <circle cx="72" cy="154" r="2"/><circle cx="241" cy="64" r="1.5"/><circle cx="426" cy="119" r="2"/>
+    <circle cx="285" cy="302" r="1.5"/><circle cx="138" cy="275" r="2"/><circle cx="392" cy="48" r="1.5"/>
+  </g>
+  <path d="M18 45h18v2H18zm458 264h-18v-2h18z" fill="#d5d9dc" opacity="0.5"/>
 </svg>

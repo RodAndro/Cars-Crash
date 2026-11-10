@@ -2,8 +2,8 @@ extends Control
 
 ## Crown Rush: Arena Showdown - Mode Selection
 
-@onready var offline_btn: Button = $ModeContainer/OfflineCard/OfflineButton
-@onready var online_btn: Button = $ModeContainer/OnlineCard/OnlineButton
+@onready var offline_btn: Button = $ModeContainer/OfflineCard/VBox/OfflineButton
+@onready var online_btn: Button = $ModeContainer/OnlineCard/VBox/OnlineButton
 @onready var back_btn: Button = $BackButton
 
 func _ready() -> void:
@@ -14,13 +14,15 @@ func _ready() -> void:
 func _on_offline_pressed() -> void:
 	AudioManager.play_click()
 	GameState.is_online_match = false
-	get_tree().change_scene_to_file("res://scenes/ui/LevelSelect.tscn")
+	GameState.menu_return_scene = "res://scenes/ui/ModeSelect.tscn"
+	SceneTransitions.change_to("res://scenes/ui/LevelSelect.tscn")
 
 func _on_online_pressed() -> void:
 	AudioManager.play_click()
 	GameState.is_online_match = true
-	get_tree().change_scene_to_file("res://scenes/ui/Lobby.tscn")
+	GameState.menu_return_scene = "res://scenes/ui/ModeSelect.tscn"
+	SceneTransitions.change_to("res://scenes/ui/Lobby.tscn")
 
 func _on_back_pressed() -> void:
 	AudioManager.play_click()
-	get_tree().change_scene_to_file("res://scenes/ui/MainMenu.tscn")
+	SceneTransitions.change_to("res://scenes/ui/MainMenu.tscn")

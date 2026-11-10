@@ -47,6 +47,7 @@ func _setup_bonus_settings() -> void:
 	skin_btn.item_selected.connect(func(idx: int):
 		AudioManager.play_click()
 		GameState.selected_vehicle_skin = idx
+		GameState.save_progress()
 	)
 	skin_box.add_child(skin_btn)
 	list.add_child(skin_box)
@@ -63,9 +64,15 @@ func _setup_bonus_settings() -> void:
 	var name_edit: LineEdit = LineEdit.new()
 	name_edit.text = GameState.player_name
 	name_edit.custom_minimum_size = Vector2(180, 36)
+	name_edit.max_length = 16
 	name_edit.text_changed.connect(func(new_text: String):
-		var clean: String = new_text.strip_edges()
-		GameState.player_name = clean if not clean.is_empty() else "Player 1"
+		GameState.player_name = new_text.strip_edges()
+	)
+	name_edit.focus_exited.connect(func():
+		if GameState.player_name.is_empty():
+			GameState.player_name = "Player 1"
+			name_edit.text = GameState.player_name
+		GameState.save_progress()
 	)
 	name_box.add_child(name_edit)
 	list.add_child(name_box)
@@ -101,4 +108,4 @@ func _on_reset_pressed() -> void:
 func _on_back_pressed() -> void:
 	AudioManager.play_click()
 	GameState.save_progress()
-	get_tree().change_scene_to_file("res://scenes/ui/MainMenu.tscn")
+	SceneTransitions.change_to("res://scenes/ui/MainMenu.tscn")

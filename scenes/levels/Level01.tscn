@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/LevelManager.gd" id="1_mgr"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="2_hud"]
@@ -34,13 +34,14 @@ arena_bounds = Rect2(-1100, -750, 2200, 1500)
 
 [node name="Floor" type="Sprite2D" parent="."]
 texture_repeat = 2
-scale = Vector2(20, 14)
+scale = Vector2(1.667, 1.667)
+modulate = Color(0.88, 0.9, 0.92, 1)
 texture = ExtResource("3_tile")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 128)
+region_rect = Rect2(0, 0, 1536, 1074)
 
 [node name="CenterMarking" type="Sprite2D" parent="."]
-scale = Vector2(1.8, 1.8)
+scale = Vector2(0.9, 0.9)
 texture = ExtResource("4_markings")
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
@@ -97,18 +98,40 @@ shape = SubResource("RectangleShape2D_wall_v")
 [node name="ChevronsTop" type="Sprite2D" parent="Walls"]
 texture_repeat = 2
 position = Vector2(0, -805)
-scale = Vector2(19, 1)
+scale = Vector2(2.375, 0.125)
+modulate = Color(0.94, 0.97, 1, 1)
 texture = ExtResource("5_chevrons")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 32)
+region_rect = Rect2(0, 0, 1024, 256)
 
 [node name="ChevronsBottom" type="Sprite2D" parent="Walls"]
 texture_repeat = 2
 position = Vector2(0, 805)
-scale = Vector2(19, 1)
+scale = Vector2(2.375, 0.125)
+modulate = Color(0.94, 0.97, 1, 1)
 texture = ExtResource("5_chevrons")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 32)
+region_rect = Rect2(0, 0, 1024, 256)
+
+[node name="ChevronsLeft" type="Sprite2D" parent="Walls"]
+texture_repeat = 2
+position = Vector2(-1205, 0)
+rotation = 1.5708
+scale = Vector2(1.613, 0.125)
+modulate = Color(0.94, 0.97, 1, 1)
+texture = ExtResource("5_chevrons")
+region_enabled = true
+region_rect = Rect2(0, 0, 1024, 256)
+
+[node name="ChevronsRight" type="Sprite2D" parent="Walls"]
+texture_repeat = 2
+position = Vector2(1205, 0)
+rotation = 1.5708
+scale = Vector2(1.613, 0.125)
+modulate = Color(0.94, 0.97, 1, 1)
+texture = ExtResource("5_chevrons")
+region_enabled = true
+region_rect = Rect2(0, 0, 1024, 256)
 
 [node name="Obstacles" type="Node2D" parent="."]
 

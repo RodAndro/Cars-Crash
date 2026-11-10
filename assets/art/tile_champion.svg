@@ -1,5 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect width="128" height="128" fill="#18181b"/>
-  <polygon points="64,10 118,64 64,118 10,64" fill="none" stroke="#eab308" stroke-width="2" opacity="0.3"/>
-  <circle cx="64" cy="64" r="16" fill="none" stroke="#eab308" stroke-width="1.5" opacity="0.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="358" viewBox="0 0 512 358">
+  <defs>
+    <linearGradient id="championfloor" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#292a2b"/>
+      <stop offset="0.45" stop-color="#17191b"/>
+      <stop offset="1" stop-color="#30302b"/>
+    </linearGradient>
+    <pattern id="stone" width="42" height="34" patternUnits="userSpaceOnUse">
+      <path d="M0 0h41v33H0z" fill="none" stroke="#656058" stroke-width="1" opacity="0.28"/>
+      <circle cx="8" cy="9" r="1.2" fill="#d2c49b" opacity="0.22"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="358" fill="url(#championfloor)"/>
+  <rect width="512" height="358" fill="url(#stone)"/>
+  <ellipse cx="256" cy="179" rx="218" ry="145" fill="#101214" fill-opacity="0.3" stroke="#c99527" stroke-width="5"/>
+  <ellipse cx="256" cy="179" rx="198" ry="128" fill="none" stroke="#f1c95d" stroke-width="2" stroke-dasharray="18 12" opacity="0.78"/>
+  <ellipse cx="256" cy="179" rx="157" ry="99" fill="none" stroke="#77705f" stroke-width="3" opacity="0.58"/>
+  <ellipse cx="256" cy="179" rx="116" ry="72" fill="none" stroke="#c99527" stroke-width="2" opacity="0.72"/>
+  <path d="M38 179h96m244 0h96M256 34v65m0 160v65" stroke="#e8bc4e" stroke-width="3" opacity="0.7"/>
+  <g fill="#f2cb62" opacity="0.62">
+    <path d="M256 120l8 19 21 2-16 14 5 21-18-11-18 11 5-21-16-14 21-2z"/>
+    <path d="M65 66l5 11 12 1-9 8 3 12-11-6-10 6 2-12-9-8 12-1zM447 66l5 11 12 1-9 8 3 12-11-6-10 6 2-12-9-8 12-1z"/>
+    <path d="M65 258l5 11 12 1-9 8 3 12-11-6-10 6 2-12-9-8 12-1zM447 258l5 11 12 1-9 8 3 12-11-6-10 6 2-12-9-8 12-1z"/>
+  </g>
+  <g fill="none" stroke="#c6a652" stroke-width="2" opacity="0.54">
+    <path d="M19 48h80v4H19zm394 0h80v4h-80zM19 306h80v4H19zm394 0h80v4h-80z"/>
+    <path d="M22 41l8-8 8 8m412 0 8-8 8 8M22 317l8 8 8-8m412 0 8 8 8-8"/>
+  </g>
+  <path d="M16 18h480v322H16z" fill="none" stroke="#b98a31" stroke-width="3" opacity="0.7"/>
 </svg>

@@ -1,0 +1,102 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/PageAtmosphere.gd" id="1_atmosphere"]
+[ext_resource type="Texture2D" path="res://assets/art/tile_asphalt.svg" id="2_track"]
+[ext_resource type="Texture2D" path="res://assets/art/podium_glow.svg" id="3_glow"]
+[ext_resource type="Texture2D" path="res://assets/icons/icon_star_filled.svg" id="4_star"]
+[ext_resource type="Texture2D" path="res://assets/art/crown.svg" id="5_crown"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_specks"]
+emission_shape = 3
+emission_box_extents = Vector3(640, 360, 1)
+direction = Vector3(0, -1, 0)
+spread = 48.0
+initial_velocity_min = 3.0
+initial_velocity_max = 8.0
+gravity = Vector3(0, -1, 0)
+scale_min = 0.05
+scale_max = 0.13
+color = Color(0.52, 0.84, 0.98, 0.34)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_crown_specks"]
+emission_shape = 3
+emission_box_extents = Vector3(640, 360, 1)
+direction = Vector3(0, -1, 0)
+spread = 55.0
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, -0.5, 0)
+scale_min = 0.04
+scale_max = 0.09
+color = Color(1, 0.76, 0.32, 0.28)
+
+[node name="PageAtmosphere" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_atmosphere")
+
+[node name="TrackTexture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_track")
+expand_mode = 1
+stretch_mode = 1
+modulate = Color(0.52, 0.68, 0.82, 0.1)
+
+[node name="ArenaGlow" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -170.0
+offset_right = 300.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_glow")
+expand_mode = 1
+stretch_mode = 5
+modulate = Color(0.48, 0.78, 0.92, 0.16)
+
+[node name="TopRule" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_left = 0.05
+anchor_right = 0.95
+offset_bottom = 2.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.24, 0.72, 0.88, 0.28)
+
+[node name="StarParticles" type="GPUParticles2D" parent="."]
+position = Vector2(640, 360)
+emitting = true
+amount = 12
+lifetime = 8.0
+preprocess = 0.0
+visibility_rect = Rect2(-720, -440, 1440, 880)
+process_material = SubResource("ParticleProcessMaterial_specks")
+texture = ExtResource("4_star")
+
+[node name="CrownParticles" type="GPUParticles2D" parent="."]
+position = Vector2(640, 360)
+emitting = true
+amount = 5
+lifetime = 10.0
+preprocess = 0.0
+visibility_rect = Rect2(-720, -440, 1440, 880)
+process_material = SubResource("ParticleProcessMaterial_crown_specks")
+texture = ExtResource("5_crown")

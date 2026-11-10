@@ -1,6 +1,6 @@
 import os
 
-BASE_DIR = r"c:\Users\Rodan\Projects\Cars-Crash"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 online_arena_tscn = """[gd_scene load_steps=6 format=3]
 

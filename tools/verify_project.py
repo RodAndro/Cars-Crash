@@ -1,7 +1,7 @@
 import os
 import re
 
-BASE_DIR = r"c:\Users\Rodan\Projects\Cars-Crash"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def check_file_exists(res_path):
     if res_path.startswith("res://"):

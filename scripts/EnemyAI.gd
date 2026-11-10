@@ -15,6 +15,8 @@ enum AIState { WANDER, HUNT_CROWN, ATTACK_PLAYER, EVADE }
 var current_state: AIState = AIState.WANDER
 var target_position: Vector2 = Vector2.ZERO
 var target_node: Node2D = null
+var cached_nearest_crown: Crown = null
+var crown_scan_timer: float = 0.0
 var wander_timer: float = 0.0
 var stuck_timer: float = 0.0
 var last_position: Vector2 = Vector2.ZERO
@@ -30,18 +32,11 @@ func _ready() -> void:
 	last_position = global_position
 	_pick_new_wander_target()
 	
-	bot_name_label = Label.new()
-	bot_name_label.text = BOT_NAMES[randi() % BOT_NAMES.size()]
-	bot_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	bot_name_label.add_theme_font_size_override("font_size", 12)
-	bot_name_label.add_theme_color_override("font_color", Color(1.0, 0.45, 0.45, 1.0))
-	bot_name_label.position = Vector2(-50, -42)
-	bot_name_label.custom_minimum_size = Vector2(100, 18)
-	add_child(bot_name_label)
+	bot_name_label = create_vehicle_name_label(BOT_NAMES[randi() % BOT_NAMES.size()], Color(1.0, 0.45, 0.45, 1.0))
 
 func _physics_process(delta: float) -> void:
 	if is_instance_valid(bot_name_label):
-		bot_name_label.rotation = -rotation
+		update_vehicle_name_label(bot_name_label)
 		
 	if is_destroyed:
 		input_throttle = 0.0
@@ -55,10 +50,16 @@ func _physics_process(delta: float) -> void:
 	_check_stuck(delta)
 	
 	super._physics_process(delta)
+	if is_instance_valid(bot_name_label):
+		update_vehicle_name_label(bot_name_label)
 
 ## Evaluates the environment and chooses target (Crowns vs Player)
 func _evaluate_ai_state(delta: float) -> void:
 	wander_timer -= delta
+	crown_scan_timer -= delta
+	if crown_scan_timer <= 0.0:
+		cached_nearest_crown = _find_nearest_crown()
+		crown_scan_timer = 0.25
 	
 	var player: Node2D = get_tree().get_first_node_in_group("player") as Node2D
 	var dist_to_player: float = INF
@@ -66,7 +67,7 @@ func _evaluate_ai_state(delta: float) -> void:
 		dist_to_player = global_position.distance_to(player.global_position)
 		
 	# Find nearest crown
-	var nearest_crown: Crown = _find_nearest_crown()
+	var nearest_crown: Crown = cached_nearest_crown if is_instance_valid(cached_nearest_crown) else null
 	var dist_to_crown: float = INF
 	if is_instance_valid(nearest_crown):
 		dist_to_crown = global_position.distance_to(nearest_crown.global_position)

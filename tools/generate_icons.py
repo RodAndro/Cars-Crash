@@ -1,6 +1,7 @@
 import os
 
-ICONS_DIR = r"c:\Users\Rodan\Projects\Cars-Crash\assets\icons"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ICONS_DIR = os.path.join(BASE_DIR, "assets", "icons")
 
 icon_shield_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
   <path d="M 24 4 L 40 10 L 40 24 Q 40 38 24 44 Q 8 38 8 24 L 8 10 Z" fill="#0ea5e9" stroke="#38bdf8" stroke-width="2"/>

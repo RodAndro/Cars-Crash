@@ -8,11 +8,15 @@ class_name LevelManager
 @export var level_index: int = 1
 @export var arena_bounds: Rect2 = Rect2(Vector2(-1200, -800), Vector2(2400, 1600))
 @export var min_crowns_in_arena: int = 12
+@export var endless_mode: bool = false
 
 var player_car: PlayerCar = null
 var hud: GameHUD = null
 var time_remaining: float = 90.0
 var total_time: float = 90.0
+var elapsed_time: float = 0.0
+var crown_refresh_timer: float = 0.0
+var next_endless_wave_time: float = 45.0
 var crown_goal: int = 5
 var is_game_over: bool = false
 
@@ -32,10 +36,23 @@ var enemy_textures: Array[Texture2D] = [
 ]
 
 func _ready() -> void:
-	var config: Dictionary = GameState.get_level_config(level_index)
-	crown_goal = config.get("goal", 5)
-	total_time = config.get("time_limit", 90.0)
-	time_remaining = total_time
+	var config: Dictionary
+	if endless_mode:
+		GameState.is_online_match = false
+		GameState.is_endless_mode = true
+		crown_goal = 0
+		total_time = 0.0
+		time_remaining = 0.0
+		config = {"enemies": 1}
+	else:
+		GameState.is_endless_mode = false
+		config = GameState.get_level_config(level_index)
+		crown_goal = config.get("goal", 5)
+		total_time = config.get("time_limit", 90.0)
+		time_remaining = total_time
+	var tire_trail_layer: Node2D = Node2D.new()
+	tire_trail_layer.name = "TireTrailLayer"
+	add_child(tire_trail_layer)
 	
 	_setup_player()
 	_setup_hud()
@@ -44,7 +61,7 @@ func _ready() -> void:
 	# Start background music if not playing
 	AudioManager.start_music()
 	
-	if level_index == 1 and not GameState.has_seen_tutorial:
+	if not endless_mode and level_index == 1 and not GameState.has_seen_tutorial:
 		_show_tutorial_overlay()
 
 func _show_tutorial_overlay() -> void:
@@ -140,7 +157,7 @@ func _setup_player() -> void:
 func _setup_hud() -> void:
 	hud = $HUD as GameHUD
 	if hud:
-		hud.setup_hud(player_car, crown_goal, false)
+		hud.setup_hud(player_car, crown_goal, false, endless_mode)
 		hud.pause_requested.connect(_on_pause_requested)
 
 func _spawn_initial_world(config: Dictionary) -> void:
@@ -176,36 +193,61 @@ func _spawn_initial_world(config: Dictionary) -> void:
 		if i < enemy_spawns.size():
 			spawn_pos = enemy_spawns[i].global_position
 			
-		e.global_position = spawn_pos
-		# Tune aggression and difficulty per level
-		e.aggression = clampf(0.25 + float(level_index) * 0.15, 0.25, 0.95)
-		e.base_max_speed = 340.0 + float(level_index) * 15.0
-		
-		# Assign varied car texture
-		var skin_idx: int = i % enemy_textures.size()
-		var spr: Sprite2D = e.get_node_or_null("Sprite2D")
-		if spr:
-			spr.texture = enemy_textures[skin_idx]
-			
-		add_child(e)
+		_spawn_enemy(i, spawn_pos)
+
+func _spawn_enemy(enemy_index: int, spawn_pos: Vector2) -> void:
+	var enemy: EnemyAI = enemy_scene.instantiate() as EnemyAI
+	enemy.global_position = spawn_pos
+	if endless_mode:
+		enemy.aggression = clampf(0.35 + elapsed_time * 0.002, 0.35, 0.95)
+		enemy.base_max_speed = 340.0 + minf(elapsed_time * 0.25, 90.0)
+	else:
+		enemy.aggression = clampf(0.25 + float(level_index) * 0.15, 0.25, 0.95)
+		enemy.base_max_speed = 340.0 + float(level_index) * 15.0
+	var skin_index: int = enemy_index % enemy_textures.size()
+	var enemy_sprite: Sprite2D = enemy.get_node_or_null("Sprite2D")
+	if enemy_sprite:
+		enemy_sprite.texture = enemy_textures[skin_index]
+	add_child(enemy)
 
 func _process(delta: float) -> void:
 	if is_game_over:
 		return
+
+	if endless_mode:
+		elapsed_time += delta
+		time_remaining = elapsed_time
+		if hud:
+			hud.update_timer(elapsed_time)
+		_update_endless_waves()
+	else:
+		time_remaining -= delta
+		if hud:
+			hud.update_timer(time_remaining)
+		if time_remaining <= 0.0:
+			_end_level(false, "Time Expired!")
+			return
 		
-	time_remaining -= delta
-	if hud:
-		hud.update_timer(time_remaining)
-		
-	# Check time out lose condition
-	if time_remaining <= 0.0:
-		_end_level(false, "Time Expired!")
+	# Refresh crown population periodically to avoid rebuilding the group list each frame.
+	crown_refresh_timer -= delta
+	if crown_refresh_timer <= 0.0:
+		crown_refresh_timer = 0.25
+		var active_crowns: int = get_tree().get_nodes_in_group("crowns").size()
+		if active_crowns < min_crowns_in_arena:
+			_spawn_random_crown()
+
+func _update_endless_waves() -> void:
+	if not endless_mode or elapsed_time < next_endless_wave_time:
 		return
-		
-	# Keep arena populated with crowns
-	var active_crowns: int = get_tree().get_nodes_in_group("crowns").size()
-	if active_crowns < min_crowns_in_arena:
-		_spawn_random_crown()
+	next_endless_wave_time += 45.0
+	var enemies: Array[Node] = get_tree().get_nodes_in_group("enemies")
+	if enemies.size() >= 4:
+		return
+	var spawn_position: Vector2 = Vector2(
+		randf_range(arena_bounds.position.x + 180.0, arena_bounds.end.x - 180.0),
+		randf_range(arena_bounds.position.y + 180.0, arena_bounds.end.y - 180.0)
+	)
+	_spawn_enemy(enemies.size(), spawn_position)
 
 func _spawn_random_crown() -> void:
 	var c: Crown = crown_scene.instantiate() as Crown
@@ -219,6 +261,11 @@ func _spawn_random_crown() -> void:
 func _on_player_crowns_changed(new_count: int, _bounty: int) -> void:
 	if is_game_over:
 		return
+	if endless_mode:
+		GameState.update_endless_high_score(new_count)
+		if hud:
+			hud.update_endless_high_score(GameState.endless_high_score)
+		return
 	if new_count >= crown_goal:
 		_end_level(true, "Goal Reached!")
 
@@ -227,8 +274,21 @@ func _on_player_destroyed(_car: Node) -> void:
 		return
 	_end_level(false, "Vehicle Destroyed!")
 
-func _end_level(won: bool, reason: String) -> void:
+func _end_level(won: bool, reason: String, is_draw: bool = false) -> void:
 	if is_game_over:
+		return
+	if endless_mode:
+		is_game_over = true
+		var endless_crowns: int = player_car.crowns_collected if is_instance_valid(player_car) else 0
+		GameState.record_endless_result(endless_crowns, elapsed_time, reason, won, is_draw)
+		if won:
+			AudioManager.play_victory()
+		else:
+			AudioManager.play_defeat()
+		var endless_timer: SceneTreeTimer = get_tree().create_timer(1.2)
+		endless_timer.timeout.connect(func():
+			SceneTransitions.change_to("res://scenes/ui/Result.tscn")
+		)
 		return
 	is_game_over = true
 	
@@ -243,7 +303,7 @@ func _end_level(won: bool, reason: String) -> void:
 	# Brief delay before transitioning to result screen
 	var timer: SceneTreeTimer = get_tree().create_timer(1.2)
 	timer.timeout.connect(func():
-		get_tree().change_scene_to_file("res://scenes/ui/Result.tscn")
+		SceneTransitions.change_to("res://scenes/ui/Result.tscn")
 	)
 
 func _on_pause_requested() -> void:

@@ -4,6 +4,14 @@ extends Node
 ## Manages persistent player progression, level data, settings, and runtime match states.
 
 const SAVE_PATH: String = "user://save.cfg"
+const VEHICLE_SKIN_NAMES: Array[String] = ["Street Racer", "Off-Road", "Interceptor", "Shadow", "Ram"]
+const VEHICLE_SKIN_TEXTURES: Array[Texture2D] = [
+	preload("res://assets/art/player_car.svg"),
+	preload("res://assets/art/enemy_car_green.svg"),
+	preload("res://assets/art/enemy_car_orange.svg"),
+	preload("res://assets/art/enemy_car_purple.svg"),
+	preload("res://assets/art/enemy_car_red.svg")
+]
 
 # Level Configuration Database
 const LEVEL_CONFIGS: Dictionary = {
@@ -58,6 +66,7 @@ const LEVEL_CONFIGS: Dictionary = {
 var unlocked_level: int = 1
 var level_stars: Dictionary = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
 var level_high_scores: Dictionary = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+var endless_high_score: int = 0
 
 # Persistent Settings
 var music_enabled: bool = true
@@ -65,11 +74,15 @@ var sfx_enabled: bool = true
 var music_volume: float = 0.8
 var sfx_volume: float = 0.9
 var player_name: String = "Player 1"
+var selected_vehicle_skin: int = 0
 var touch_controls_opacity: float = 0.85
+var has_seen_tutorial: bool = false
 
 # Active Match Session Context
 var current_level_index: int = 1
 var is_online_match: bool = false
+var is_endless_mode: bool = false
+var menu_return_scene: String = "res://scenes/ui/MainMenu.tscn"
 var last_result: Dictionary = {
 	"won": false,
 	"level": 1,
@@ -79,6 +92,7 @@ var last_result: Dictionary = {
 	"total_time": 90.0,
 	"reason": "",
 	"is_online": false,
+	"is_endless": false,
 	"player_crowns": 0,
 	"opponent_crowns": 0
 }
@@ -88,7 +102,7 @@ signal progression_updated
 
 func _ready() -> void:
 	load_progress()
-	apply_settings()
+	call_deferred("apply_settings")
 
 ## Calculates stars earned based on remaining time percentage.
 ## 3 stars: >= 50% time remaining
@@ -132,16 +146,18 @@ func record_campaign_result(level_idx: int, won: bool, crowns: int, time_remaini
 		"total_time": total_time,
 		"reason": reason,
 		"is_online": false,
+		"is_endless": false,
 		"player_crowns": crowns,
 		"opponent_crowns": 0
 	}
 	return last_result
 
 ## Record online multiplayer match result
-func record_online_result(won: bool, is_draw: bool, player_crowns: int, opponent_crowns: int, reason: String = "") -> Dictionary:
+func record_online_result(won: bool, is_draw: bool, player_crowns: int, opponent_crowns: int, reason: String = "", scores: Dictionary = {}, local_peer_id: int = 1, winner_peer_id: int = 0) -> Dictionary:
 	last_result = {
 		"won": won,
 		"is_draw": is_draw,
+		"winner_peer_id": winner_peer_id,
 		"level": 0,
 		"crowns": player_crowns,
 		"stars": 0,
@@ -149,10 +165,43 @@ func record_online_result(won: bool, is_draw: bool, player_crowns: int, opponent
 		"total_time": 90.0,
 		"reason": reason,
 		"is_online": true,
+		"is_endless": false,
+		"scores": scores.duplicate(true),
+		"local_peer_id": local_peer_id,
 		"player_crowns": player_crowns,
 		"opponent_crowns": opponent_crowns
 	}
 	return last_result
+
+## Record an Endless run without changing campaign scores or progression.
+func record_endless_result(crowns: int, elapsed_time: float, reason: String = "", won: bool = false, is_draw: bool = false) -> Dictionary:
+	update_endless_high_score(crowns)
+	last_result = {
+		"won": won,
+		"is_draw": is_draw,
+		"level": 0,
+		"crowns": crowns,
+		"stars": 0,
+		"time_remaining": 0.0,
+		"elapsed_time": elapsed_time,
+		"total_time": 0.0,
+		"reason": reason,
+		"is_online": false,
+		"is_endless": true,
+		"endless_high_score": endless_high_score,
+		"player_crowns": crowns,
+		"opponent_crowns": 0
+	}
+	return last_result
+
+## Persists only the Endless high score; campaign records stay independent.
+func update_endless_high_score(score: int) -> bool:
+	var normalized_score: int = maxi(0, score)
+	if normalized_score <= endless_high_score:
+		return false
+	endless_high_score = normalized_score
+	save_progress()
+	return true
 
 ## Saves progression and settings to user://save.cfg using ConfigFile
 func save_progress() -> void:
@@ -160,6 +209,7 @@ func save_progress() -> void:
 	
 	# Progression section
 	config.set_value("progression", "unlocked_level", unlocked_level)
+	config.set_value("endless", "high_score", endless_high_score)
 	for lvl in range(1, 6):
 		config.set_value("progression", "stars_" + str(lvl), level_stars.get(lvl, 0))
 		config.set_value("progression", "highscore_" + str(lvl), level_high_scores.get(lvl, 0))
@@ -170,7 +220,9 @@ func save_progress() -> void:
 	config.set_value("settings", "music_volume", music_volume)
 	config.set_value("settings", "sfx_volume", sfx_volume)
 	config.set_value("settings", "player_name", player_name)
+	config.set_value("settings", "selected_vehicle_skin", selected_vehicle_skin)
 	config.set_value("settings", "touch_controls_opacity", touch_controls_opacity)
+	config.set_value("progression", "has_seen_tutorial", has_seen_tutorial)
 	
 	var err: Error = config.save(SAVE_PATH)
 	if err != OK:
@@ -187,6 +239,7 @@ func load_progress() -> void:
 	
 	unlocked_level = config.get_value("progression", "unlocked_level", 1)
 	unlocked_level = clampi(unlocked_level, 1, 5)
+	endless_high_score = maxi(0, int(config.get_value("endless", "high_score", 0)))
 	
 	for lvl in range(1, 6):
 		level_stars[lvl] = config.get_value("progression", "stars_" + str(lvl), 0)
@@ -197,7 +250,13 @@ func load_progress() -> void:
 	music_volume = config.get_value("settings", "music_volume", 0.8)
 	sfx_volume = config.get_value("settings", "sfx_volume", 0.9)
 	player_name = config.get_value("settings", "player_name", "Player 1")
+	selected_vehicle_skin = clampi(config.get_value("settings", "selected_vehicle_skin", 0), 0, VEHICLE_SKIN_NAMES.size() - 1)
 	touch_controls_opacity = config.get_value("settings", "touch_controls_opacity", 0.85)
+	has_seen_tutorial = config.get_value("progression", "has_seen_tutorial", false)
+
+func get_player_skin_texture() -> Texture2D:
+	selected_vehicle_skin = clampi(selected_vehicle_skin, 0, VEHICLE_SKIN_TEXTURES.size() - 1)
+	return VEHICLE_SKIN_TEXTURES[selected_vehicle_skin]
 
 ## Applies current audio and UI settings
 func apply_settings() -> void:

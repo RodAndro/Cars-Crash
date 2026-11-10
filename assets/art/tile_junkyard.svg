@@ -1,6 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect width="128" height="128" fill="#3f3f46"/>
-  <line x1="0" y1="0" x2="128" y2="128" stroke="#27272a" stroke-width="1" opacity="0.3"/>
-  <line x1="128" y1="0" x2="0" y2="128" stroke="#27272a" stroke-width="1" opacity="0.3"/>
-  <rect x="30" y="30" width="68" height="68" fill="#52525b" stroke="#71717a" stroke-width="1" opacity="0.2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="358" viewBox="0 0 512 358">
+  <defs>
+    <linearGradient id="scrapground" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#45484a"/>
+      <stop offset="0.5" stop-color="#303336"/>
+      <stop offset="1" stop-color="#24282b"/>
+    </linearGradient>
+    <pattern id="scratches" width="38" height="31" patternUnits="userSpaceOnUse">
+      <path d="M3 8l12-4M22 25l11-3M28 7l5 1" stroke="#c2b9a3" stroke-width="1.5" opacity="0.2"/>
+      <circle cx="8" cy="24" r="1.5" fill="#14191b" opacity="0.6"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="358" fill="url(#scrapground)"/>
+  <rect width="512" height="358" fill="url(#scratches)"/>
+  <path d="M18 20l184 0 18 64-24 34H22zM251 18h224l18 57-30 37H267l-24-37zM22 144h116l20 36-16 53H21zM181 145h145l17 42-22 49H178l-17-43zM354 139h134v88H345l-14-45zM34 264h171l20 39-21 35H29zM241 261h99l18 37-19 37h-97l-20-35zM374 260h115v74H367l-9-37z" fill="#55595a" stroke="#252a2d" stroke-width="8" opacity="0.7"/>
+  <path d="M22 32l173 0m-168 8 172 0m68-7h192m-193 9h189M30 158h97m66 0h120m-120 9h120m92-16h124M37 278h158m52-4h85m39-1h113" stroke="#a7a69d" stroke-width="2" opacity="0.3"/>
+  <g fill="#c17b44" opacity="0.55">
+    <path d="M56 92q25-19 48-3 15 11 3 24-24 15-49-2zM386 82q24-18 47-3 14 11 2 24-25 15-49-2zM256 213q19-15 39-2 12 9 2 19-20 12-40-2zM86 305q24-16 43-1 10 9 0 18-21 12-42-2z"/>
+  </g>
+  <g fill="#24292c" stroke="#87837b" stroke-width="3">
+    <path d="M202 91l30-13 16 22-18 24-29-7zM329 119l17-21 28 7 5 26-24 13zM145 242l21-16 23 11-3 25-27 5zM341 264l25-13 20 14-8 25-27 2z"/>
+  </g>
+  <g fill="#b7a16e">
+    <circle cx="34" cy="32" r="4"/><circle cx="197" cy="32" r="4"/><circle cx="270" cy="31" r="4"/><circle cx="469" cy="31" r="4"/>
+    <circle cx="34" cy="157" r="4"/><circle cx="132" cy="157" r="4"/><circle cx="185" cy="157" r="4"/><circle cx="318" cy="157" r="4"/>
+    <circle cx="38" cy="278" r="4"/><circle cx="195" cy="278" r="4"/><circle cx="253" cy="274" r="4"/><circle cx="472" cy="273" r="4"/>
+  </g>
+  <path d="M0 126l512 0M0 249l512 0" stroke="#181d20" stroke-width="3" opacity="0.75"/>
 </svg>

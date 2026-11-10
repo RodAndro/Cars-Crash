@@ -1,6 +1,6 @@
 import os
 
-BASE_DIR = r"c:\Users\Rodan\Projects\Cars-Crash"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def write_scene(rel_path, content):
     full_path = os.path.join(BASE_DIR, rel_path)
@@ -79,25 +79,10 @@ shape = SubResource("RectangleShape2D_mb1")
 # 4. Explosion.tscn
 explosion_tscn = """[gd_scene load_steps=2 format=3]
 
-[sub_resource type="GDScript" id="GDScript_exp"]
-script/source = "extends Node2D
-
-func _ready() -> void:
-	var tween: Tween = create_tween()
-	scale = Vector2(0.2, 0.2)
-	modulate = Color(2.0, 1.8, 1.0, 1.0)
-	tween.tween_property(self, \\"scale\\", Vector2(2.2, 2.2), 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.parallel().tween_property(self, \\"modulate:a\\", 0.0, 0.45)
-	tween.tween_callback(queue_free)
-
-func _draw() -> void:
-	draw_circle(Vector2.ZERO, 32.0, Color(1.0, 0.6, 0.1, 0.8))
-	draw_circle(Vector2.ZERO, 20.0, Color(1.0, 0.9, 0.3, 0.9))
-	draw_circle(Vector2.ZERO, 10.0, Color(1.0, 1.0, 1.0, 1.0))
-"
+[ext_resource type="Script" path="res://scripts/ExplosionEffect.gd" id="1_explosion"]
 
 [node name="Explosion" type="Node2D"]
-script = SubResource("GDScript_exp")
+script = ExtResource("1_explosion")
 """
 
 # 5. CollectEffect.tscn

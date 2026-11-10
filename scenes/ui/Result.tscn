@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/ResultManager.gd" id="1_result"]
 [ext_resource type="Texture2D" path="res://assets/icons/icon_star_filled.svg" id="2_sfill"]
 [ext_resource type="Texture2D" path="res://assets/icons/icon_star_empty.svg" id="3_sempty"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PageAtmosphere.tscn" id="4_atmosphere"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
 bg_color = Color(0.06, 0.09, 0.16, 0.96)
@@ -75,6 +76,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.04, 0.06, 0.11, 0.85)
+
+[node name="PageAtmosphere" parent="." instance=ExtResource("4_atmosphere")]
 
 [node name="Card" type="PanelContainer" parent="."]
 layout_mode = 1
