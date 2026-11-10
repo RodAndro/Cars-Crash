@@ -373,11 +373,6 @@ func rpc_match_finished(scores: Dictionary, winner_peer_id: int, is_draw: bool, 
 	
 	GameState.record_online_result(i_won, is_draw, my_crowns, opp_crowns, reason, scores, local_peer_id, winner_peer_id)
 	
-	if i_won and not is_draw:
-		AudioManager.play_victory()
-	else:
-		AudioManager.play_defeat()
-		
 	var timer: SceneTreeTimer = get_tree().create_timer(1.2)
 	timer.timeout.connect(func():
 		Net.disconnect_match()

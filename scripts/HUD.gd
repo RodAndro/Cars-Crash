@@ -30,6 +30,8 @@ signal pause_requested
 
 var player_car: PlayerCar = null
 var current_goal: int = 5
+var current_car_goal: int = 1
+var cars_destroyed_count: int = 0
 var is_online: bool = false
 var is_endless: bool = false
 var opponent_score_labels: Dictionary = {}
@@ -66,9 +68,11 @@ func _ready() -> void:
 	_apply_touch_opacity()
 	GameState.settings_changed.connect(_apply_touch_opacity)
 
-func setup_hud(car: PlayerCar, goal: int, online_mode: bool = false, endless_mode: bool = false) -> void:
+func setup_hud(car: PlayerCar, goal: int, online_mode: bool = false, endless_mode: bool = false, destroy_goal: int = 1) -> void:
 	player_car = car
 	current_goal = goal
+	current_car_goal = destroy_goal
+	cars_destroyed_count = 0
 	is_online = online_mode
 	is_endless = endless_mode
 	
@@ -79,9 +83,9 @@ func setup_hud(car: PlayerCar, goal: int, online_mode: bool = false, endless_mod
 		if online_mode:
 			objective_label.text = "Goal: Outscore Rival!"
 		elif endless_mode:
-			objective_label.text = "ENDLESS BEST: " + str(GameState.endless_high_score)
+			_update_endless_objective()
 		else:
-			objective_label.text = "Goal: " + str(goal)
+			objective_label.text = "Cars: 0 / " + str(destroy_goal)
 			
 	if crown_count_label:
 		if online_mode or endless_mode:
@@ -93,13 +97,27 @@ func setup_hud(car: PlayerCar, goal: int, online_mode: bool = false, endless_mod
 		opponent_crowns_label.text = "0"
 	if bounty_label:
 		bounty_label.text = "$0"
-	
 	if player_car:
 		player_car.health_changed.connect(update_health)
 		player_car.crowns_changed.connect(update_crowns)
 		player_car.powerup_activated.connect(_on_powerup_activated)
 		player_car.powerup_expired.connect(_on_powerup_expired)
 		update_health(player_car.current_health, player_car.max_health)
+
+func update_car_destruction(count: int) -> void:
+	if is_endless:
+		cars_destroyed_count = count
+		_update_endless_objective()
+	elif objective_label and not is_online:
+		objective_label.text = "Cars: " + str(count) + " / " + str(current_car_goal)
+
+func update_endless_high_score(crowns_score: int, cars_score: int) -> void:
+	if is_endless and objective_label:
+		objective_label.text = "Cars: " + str(cars_destroyed_count) + " | Best: " + str(crowns_score) + "/" + str(cars_score)
+
+func _update_endless_objective() -> void:
+	if objective_label:
+		objective_label.text = "Cars: " + str(cars_destroyed_count) + " | Best: " + str(GameState.endless_high_score) + "/" + str(GameState.endless_high_cars_destroyed)
 
 func setup_online_players(peer_ids: Array[int], local_peer_id: int) -> void:
 	if not opponent_container:
@@ -186,10 +204,6 @@ func remove_online_player(peer_id: int) -> void:
 	var score_label: Label = opponent_score_labels.get(peer_id) as Label
 	if score_label:
 		score_label.text = "OUT"
-
-func update_endless_high_score(score: int) -> void:
-	if is_endless and objective_label:
-		objective_label.text = "ENDLESS BEST: " + str(score)
 
 func update_timer(time_left: float) -> void:
 	if not timer_label:

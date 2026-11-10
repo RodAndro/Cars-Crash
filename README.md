@@ -1,10 +1,17 @@
 # Crown Rush: Arena Showdown
 
+## Team Members
+
+The title screen credits **Rod Andro Cutillar** as creator. Add the full submitting team roster, roles, and section before submission.
+
+## About the Game
+
+An existing Godot 4.7 2D mobile arcade vehicle-combat game. The offline campaign has five arenas with crown and car-destruction objectives, while Endless tracks both crowns and player-attributed enemy car destroys. Local Wi-Fi matches use ENet. The Android preset and touch controls are present; physical-device compatibility and two-device multiplayer still require testing.
+
 [![Godot Engine](https://img.shields.io/badge/Godot-4.7-blue.svg)](https://godotengine.org/)
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Desktop-green.svg)]()
-[![License](https://img.shields.io/badge/License-MIT-brightgreen.svg)]()
 
-**Crown Rush: Arena Showdown** is a complete, playable 2D top-down mobile arcade vehicle combat game developed in Godot 4.7 GDScript for **ITSD 85 – Mobile Game Development with Level Progression and Offline/Online Multiplayer**.
+**Crown Rush: Arena Showdown** is an existing 2D top-down mobile arcade vehicle-combat project developed in Godot 4.7 with GDScript for **ITSD 85 – Mobile Game Development with Level Progression and Offline/Online Multiplayer**. See the audit table below for what has and has not been verified.
 
 ---
 
@@ -13,14 +20,15 @@
 1. **Top-Down Arcade Vehicular Physics:** Decomposed forward/lateral velocity kinematics with responsive steering, reverse, acceleration, and tactile drift grip.
 2. **Crown Collection & Dynamic Bounty Scaling:** Collect scattered crowns to increase your score; car chassis visually expands up to 1.45x as bounty accumulates.
 3. **Combat & Tactical Power-Ups:** Roof-mounted cannon weapon with projectile ballistics, vehicle health, destruction explosions, and mystery boxes granting **Nitro Boost**, **Shield Bubble**, and **Rapid Fire**.
-4. **5 Distinct Campaign Levels:** Sequentially unlocked campaign missions ranging from Training Arena to Champion Arena with moving laser traps and escalating AI difficulty.
-5. **Endless Survival Mode:** A separate arena run with no campaign goal or countdown. Survive escalating AI waves and build an Endless-only crown high score.
-6. **Independent Score Persistence:** `user://save.cfg` stores campaign unlocks/stars/scores separately from the Endless best score and audio settings.
+4. **5 Distinct Campaign Levels:** Sequentially unlocked campaign missions, each requiring both a crown target and a target number of rival cars destroyed. Rivals pursue the player from farther away as campaign difficulty rises.
+5. **Endless Survival Mode:** A separate arena run with no campaign goal or countdown. Survive increasingly aggressive AI waves that pursue the player, and build separate Endless crown and car-destruction records.
+6. **Independent Score Persistence:** `user://save.cfg` stores campaign unlocks/stars/scores separately from Endless best crowns, best player-attributed car destroys, and audio settings.
 7. **Local Wi-Fi Multiplayer:** Real-time 2-4 player battles using Godot's High-Level Multiplayer API (`ENetMultiplayerPeer`), with host IP display, manual host start, per-player scoreboards, and host-relayed shots and damage.
 8. **Mobile-First UX:** Tailored for Android landscape with a 220x220 virtual joystick, 112x112 FIRE/BOOST touch targets, a 56x56 PAUSE control, and keyboard fallback for PC testing.
 9. **Self-Contained Audio Engine:** Fully procedural 16-bit PCM waveform audio synthesis for all sound effects and background music with zero external dependencies.
-10. **Car-Only Application Icon:** A centered 512x512 transparent PNG generated from the default player-car SVG without distortion.
-11. **Smooth Vehicle Rendering:** 2D physics interpolation keeps moving cars and their attached name labels visually aligned.
+10. **Result Outcome Audio:** A victory or defeat sound plays as the match summary appears; draws do not trigger either outcome cue.
+11. **Car-Only Application Icon:** A centered 512x512 transparent PNG generated from the default player-car SVG without distortion.
+12. **Smooth Vehicle Rendering:** 2D physics interpolation keeps moving cars and their attached name labels visually aligned.
 
 ---
 
@@ -42,9 +50,9 @@ Touch controls use enlarged hit targets: 220x220 for the joystick, 112x112 for F
 
 ### Endless Mode
 
-Choose **ENDLESS MODE** directly from the main menu to start a standalone survival run. There is no campaign crown goal or countdown. Collect crowns for score, survive as long as possible, and face an additional AI rival every 45 seconds until the four-rival cap. The run ends when the player vehicle is destroyed.
+Choose **ENDLESS MODE** directly from the main menu to start a standalone survival run. There is no campaign objective or countdown. Collect crowns, destroy rival cars, survive as long as possible, and face an additional AI rival every 45 seconds until the four-rival cap. The run ends when the player vehicle is destroyed. The game tracks current-run crowns and player-attributed car destroys, and independently saves the best crown total and best car-destroy total.
 
-The HUD and results screen show the Endless best score only during an Endless run. A new best is saved immediately under the separate `endless.high_score` key. Endless runs do not change campaign stars, level unlocks, or campaign high scores. **RUN AGAIN** restarts Endless; returning to the main menu leaves campaign progress unchanged.
+The Endless HUD shows current car destroys and both best records; the results screen reports crowns and cars destroyed this run alongside the separate best crown and car totals. Records are saved immediately under `endless.high_score` and `endless.high_cars_destroyed`. Endless runs do not change campaign stars, level unlocks, or campaign high scores. **RUN AGAIN** restarts Endless; returning to the main menu leaves campaign progress unchanged.
 
 ---
 
@@ -89,7 +97,7 @@ res://
 │       ├── Settings.tscn       # Audio volume sliders & progression reset
 │       └── Credits.tscn        # Course and developer attribution
 ├── scripts/                    # GDScript source controllers
-├── assets/                     # Original vector art and icons
+├── assets/                     # SVG artwork and UI icons (confirm creator/license records)
 └── docs/                       # GDD, Credits, changelog, report, and playtest templates
 ```
 
@@ -110,20 +118,46 @@ res://
 
 ---
 
-## ✅ ITSD 85 Acceptance Verification
+## ITSD 85 Audit Status
 
-| ID | Requirement | Implementation Status |
+This status reflects repository inspection, not a completed device test. Details and remaining verification are in [`docs/REQUIREMENTS_CHECKLIST.md`](docs/REQUIREMENTS_CHECKLIST.md).
+
+| ID | Requirement | Status |
 |:---:|:---|:---|
-| **R1** | Five or more levels | **PASS:** 5 unique levels (`Level01.tscn` to `Level05.tscn`) with distinct hazards. |
-| **R2** | Visible objectives | **PASS:** Level cards display mission objectives; in-game HUD displays goal. |
-| **R3** | Win and lose conditions | **PASS:** `Result.tscn` displays Victory/Defeat, Stars, Retry, Next Level, Main Menu. |
-| **R4** | Level unlocking | **PASS:** Sequential unlocking in `GameState.gd`; locked levels display lock icons. |
-| **R5** | Local saving | **PASS:** `user://save.cfg` preserves stars, unlocked level, and settings across reboots. |
-| **R6** | Offline mode | **PASS:** Campaign operates 100% offline with zero internet requirements. |
-| **R7** | Online multiplayer | **IMPLEMENTED:** ENet host-and-join flow supports 2-4 total players, synchronized car states and combat, and final standings. Live device-to-device joining still needs on-device verification. |
-| **R8** | Connection handling | **PASS:** User-friendly alerts for connection failures and disconnects without freezing. |
-| **R9** | Mobile compatibility | **PASS:** Android landscape 1280x720, virtual joystick, touch fire/boost buttons. |
-| **R10** | Basic polish | **PASS:** Clean animated menus, sound controls, pause modal, and procedural audio. |
-| **R11** | Endless mode | **PASS:** Separate timer-free survival arena with escalating AI waves; ends on player destruction. |
-| **R12** | Independent Endless high score | **PASS:** Stored and displayed only in Endless; campaign scores, stars, and unlocks are unchanged. |
-| **R13** | Mobile touch targets | **PASS:** Enlarged joystick, FIRE, BOOST, and PAUSE controls for landscape play. |
+| R1 | Five or more progressive levels | PARTIAL — five distinct level scenes exist; gameplay not run. |
+| R2 | Clear goal per level | PARTIAL — each campaign level has crown and car-destruction targets; runtime not verified. |
+| R3 | Win/loss and result actions | PARTIAL — logic and result UI exist; runtime not verified. |
+| R4 | Sequential unlock protection | PARTIAL — central save state and scene-entry guards; runtime not verified. |
+| R5 | Persistent local save | PARTIAL — ConfigFile implementation exists; close/reopen not tested. |
+| R6 | Offline play | PARTIAL — offline path does not initialize networking; airplane mode not tested. |
+| R7 | Real online multiplayer | NOT VERIFIED — ENet implementation exists; two-device match not tested. |
+| R8 | Mode and network errors | PARTIAL — lobby and join timeout exist; error cases not run. |
+| R9 | Mobile compatibility | PARTIAL — Android export preset and touch UI exist; device not tested. |
+| R10 | Basic polish | PARTIAL — core menus, pause, settings, and audio exist; device UX not tested. |
+
+## How to Build
+
+Open this folder in Godot 4.7 and use **Project → Export** with the Android preset in `export_presets.cfg`. Android export templates and SDK/Java setup must be installed in the editor. The preset writes to `build/CrownRush.apk`; the APK is ignored by Git. The current `1.4.2` / code `9` APK is exported as a debug build with Godot 4.7.2; its signature is verified. A release export still requires a configured release keystore.
+
+## Installation
+
+`build/CrownRush.apk` and its signature sidecar are freshly generated for version `1.4.2` / code `9`. APK signature verification passed; installation and gameplay on a physical phone have not been tested. Complete the phone checklist before claiming device compatibility.
+
+## Playtest Results
+
+No playtest results are present. Use the blank templates under [`docs/playtest/`](docs/playtest/) and record real observations only after sessions take place. See [`docs/playtest/action_plan.md`](docs/playtest/action_plan.md).
+
+## Screenshots
+
+No verified gameplay screenshots are currently included.
+
+## Paper
+
+The repository contains a [project and technical report](docs/Crown_Rush_Project_Report.pdf) and a [research paper outline](docs/playtest/ResearchPaperOutline.md). Neither is a completed IEEE-style evaluation paper with real playtest results, 12 cited sources, and analyzed 15-item feedback.
+
+## Documentation
+
+- [Game Design Document](docs/GDD.md)
+- [Credits and Attributions](docs/CREDITS.md)
+- [Project Structure](docs/PROJECT_STRUCTURE.md)
+- [Requirements Checklist](docs/REQUIREMENTS_CHECKLIST.md)

@@ -63,7 +63,8 @@ func _evaluate_ai_state(delta: float) -> void:
 	
 	var player: Node2D = get_tree().get_first_node_in_group("player") as Node2D
 	var dist_to_player: float = INF
-	if is_instance_valid(player) and not (player is VehicleController and player.is_destroyed):
+	var player_available: bool = is_instance_valid(player) and not (player is VehicleController and player.is_destroyed)
+	if player_available:
 		dist_to_player = global_position.distance_to(player.global_position)
 		
 	# Find nearest crown
@@ -72,9 +73,9 @@ func _evaluate_ai_state(delta: float) -> void:
 	if is_instance_valid(nearest_crown):
 		dist_to_crown = global_position.distance_to(nearest_crown.global_position)
 		
-	# Decision Logic
-	# If player is within attack range and random roll favors aggression -> ATTACK
-	if dist_to_player < attack_range and (randf() < aggression or dist_to_crown > 600.0):
+	# Higher aggression makes rivals commit to the player from farther away.
+	var player_engage_range: float = lerpf(attack_range, detection_radius, clampf(aggression, 0.0, 1.0))
+	if player_available and dist_to_player <= player_engage_range:
 		current_state = AIState.ATTACK_PLAYER
 		target_position = player.global_position
 		target_node = player

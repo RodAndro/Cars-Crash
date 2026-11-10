@@ -35,7 +35,7 @@ A brief 200–250 word summary outlining:
 ### 3. System Architecture & Technical Implementation
 3.1 Architectural Overview (Autoloads, Scenes, Actor Hierarchy)  
 3.2 Kinematic Vehicle Physics & Arcade Drift Modeling (`CharacterBody2D`)  
-3.3 Progressive Campaign AI State Machine (Wander, Crown Hunt, Combat Engagement)  
+3.3 Progressive Campaign AI State Machine (Wander, Crown Hunt, Combat Engagement) and Dual Campaign Objectives
 3.4 Local Wi-Fi Multiplayer Protocol (`ENetMultiplayerPeer`, Remote Procedure Calls, Authority Management)  
 3.5 Data Persistence Architecture (`ConfigFile` schema, atomic file writes)  
 3.6 Procedural Audio Synthesis Engine (Algorithmic 16-bit PCM Audio Generation)  
@@ -51,7 +51,7 @@ A brief 200–250 word summary outlining:
 ---
 
 ### 5. Results & Discussion
-5.1 Level Progression and Difficulty Curve Analysis (Levels 1 through 5)  
+5.1 Level Progression, Dual Objectives, and Difficulty Curve Analysis (Levels 1 through 5)
 5.2 Touch Controls Accuracy and Ergonomics Assessment  
 5.3 Local Multiplayer Synchronization Fidelity and Packet Overhead  
 5.4 Memory Footprint, Battery Drain, and Mobile Thermal Performance  

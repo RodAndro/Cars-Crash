@@ -17,7 +17,10 @@
 | **Virtual Joystick Usage** | Uses left thumb to steer and adjust throttle smoothly. | | |
 | **Touch Button Accessibility** | Uses right thumb to trigger Fire and Boost without hand strain. | | |
 | **Crown Collection** | Maneuvers vehicle to pick up scattered crowns; notices size growth. | | |
+| **Campaign Objectives** | Tracks both crown and player-attributed car goals; understands both are needed to win. | | |
 | **Combat Engagement** | Fires cannon at enemy AI cars; reacts to taking damage / shield. | | |
+| **Endless Records** | Notices current cars destroyed and compares the run's crowns/cars with both best records. | | |
+| **Mode Switching** | Returns to the main menu, starts another offline mode, and continues driving normally. | | |
 | **Power-Up Understanding** | Identifies Nitro, Shield, and Rapid Fire effects from HUD badge. | | |
 | **Level Completion** | Observes star rating, review stats, and taps Next Level. | | |
 | **Multiplayer Connection** | Enters host IP, successfully joins match over Wi-Fi. | | |
@@ -28,6 +31,7 @@
 
 - **Time to Complete Level 1 (Seconds):** _________
 - **Player Health at Finish:** _________ / 100
+- **Crowns / Cars Destroyed:** _________ / _________
 - **Stars Earned (Level 1):** [ ] 1 Star  [ ] 2 Stars  [ ] 3 Stars
 - **Number of Restarts / Deaths:** _________
 - **Observed Control Mis-clicks / Slip Rate:** _________

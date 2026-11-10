@@ -74,7 +74,7 @@ signal health_changed(new_health: float, max_health: float)
 signal crowns_changed(new_count: int, bounty: int)
 signal powerup_activated(powerup_type: int, duration: float)
 signal powerup_expired()
-signal vehicle_destroyed(vehicle: Node)
+signal vehicle_destroyed(vehicle: Node, killer: Node)
 signal fired_projectile(pos: Vector2, rot: float)
 
 func create_vehicle_name_label(label_text: String, label_color: Color) -> Label:
@@ -358,7 +358,7 @@ func destroy_vehicle(_killer: Node = null) -> void:
 	# Drop collected crowns into arena
 	_drop_crowns_on_death()
 	
-	emit_signal("vehicle_destroyed", self)
+	emit_signal("vehicle_destroyed", self, _killer)
 
 ## Drops crowns around destruction location for rivals to steal
 func _drop_crowns_on_death() -> void:

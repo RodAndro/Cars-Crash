@@ -23,14 +23,14 @@ func _ready() -> void:
 	name_label = create_vehicle_name_label(display_name, Color(0.3, 0.9, 1.0, 1.0))
 
 func _process(_delta: float) -> void:
-	if not is_multiplayer_authority():
+	if GameState.is_online_match and not is_multiplayer_authority():
 		return
 	_gather_inputs()
 
 func _physics_process(delta: float) -> void:
-	if is_multiplayer_authority():
+	if not GameState.is_online_match or is_multiplayer_authority():
 		super._physics_process(delta)
-	elif GameState.is_online_match:
+	else:
 		_process_powerups(delta)
 		_process_visual_scaling(delta)
 	if is_instance_valid(name_label):

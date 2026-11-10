@@ -22,13 +22,18 @@ Thank you for playing **Crown Rush: Arena Showdown**! Please rate your experienc
 | 1. The vehicle steering and movement felt smooth and responsive. | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 2. The virtual joystick was easy to control with one thumb. | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 3. The Fire and Boost buttons were comfortable to press. | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 4. The crown collection objective was clear from the start. | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 4. The campaign crown and car-destruction objectives were clear from the start. | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 5. The combat system (shooting and destroying enemies) was fun. | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 6. The 3 power-ups (Nitro, Shield, Rapid Fire) felt distinct and helpful. | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 7. The difficulty progression across the 5 levels felt fair and engaging. | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 8. The in-game HUD (health, crowns, timer) was easy to read while driving. | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 8. The in-game HUD (health, crowns, cars destroyed, timer) was easy to read while driving. | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 9. The sound effects and music matched the arcade theme well. | [ ] | [ ] | [ ] | [ ] | [ ] |
 | 10. Connecting to another player via local Wi-Fi was fast and straightforward. | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 11. The title and menus made it clear how to start offline or online play. | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 12. Level locks and progress made it clear which campaign level was available next. | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 13. The result screen clearly explained whether I won or lost and what I could do next. | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 14. Text and important controls were visible and comfortable to use on my device. | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 15. When a network problem occurred, the message and way back were understandable. | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ---
 

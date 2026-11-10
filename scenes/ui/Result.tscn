@@ -87,9 +87,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -280.0
-offset_top = -250.0
+offset_top = -275.0
 offset_right = 280.0
-offset_bottom = 250.0
+offset_bottom = 275.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
@@ -180,6 +180,19 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.35, 0.95, 0.5, 1)
 theme_override_font_sizes/font_size = 20
 text = "$500"
+
+[node name="CarsTitle" type="Label" parent="Card/VBox/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6, 0.72, 0.88, 1)
+theme_override_font_sizes/font_size = 18
+text = "Cars Destroyed:"
+
+[node name="CarsValue" type="Label" parent="Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.45, 1)
+theme_override_font_sizes/font_size = 20
+text = "1 / 1"
 
 [node name="Buttons" type="VBoxContainer" parent="Card/VBox"]
 layout_mode = 2

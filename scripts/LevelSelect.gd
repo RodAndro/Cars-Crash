@@ -70,7 +70,9 @@ func _select_level(lvl: int) -> void:
 	if info_desc_label:
 		info_desc_label.text = cfg.get("description", "")
 	if info_goal_label:
-		info_goal_label.text = str(cfg.get("goal", 5)) + " Crowns"
+		var destroy_goal: int = cfg.get("destroy_goal", 1)
+		var car_label: String = "Car" if destroy_goal == 1 else "Cars"
+		info_goal_label.text = str(cfg.get("goal", 5)) + " Crowns + " + str(destroy_goal) + " " + car_label
 	if info_time_label:
 		info_time_label.text = str(int(cfg.get("time_limit", 90))) + " Seconds"
 	if info_enemies_label:
@@ -82,6 +84,8 @@ func _select_level(lvl: int) -> void:
 
 func _on_start_battle_pressed() -> void:
 	AudioManager.play_click()
+	if selected_level < 1 or selected_level > GameState.unlocked_level:
+		return
 	var cfg: Dictionary = GameState.get_level_config(selected_level)
 	var scene_path: String = cfg.get("scene", "res://scenes/levels/Level01.tscn")
 	SceneTransitions.change_to(scene_path)

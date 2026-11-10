@@ -18,6 +18,8 @@ class_name ResultManager
 @onready var time_title_label: Label = $Card/VBox/StatsGrid/TimeTitle
 @onready var bounty_value_label: Label = $Card/VBox/StatsGrid/BountyValue
 @onready var bounty_title_label: Label = $Card/VBox/StatsGrid/BountyTitle
+@onready var cars_value_label: Label = $Card/VBox/StatsGrid/CarsValue
+@onready var cars_title_label: Label = $Card/VBox/StatsGrid/CarsTitle
 
 @onready var next_level_btn: Button = $Card/VBox/Buttons/NextLevelButton
 @onready var retry_btn: Button = $Card/VBox/Buttons/RetryButton
@@ -33,6 +35,17 @@ func _ready() -> void:
 	main_menu_btn.pressed.connect(_on_main_menu_pressed)
 	
 	_populate_results()
+	await get_tree().process_frame
+	_play_result_sfx()
+
+func _play_result_sfx() -> void:
+	var result: Dictionary = GameState.last_result
+	if result.get("is_draw", false):
+		return
+	if result.get("won", false):
+		AudioManager.play_victory()
+	else:
+		AudioManager.play_defeat()
 
 func _populate_results() -> void:
 	var res: Dictionary = GameState.last_result
@@ -49,6 +62,8 @@ func _populate_results() -> void:
 	
 	if is_online:
 		stars_container.visible = false
+		cars_title_label.visible = false
+		cars_value_label.visible = false
 		next_level_btn.visible = false
 		var is_draw: bool = res.get("is_draw", false)
 		var result_summary: String = reason if not reason.is_empty() else "MATCH FINISHED!"
@@ -77,6 +92,10 @@ func _populate_results() -> void:
 		bounty_value_label.text = "$" + str(crowns * 100)
 		retry_btn.text = "Lobby"
 	else:
+		cars_title_label.visible = true
+		cars_value_label.visible = true
+		cars_title_label.text = "Cars Destroyed:"
+		cars_value_label.text = str(res.get("cars_destroyed", 0)) + " / " + str(res.get("car_goal", 0))
 		if won:
 			title_label.text = "LEVEL CLEARED!"
 			title_label.modulate = Color(0.3, 1.0, 0.4, 1.0)
@@ -89,10 +108,8 @@ func _populate_results() -> void:
 			
 			# Next Level button visibility
 			var current_lvl: int = res.get("level", 1)
-			if current_lvl < 5:
-				next_level_btn.visible = true
-			else:
-				next_level_btn.visible = false
+			var next_lvl: int = current_lvl + 1
+			next_level_btn.visible = current_lvl < 5 and next_lvl <= GameState.unlocked_level
 		else:
 			title_label.text = "LEVEL FAILED!"
 			title_label.modulate = Color(1.0, 0.35, 0.35, 1.0)
@@ -109,6 +126,8 @@ func _populate_results() -> void:
 
 func _populate_endless_results(result: Dictionary, reason: String) -> void:
 	stars_container.visible = false
+	cars_title_label.visible = true
+	cars_value_label.visible = true
 	next_level_btn.visible = false
 	if result.get("is_draw", false):
 		title_label.text = "IT'S A DRAW!"
@@ -120,13 +139,17 @@ func _populate_endless_results(result: Dictionary, reason: String) -> void:
 		title_label.text = "ENDLESS RUN OVER"
 		title_label.modulate = Color(1.0, 0.35, 0.35, 1.0)
 	reason_label.text = reason if not reason.is_empty() else "Your run has ended."
-	crowns_title_label.text = "This Run:"
+	crowns_title_label.text = "Crowns This Run:"
 	crowns_value_label.text = str(result.get("crowns", 0))
+	cars_title_label.text = "Cars Destroyed:"
+	cars_value_label.text = str(result.get("cars_destroyed", 0))
 	time_title_label.text = "Survived:"
 	var elapsed_seconds: int = int(maxf(0.0, result.get("elapsed_time", 0.0)))
 	time_value_label.text = "%02d:%02d" % [elapsed_seconds / 60, elapsed_seconds % 60]
-	bounty_title_label.text = "Endless Best:"
-	bounty_value_label.text = str(result.get("endless_high_score", GameState.endless_high_score))
+	bounty_title_label.text = "Best Records:"
+	var best_crowns: int = result.get("endless_high_score", GameState.endless_high_score)
+	var best_cars: int = result.get("endless_high_cars_destroyed", GameState.endless_high_cars_destroyed)
+	bounty_value_label.text = str(best_crowns) + " crowns / " + str(best_cars) + " cars"
 	retry_btn.text = "RUN AGAIN"
 
 func _on_retry_pressed() -> void:
@@ -145,8 +168,11 @@ func _on_retry_pressed() -> void:
 
 func _on_next_level_pressed() -> void:
 	AudioManager.play_click()
+	if not GameState.last_result.get("won", false):
+		return
 	var next_lvl: int = GameState.last_result.get("level", 1) + 1
-	next_lvl = clampi(next_lvl, 1, 5)
+	if next_lvl < 1 or next_lvl > 5 or next_lvl > GameState.unlocked_level:
+		return
 	var cfg: Dictionary = GameState.get_level_config(next_lvl)
 	SceneTransitions.change_to(cfg.get("scene", "res://scenes/levels/Level01.tscn"))
 

@@ -21,7 +21,7 @@ from reportlab.platypus import (
 )
 
 
-OUTPUT = Path(__file__).with_name("Crown_Rush_Project_Report.pdf")
+OUTPUT = Path(__file__).resolve().parent.parent / "docs" / "Crown_Rush_Project_Report.pdf"
 PAGE_WIDTH, PAGE_HEIGHT = letter
 NAVY = colors.HexColor("#102334")
 NAVY_DARK = colors.HexColor("#0A1723")
@@ -180,7 +180,7 @@ def draw_page(canvas, doc):
         canvas.line(0.62 * inch, 0.57 * inch, PAGE_WIDTH - 0.62 * inch, 0.57 * inch)
         canvas.setFillColor(MUTED)
         canvas.setFont(FONT, 7.2)
-        canvas.drawString(0.62 * inch, 0.38 * inch, "ITSD 85  |  RELEASE 1.3.1")
+        canvas.drawString(0.62 * inch, 0.38 * inch, "ITSD 85  |  RELEASE 1.4.2")
         canvas.drawRightString(PAGE_WIDTH - 0.62 * inch, 0.38 * inch, f"PAGE {doc.page}")
     canvas.restoreState()
 
@@ -218,7 +218,7 @@ def build_report():
         [para("COURSE", "CoverMetaLabel"), para("ENGINE", "CoverMetaLabel"), para("PLATFORM", "CoverMetaLabel")],
         [para("ITSD 85", "CoverMetaValue"), para("Godot 4.7 / GDScript", "CoverMetaValue"), para("Android and desktop testing", "CoverMetaValue")],
         [para("GENRE", "CoverMetaLabel"), para("MODES", "CoverMetaLabel"), para("RELEASE", "CoverMetaLabel")],
-        [para("2D top-down vehicle combat", "CoverMetaValue"), para("Campaign + Endless + 2-4 player LAN", "CoverMetaValue"), para("Version 1.3.1  |  Code 6", "CoverMetaValue")],
+        [para("2D top-down vehicle combat", "CoverMetaValue"), para("Campaign + Endless + 2-4 player LAN", "CoverMetaValue"), para("Version 1.4.2  |  Code 9", "CoverMetaValue")],
     ]
     cover_table = Table(cover_rows, colWidths=[content_width / 3.0] * 3, hAlign="LEFT")
     cover_table.setStyle(TableStyle([
@@ -245,8 +245,8 @@ def build_report():
         para("Project objectives", "SubheadReport"),
         bullet_list([
             "Demonstrate responsive top-down vehicle handling, combat, pickups, and distinct arena hazards.",
-            "Provide five sequential campaign levels with goals, difficulty progression, results, and persistent unlocks.",
-            "Offer a separate, timer-free Endless run with escalating AI pressure and an isolated persistent best score.",
+            "Provide five sequential campaign levels with crown and car-destruction goals, difficulty progression, results, and persistent unlocks.",
+            "Offer a separate, timer-free Endless run with escalating player-targeting AI and independent persistent crown and car-destruction records.",
             "Support 2-4 player matches over one Wi-Fi network with host-and-join flow and host-controlled start.",
             "Deliver mobile controls, desktop test controls, audio settings, and a complete menu-to-result loop.",
         ]),
@@ -260,31 +260,32 @@ def build_report():
         [para("Rendering and layout", "TableBodyBold"), para("2D Compatibility Renderer; 1280 x 720 logical viewport; canvas-items stretch; landscape orientation.", "TableBody")],
         [para("Android target", "TableBodyBold"), para("Package org.itsd85.crownrush; API 24 minimum and API 36 target; ARM64, ARMv7, and x86_64 export architectures.", "TableBody")],
         [para("Networking", "TableBodyBold"), para("ENet listen-server, maximum four total peers, UDP port 7777; host displays local IPv4 addresses and guests enter one manually.", "TableBody")],
+        [para("Android build", "TableBodyBold"), para("Version 1.4.2 / code 9 debug APK exported with Godot 4.7.2 stable; release keystore not configured.", "TableBody")],
     ]
     story.extend([make_table(snapshot_rows, [1.35 * inch, content_width - 1.35 * inch]), PageBreak()])
 
     story.extend([
         section_title("02", "Gameplay and content"),
-        para("Players steer and drift to collect crowns, engage rivals with a roof-mounted cannon, and take temporary power-ups from mystery boxes. Campaign play resolves against its level objective, timer, and vehicle health. Endless has no crown target or countdown: crown count is the run score, enemies intensify over time, and vehicle destruction ends the run. Local Wi-Fi play compares all players' crown totals when its timer expires."),
+        para("Players steer and drift to collect crowns, engage rivals with a roof-mounted cannon, and take temporary power-ups from mystery boxes. Campaign levels require both a crown target and a player-attributed car-destruction target before time expires; vehicle destruction or timeout causes a loss. Endless has no campaign goal or countdown: it tracks crowns and player-attributed car destroys, saves separate best totals, and ends when the player's vehicle is destroyed. Local Wi-Fi play compares all players' crown totals when its timer expires."),
         para("Game modes", "SubheadReport"),
     ])
     mode_rows = [
         [para("MODE", "TableHead"), para("PLAY", "TableHead"), para("PROGRESSION AND RESULT", "TableHead")],
-        [para("Campaign", "TableBodyBold"), para("One player versus AI rivals. Five arenas increase the crown goal and difficulty.", "TableBody"), para("Winning unlocks the next level. Results award up to three stars and save level scores/settings locally.", "TableBody")],
-        [para("Endless", "TableBodyBold"), para("Standalone survival arena with no timer or campaign goal. Collect crowns, survive, and face an additional rival every 45 seconds up to four.", "TableBody"), para("Ends on vehicle destruction. Saves a separate Endless best score and never changes campaign stars, unlocks, or scores.", "TableBody")],
+        [para("Campaign", "TableBodyBold"), para("One player versus AI rivals. Each of five arenas has crown and car-destruction goals; pursuit range scales with level aggression.", "TableBody"), para("Winning unlocks the next level. Results award up to three stars and save level scores/settings locally.", "TableBody")],
+        [para("Endless", "TableBodyBold"), para("Standalone survival arena with no timer or campaign goal. Collect crowns, destroy rivals, and face an additional increasingly aggressive rival every 45 seconds up to four.", "TableBody"), para("Ends on vehicle destruction. Saves separate best crown and car-destruction totals without changing campaign progress.", "TableBody")],
         [para("Local Wi-Fi", "TableBodyBold"), para("Two to four phones or PCs on the same local network. One hosts; up to three guests join using the host's address.", "TableBody"), para("The host starts once at least one guest is ready. A 90-second match synchronizes cars and crowns and shows all player standings.", "TableBody")],
     ]
     story.extend([make_table(mode_rows, [1.05 * inch, 2.55 * inch, content_width - 3.60 * inch]), para("Campaign progression", "SubheadReport")])
     level_rows = [
-        [para("LEVEL", "TableHead"), para("ARENA", "TableHead"), para("GOAL / TIME", "TableHead"), para("RIVALS", "TableHead"), para("FEATURE", "TableHead")],
-        [para("1", "TableBodyBold"), para("Training Arena", "TableBody"), para("5 / 90 s", "TableBody"), para("1", "TableBody"), para("Open asphalt; introductory AI.", "TableBody")],
-        [para("2", "TableBodyBold"), para("Desert Clash", "TableBody"), para("7 / 85 s", "TableBody"), para("2", "TableBody"), para("Sand and rock obstacles.", "TableBody")],
-        [para("3", "TableBodyBold"), para("Neon Streets", "TableBody"), para("8 / 80 s", "TableBody"), para("3", "TableBody"), para("Street grid and moving laser.", "TableBody")],
-        [para("4", "TableBodyBold"), para("Junkyard Battle", "TableBody"), para("10 / 75 s", "TableBody"), para("3", "TableBody"), para("Scrap maze and aggressive AI.", "TableBody")],
-        [para("5", "TableBodyBold"), para("Champion Arena", "TableBody"), para("12 / 70 s", "TableBody"), para("4", "TableBody"), para("Elite rivals and rotating laser.", "TableBody")],
+        [para("LEVEL", "TableHead"), para("ARENA", "TableHead"), para("CROWNS / CARS / TIME", "TableHead"), para("RIVALS", "TableHead"), para("FEATURE", "TableHead")],
+        [para("1", "TableBodyBold"), para("Training Arena", "TableBody"), para("5 / 1 / 90 s", "TableBody"), para("1", "TableBody"), para("Open asphalt; introductory AI.", "TableBody")],
+        [para("2", "TableBodyBold"), para("Desert Clash", "TableBody"), para("7 / 1 / 85 s", "TableBody"), para("2", "TableBody"), para("Sand and rock obstacles.", "TableBody")],
+        [para("3", "TableBodyBold"), para("Neon Streets", "TableBody"), para("8 / 2 / 80 s", "TableBody"), para("3", "TableBody"), para("Street grid and moving laser.", "TableBody")],
+        [para("4", "TableBodyBold"), para("Junkyard Battle", "TableBody"), para("10 / 2 / 75 s", "TableBody"), para("3", "TableBody"), para("Scrap maze and aggressive AI.", "TableBody")],
+        [para("5", "TableBodyBold"), para("Champion Arena", "TableBody"), para("12 / 3 / 70 s", "TableBody"), para("4", "TableBody"), para("Elite rivals and rotating laser.", "TableBody")],
     ]
     story.extend([
-        make_table(level_rows, [0.48 * inch, 1.30 * inch, 0.90 * inch, 0.55 * inch, content_width - 3.23 * inch], padding=4),
+        make_table(level_rows, [0.48 * inch, 1.30 * inch, 1.10 * inch, 0.55 * inch, content_width - 3.43 * inch], padding=4),
         para("Controls", "SubheadReport"),
         para("On Android, the 220x220 left virtual joystick steers and accelerates or reverses; 112x112 FIRE and BOOST touch areas sit at the lower right, with a 56x56 PAUSE control at the upper right. Desktop testing uses WASD or arrow keys, Space to fire, Shift to boost, and Escape to pause."),
         PageBreak(),
@@ -296,11 +297,13 @@ def build_report():
         para("Vehicles are CharacterBody2D nodes driven by a shared controller. The controller separates forward and lateral velocity, applies acceleration, braking, reverse, friction, speed-scaled steering, and lateral drift grip, then resolves collisions through Godot physics. Project-wide 2D physics interpolation smooths rendered movement between physics ticks. Driver names stay attached to their cars and counter-rotate to remain level, avoiding independent label jitter."),
         para("Combat and pickups", "SubheadReport"),
         para("Vehicles have 100 base health and a roof cannon with a 0.42-second base cooldown. Projectiles travel at high speed and deal 25 damage. Destruction triggers an explosion and crown drops. Mystery boxes grant an eight-second Nitro, Shield, or Rapid Fire effect; boost fuel also supports a manual speed surge."),
+        para("Enemy targeting", "SubheadReport"),
+        para("AI rivals consistently target the living player inside an aggression-scaled engagement radius instead of re-rolling their target every physics frame. Campaign aggression rises with the selected level, expanding pursuit range with difficulty. Endless rivals receive aggression from elapsed-run time, so later waves pursue from farther away. Outside engagement range, rivals hunt crowns or wander."),
         para("Crowns and progression", "SubheadReport"),
-        para("Crowns increase score and visible vehicle scale, up to 1.45x. Campaign wins require the level's crown goal before time expires; losing occurs when health reaches zero or time expires. Star ratings use remaining time: three stars at 50 percent or more, two at 25 percent or more, and one for any other successful clear."),
-        para("Campaign progress and audio preferences are stored with Godot ConfigFile at user://save.cfg. The saved data includes unlocked levels, per-level stars and high scores, music/SFX preferences, volume, and touch-control opacity. Endless uses its own endless.high_score key; updating or resetting campaign progress does not change it."),
+        para("Crowns increase score and visible vehicle scale, up to 1.45x. Campaign wins require both the level's crown goal and player-attributed car-destruction goal before time expires; losing occurs when health reaches zero or time expires before both are met. Star ratings use remaining time: three stars at 50 percent or more, two at 25 percent or more, and one for any other successful clear."),
+        para("Campaign progress and audio preferences are stored with Godot ConfigFile at user://save.cfg. The saved data includes unlocked levels, per-level stars and high scores, music/SFX preferences, volume, and touch-control opacity. Endless uses independent endless.high_score and endless.high_cars_destroyed keys; updating campaign progress does not change either record."),
         para("Endless scoring and difficulty", "SubheadReport"),
-        para("The live HUD shows the Endless best only during Endless play and updates it as the current run surpasses the record. The result screen reports this run's crowns, survival time, and best. One AI rival starts the run; additional rivals arrive every 45 seconds until four are active, with aggression and speed increasing over time."),
+        para("The live HUD shows current car destroys and both best records. The result screen reports crowns and cars destroyed this run, survival time, and the separate best-crown and best-car totals. Only player-attributed enemy destroys count. One AI rival starts the run; additional rivals arrive every 45 seconds until four are active, with aggression and speed increasing over time."),
         para("Local multiplayer", "SubheadReport"),
         para("The host creates an ENet server on UDP port 7777 and accepts up to three guests. Guests connect using the host's displayed IPv4 address. The host starts the match when the group has 2-4 players. The game synchronizes each car's position, rotation, velocity, health, and crown count. Client fire requests are validated and projectiles are spawned by the host for all peers; hit damage is host-authoritative, with health and elimination state broadcast to every peer. Each peer simulates only its owned car. If a player leaves, the remaining roster and scoreboard update; if fewer than two players remain, the session returns to the lobby."),
         para("The Android export declares INTERNET for socket access, plus network/Wi-Fi state and Wi-Fi multicast permissions. These are install-time manifest permissions; no runtime network permission prompt is used for the API 36 target."),
@@ -329,7 +332,7 @@ def build_report():
             "Project assets are primarily SVG; no separate audio package is required for the synthesized soundtrack and effects.",
         ]),
         para("Result flow", "SubheadReport"),
-        para("Campaign results show success or failure, crown totals, remaining time, and star rating; the player may retry, advance to the next unlocked level, or return to the menu. Endless results show run score, survival time, and the Endless-only best, with a run-again action. Online results show victory, defeat, or draw plus all player standings, and allow a return to the lobby. Endless and online play do not advance campaign progress."),
+        para("Campaign results show success or failure, crowns and cars destroyed, remaining time, and star rating; the player may retry, advance to the next unlocked level, or return to the menu. Endless results show crowns and cars destroyed this run, survival time, both Endless best records, and a run-again action. As each summary appears, a win plays the victory SFX and a loss plays the defeat SFX; draws play neither. Online results show victory, defeat, or draw plus all player standings, and allow a return to the lobby. Endless and online play do not advance campaign progress."),
         para("Local Wi-Fi session flow", "SubheadReport"),
     ])
     flow_rows = [
@@ -343,23 +346,23 @@ def build_report():
         para("Project outcome", "SubheadReport"),
         para("The delivered project brings the course requirements together in one mobile-first game: five campaign arenas, a separate Endless survival mode, independent Endless high score persistence, a result and star system, enlarged touch controls, keyboard controls, custom vector presentation, procedural audio, and local Wi-Fi multiplayer for 2-4 players. Campaign and Endless modes remain playable offline; network access is needed only for LAN play."),
         para("APK release", "SubheadReport"),
-        para("The Android package is org.itsd85.crownrush, release 1.3.1 (version code 6), with minimum API 24 and target API 36. It is exported for ARM64, ARMv7, and x86_64. The APK is signed with the same local Android debug certificate as the prior sideloaded build so Android can accept it as an update. This debug signing is for testing/sideloading, not a Google Play production release."),
+        para("The Android package is org.itsd85.crownrush, release 1.4.2 (version code 9), with minimum API 24 and target API 36. It is exported for ARM64, ARMv7, and x86_64. The current APK is debug-signed for testing/sideloading; a configured release keystore is required for a production release."),
         para("Verification performed", "SubheadReport"),
     ])
     verification_rows = [
         [para("CHECK", "TableHead"), para("RESULT", "TableHead")],
-        [para("Godot Android export", "TableBodyBold"), para("Completed with Godot 4.7.2 stable using the Android preset.", "TableBody")],
-        [para("Package metadata", "TableBodyBold"), para("Package ID, version code/name, minimum/target API, and configured architectures inspected from the exported APK.", "TableBody")],
+        [para("Godot Android export", "TableBodyBold"), para("Version 1.4.2/code 9 debug APK exported successfully with Godot 4.7.2 stable using the Android preset.", "TableBody")],
+        [para("Package metadata", "TableBodyBold"), para("Package ID and version 1.4.2/code 9 inspected from the exported APK; API target and configured architectures match the preset.", "TableBody")],
         [para("Network manifest", "TableBodyBold"), para("INTERNET, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE, and CHANGE_WIFI_MULTICAST_STATE declared in the APK.", "TableBody")],
-        [para("APK signature", "TableBodyBold"), para("APK signature verified; signer compared with the previous sideload build for update compatibility.", "TableBody")],
-        [para("Project startup", "TableBodyBold"), para("Godot 4.7.2 headless project launch returned exit code 0.", "TableBody")],
-        [para("Phone-to-phone play", "TableBodyBold"), para("Not verified here: no Android phones were connected. The Windows ENet probe remained in CONNECTING, so live 2-4 player joining still needs real-device validation.", "TableBody")],
+        [para("APK signature", "TableBodyBold"), para("Android apksigner verified the APK with v2 and v3 signatures. No release keystore is configured.", "TableBody")],
+        [para("Project startup", "TableBodyBold"), para("Godot 4.7.2 headless editor import completed. A 60-frame boot smoke test completed with two ObjectDB instances reported leaked at shutdown.", "TableBody")],
+        [para("Phone-to-phone play", "TableBodyBold"), para("Not verified here: ADB reported no connected Android devices. Live gameplay, campaign AI pursuit, Endless AI pursuit, and 2-4 player joining need real-device validation.", "TableBody")],
     ]
     story.extend([
         make_table(verification_rows, [1.45 * inch, content_width - 1.45 * inch]),
         para("Install and play", "SubheadReport"),
         bullet_list([
-            "Install build/CrownRush.apk on 2-4 Android phones. If prompted to replace the existing game, keep the app data; the update uses the same package and signing certificate.",
+            "Install build/CrownRush.apk on Android test devices. This is a debug-signed build; installation and gameplay have not yet been verified on a physical phone.",
             "Connect every phone to the same non-isolated Wi-Fi network. One player hosts; up to three guests enter the host IPv4 address and join. The host starts the match when everyone is ready.",
             "If they cannot connect, check that the router does not isolate wireless clients and that both devices are on the same local network. The mode currently requires manual host-IP entry and does not provide Internet matchmaking or automatic service discovery.",
         ]),

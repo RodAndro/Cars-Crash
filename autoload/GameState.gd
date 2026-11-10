@@ -18,46 +18,51 @@ const LEVEL_CONFIGS: Dictionary = {
 	1: {
 		"name": "Training Arena",
 		"goal": 5,
+		"destroy_goal": 1,
 		"time_limit": 90.0,
 		"enemies": 1,
 		"difficulty": "Easy",
-		"description": "Master vehicle handling, collect 5 crowns, and take down your first rival!",
+		"description": "Master vehicle handling, collect 5 crowns, and destroy your first rival!",
 		"scene": "res://scenes/levels/Level01.tscn"
 	},
 	2: {
 		"name": "Desert Clash",
 		"goal": 7,
+		"destroy_goal": 1,
 		"time_limit": 85.0,
 		"enemies": 2,
 		"difficulty": "Easy",
-		"description": "Dodge rocky obstacles and out-collect 2 aggressive desert combatants!",
+		"description": "Dodge rocky obstacles, collect 7 crowns, and destroy a desert rival!",
 		"scene": "res://scenes/levels/Level02.tscn"
 	},
 	3: {
 		"name": "Neon Streets",
 		"goal": 8,
+		"destroy_goal": 2,
 		"time_limit": 80.0,
 		"enemies": 3,
 		"difficulty": "Medium",
-		"description": "Speed through neon avenues with 3 rivals and hazardous moving barriers!",
+		"description": "Collect 8 crowns and destroy 2 rivals amid hazardous moving barriers!",
 		"scene": "res://scenes/levels/Level03.tscn"
 	},
 	4: {
 		"name": "Junkyard Battle",
 		"goal": 10,
+		"destroy_goal": 2,
 		"time_limit": 75.0,
 		"enemies": 3,
 		"difficulty": "Hard",
-		"description": "Navigate tight scrap corridors and survive hardened, fast-firing AI cars!",
+		"description": "Collect 10 crowns and destroy 2 hardened rivals in tight scrap corridors!",
 		"scene": "res://scenes/levels/Level04.tscn"
 	},
 	5: {
 		"name": "Champion Arena",
 		"goal": 12,
+		"destroy_goal": 3,
 		"time_limit": 70.0,
 		"enemies": 4,
 		"difficulty": "Very Hard",
-		"description": "Grand Championship! 4 elite vehicles and rotating hazard traps clash for ultimate glory!",
+		"description": "Collect 12 crowns and destroy 3 elite vehicles amid rotating hazard traps!",
 		"scene": "res://scenes/levels/Level05.tscn"
 	}
 }
@@ -67,6 +72,7 @@ var unlocked_level: int = 1
 var level_stars: Dictionary = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
 var level_high_scores: Dictionary = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
 var endless_high_score: int = 0
+var endless_high_cars_destroyed: int = 0
 
 # Persistent Settings
 var music_enabled: bool = true
@@ -121,7 +127,7 @@ func calculate_stars(time_remaining: float, total_time: float) -> int:
 
 ## Process campaign match completion.
 ## Online matches never unlock campaign levels.
-func record_campaign_result(level_idx: int, won: bool, crowns: int, time_remaining: float, total_time: float, reason: String = "") -> Dictionary:
+func record_campaign_result(level_idx: int, won: bool, crowns: int, cars_destroyed: int, car_goal: int, time_remaining: float, total_time: float, reason: String = "") -> Dictionary:
 	var stars: int = 0
 	if won:
 		stars = calculate_stars(time_remaining, total_time)
@@ -141,6 +147,8 @@ func record_campaign_result(level_idx: int, won: bool, crowns: int, time_remaini
 		"won": won,
 		"level": level_idx,
 		"crowns": crowns,
+		"cars_destroyed": cars_destroyed,
+		"car_goal": car_goal,
 		"stars": stars,
 		"time_remaining": time_remaining,
 		"total_time": total_time,
@@ -174,13 +182,14 @@ func record_online_result(won: bool, is_draw: bool, player_crowns: int, opponent
 	return last_result
 
 ## Record an Endless run without changing campaign scores or progression.
-func record_endless_result(crowns: int, elapsed_time: float, reason: String = "", won: bool = false, is_draw: bool = false) -> Dictionary:
-	update_endless_high_score(crowns)
+func record_endless_result(crowns: int, cars_destroyed: int, elapsed_time: float, reason: String = "", won: bool = false, is_draw: bool = false) -> Dictionary:
+	update_endless_high_score(crowns, cars_destroyed)
 	last_result = {
 		"won": won,
 		"is_draw": is_draw,
 		"level": 0,
 		"crowns": crowns,
+		"cars_destroyed": cars_destroyed,
 		"stars": 0,
 		"time_remaining": 0.0,
 		"elapsed_time": elapsed_time,
@@ -189,19 +198,26 @@ func record_endless_result(crowns: int, elapsed_time: float, reason: String = ""
 		"is_online": false,
 		"is_endless": true,
 		"endless_high_score": endless_high_score,
+		"endless_high_cars_destroyed": endless_high_cars_destroyed,
 		"player_crowns": crowns,
 		"opponent_crowns": 0
 	}
 	return last_result
 
 ## Persists only the Endless high score; campaign records stay independent.
-func update_endless_high_score(score: int) -> bool:
+func update_endless_high_score(score: int, cars_destroyed: int = 0) -> bool:
 	var normalized_score: int = maxi(0, score)
-	if normalized_score <= endless_high_score:
-		return false
-	endless_high_score = normalized_score
-	save_progress()
-	return true
+	var normalized_cars: int = maxi(0, cars_destroyed)
+	var improved: bool = false
+	if normalized_score > endless_high_score:
+		endless_high_score = normalized_score
+		improved = true
+	if normalized_cars > endless_high_cars_destroyed:
+		endless_high_cars_destroyed = normalized_cars
+		improved = true
+	if improved:
+		save_progress()
+	return improved
 
 ## Saves progression and settings to user://save.cfg using ConfigFile
 func save_progress() -> void:
@@ -210,6 +226,7 @@ func save_progress() -> void:
 	# Progression section
 	config.set_value("progression", "unlocked_level", unlocked_level)
 	config.set_value("endless", "high_score", endless_high_score)
+	config.set_value("endless", "high_cars_destroyed", endless_high_cars_destroyed)
 	for lvl in range(1, 6):
 		config.set_value("progression", "stars_" + str(lvl), level_stars.get(lvl, 0))
 		config.set_value("progression", "highscore_" + str(lvl), level_high_scores.get(lvl, 0))
@@ -240,6 +257,7 @@ func load_progress() -> void:
 	unlocked_level = config.get_value("progression", "unlocked_level", 1)
 	unlocked_level = clampi(unlocked_level, 1, 5)
 	endless_high_score = maxi(0, int(config.get_value("endless", "high_score", 0)))
+	endless_high_cars_destroyed = maxi(0, int(config.get_value("endless", "high_cars_destroyed", 0)))
 	
 	for lvl in range(1, 6):
 		level_stars[lvl] = config.get_value("progression", "stars_" + str(lvl), 0)

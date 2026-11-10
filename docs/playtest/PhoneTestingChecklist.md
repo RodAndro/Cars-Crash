@@ -19,7 +19,7 @@
 ---
 
 ### Section 2: UI & Multi-Resolution Display
-- [ ] HUD elements (Health Bar, Crown Count, Timer, Pause) remain fully within safe screen boundaries.
+- [ ] HUD elements (Health Bar, Crown Count, Cars Destroyed, Timer, Pause) remain fully within safe screen boundaries.
 - [ ] Notch / Camera Cutout does not obscure buttons or critical gameplay info.
 - [ ] Text labels remain crisp and readable across different screen densities.
 - [ ] Level Select scroll container scrolls smoothly without touch conflict.
@@ -39,8 +39,15 @@
 ### Section 4: Gameplay & Performance
 - [ ] Game maintains stable 60 FPS during heavy combat with multiple AI vehicles.
 - [ ] Crowns collect reliably upon contact.
+- [ ] Campaign crown and car-destruction counters both advance; a level completes only when both goals are met.
+- [ ] Only cars destroyed by the player count toward campaign/Endless destruction totals.
+- [ ] Endless HUD and results show current cars destroyed and separate best crowns/best cars records.
+- [ ] Endless best crown and car records persist after closing and reopening the app.
+- [ ] Returning to the main menu and starting another offline mode leaves player movement responsive.
 - [ ] Vehicle scales up visibly as crown count increases.
 - [ ] Enemy vehicles drop collected crowns upon destruction.
+- [ ] Campaign rivals pursue the player at every level and their pursuit distance increases with level difficulty.
+- [ ] Endless rivals pursue the player, with later waves engaging from farther away.
 - [ ] Mystery boxes grant Nitro, Shield, and Rapid Fire as expected.
 - [ ] Moving laser hazard in Level 3 and rotating laser in Level 5 deal accurate contact damage.
 - [ ] 3-star calculation awards stars accurately based on remaining time.
