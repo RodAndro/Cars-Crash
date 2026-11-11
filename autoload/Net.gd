@@ -15,6 +15,7 @@ var opponent_peer_id: int = 0
 var local_peer_id: int = 1
 var host_ip: String = ""
 var player_peer_ids: Array[int] = []
+var player_names: Dictionary = {}
 var is_match_started: bool = false
 
 # Signals for UI and Gameplay handlers
@@ -26,6 +27,7 @@ signal connect_failed(error_message: String)
 signal match_disconnected(reason: String)
 signal match_start_requested
 signal lobby_updated(player_ids: Array[int])
+signal player_names_updated(names: Dictionary)
 
 func _ready() -> void:
 	# Connect to Godot multiplayer signals
@@ -50,6 +52,7 @@ func host_game(port: int = DEFAULT_PORT) -> Error:
 	local_peer_id = 1
 	opponent_peer_id = 0
 	player_peer_ids = [1]
+	player_names = {1: _normalized_player_name(GameState.player_name, 1)}
 	is_match_started = false
 	
 	var ips: Array[String] = get_local_ip_addresses()
@@ -91,6 +94,7 @@ func disconnect_match(reason: String = "") -> void:
 	opponent_peer_id = 0
 	local_peer_id = 1
 	player_peer_ids.clear()
+	player_names.clear()
 	is_match_started = false
 	
 	if was_connected and not reason.is_empty():
@@ -162,8 +166,11 @@ func _on_connected_to_server() -> void:
 	local_peer_id = multiplayer.get_unique_id()
 	player_peer_ids = [1, local_peer_id]
 	player_peer_ids.sort()
+	player_names[local_peer_id] = _normalized_player_name(GameState.player_name, local_peer_id)
 	_update_primary_opponent_peer_id()
 	is_connected_to_match = true
+	emit_signal("player_names_updated", player_names.duplicate())
+	rpc_id(1, "rpc_submit_player_name", local_peer_id, GameState.player_name)
 	emit_signal("connected_ok")
 	emit_signal("lobby_updated", get_active_player_ids())
 
@@ -182,7 +189,27 @@ func _update_primary_opponent_peer_id() -> void:
 			opponent_peer_id = peer_id
 			return
 
+func _normalized_player_name(candidate: String, peer_id: int) -> String:
+	var normalized: String = candidate.strip_edges().left(16)
+	return normalized if not normalized.is_empty() else "Player " + str(peer_id)
+
+func _broadcast_player_names() -> void:
+	emit_signal("player_names_updated", player_names.duplicate())
+	rpc("rpc_sync_player_names", player_names)
+
 # --- Remote Procedure Calls ---
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_submit_player_name(peer_id: int, candidate: String) -> void:
+	if not multiplayer.is_server() or multiplayer.get_remote_sender_id() != peer_id:
+		return
+	player_names[peer_id] = _normalized_player_name(candidate, peer_id)
+	_broadcast_player_names()
+
+@rpc("authority", "call_remote", "reliable")
+func rpc_sync_player_names(names: Dictionary) -> void:
+	player_names = names.duplicate()
+	emit_signal("player_names_updated", player_names.duplicate())
 
 @rpc("authority", "call_remote", "reliable")
 func rpc_sync_lobby_players(peer_ids: Array[int]) -> void:

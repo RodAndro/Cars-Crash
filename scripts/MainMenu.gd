@@ -33,8 +33,8 @@ func _ready() -> void:
 	# Hover animation on the showcase car
 	var car_rest_y: float = car_sprite.position.y
 	var tween: Tween = create_tween().set_loops()
+	tween.tween_property(car_sprite, "position:y", car_rest_y - 18.0, 1.4).set_trans(Tween.TRANS_SINE)
 	tween.tween_property(car_sprite, "position:y", car_rest_y - 8.0, 1.4).set_trans(Tween.TRANS_SINE)
-	tween.tween_property(car_sprite, "position:y", car_rest_y + 2.0, 1.4).set_trans(Tween.TRANS_SINE)
 	
 	AudioManager.start_music()
 

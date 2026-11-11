@@ -119,7 +119,7 @@ func _update_endless_objective() -> void:
 	if objective_label:
 		objective_label.text = "Cars: " + str(cars_destroyed_count) + " | Best: " + str(GameState.endless_high_score) + "/" + str(GameState.endless_high_cars_destroyed)
 
-func setup_online_players(peer_ids: Array[int], local_peer_id: int) -> void:
+func setup_online_players(peer_ids: Array[int], local_peer_id: int, player_names: Dictionary = {}) -> void:
 	if not opponent_container:
 		return
 	opponent_container.visible = true
@@ -137,7 +137,7 @@ func setup_online_players(peer_ids: Array[int], local_peer_id: int) -> void:
 		return
 
 	if opponent_name_label:
-		opponent_name_label.text = "P" + str(opponent_ids[0]) + ":"
+		opponent_name_label.text = str(player_names.get(opponent_ids[0], "Player " + str(opponent_ids[0]))) + ":"
 	if opponent_crowns_label:
 		opponent_crowns_label.text = "0"
 		opponent_score_labels[opponent_ids[0]] = opponent_crowns_label
@@ -152,7 +152,7 @@ func setup_online_players(peer_ids: Array[int], local_peer_id: int) -> void:
 
 		var name_label: Label = Label.new()
 		name_label.name = "GeneratedOpponentName" + str(peer_id)
-		name_label.text = "P" + str(peer_id) + ":"
+		name_label.text = str(player_names.get(peer_id, "Player " + str(peer_id))) + ":"
 		name_label.add_theme_font_size_override("font_size", 15)
 		name_label.add_theme_color_override("font_color", Color(1, 0.45, 0.45, 1))
 		opponent_container.add_child(name_label)

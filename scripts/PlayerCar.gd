@@ -19,7 +19,7 @@ func _ready() -> void:
 		sprite.texture = GameState.get_player_skin_texture()
 	var display_name: String = GameState.player_name
 	if GameState.is_online_match and not is_multiplayer_authority():
-		display_name = "Player " + str(get_multiplayer_authority())
+		display_name = str(Net.player_names.get(get_multiplayer_authority(), "Player " + str(get_multiplayer_authority())))
 	name_label = create_vehicle_name_label(display_name, Color(0.3, 0.9, 1.0, 1.0))
 
 func _process(_delta: float) -> void:
@@ -90,6 +90,10 @@ func _action_pressed(action_name: StringName) -> bool:
 ## Public hooks for Virtual Joystick and Touch Buttons
 func set_joystick_input(vec: Vector2) -> void:
 	joystick_vector = vec
+
+func set_online_display_name(display_name: String) -> void:
+	if is_instance_valid(name_label):
+		name_label.text = display_name
 
 func set_touch_fire(pressed: bool) -> void:
 	touch_fire = pressed

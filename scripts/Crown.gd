@@ -12,6 +12,7 @@ var base_y: float = 0.0
 var time_passed: float = 0.0
 var scatter_velocity: Vector2 = Vector2.ZERO
 var friction: float = 500.0
+var is_collected: bool = false
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -33,9 +34,12 @@ func pop_scatter(vel: Vector2) -> void:
 	scatter_velocity = vel
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is VehicleController:
+	if not is_collected and body is VehicleController:
 		var car: VehicleController = body as VehicleController
 		if not car.is_destroyed:
+			is_collected = true
+			set_deferred("monitoring", false)
+			set_deferred("monitorable", false)
 			car.collect_crown(crown_value)
 			
 			# Mini collect pop effect

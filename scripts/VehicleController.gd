@@ -45,6 +45,7 @@ const MIN_SCALE: float = 1.0
 const MAX_SCALE: float = 1.45
 const SCALE_PER_CROWN: float = 0.035
 var current_visual_scale: float = 1.0
+var applied_visual_scale: float = -1.0
 var sprite_base_scale: Vector2 = Vector2.ONE
 var tire_trail_layer: Node2D = null
 var left_skid_line: Line2D = null
@@ -429,13 +430,21 @@ func _process_powerups(delta: float) -> void:
 ## Smoothly updates vehicle scale according to crown accumulation
 func _process_visual_scaling(delta: float) -> void:
 	var target_scale: float = clampf(MIN_SCALE + float(crowns_collected) * SCALE_PER_CROWN, MIN_SCALE, MAX_SCALE)
-	current_visual_scale = lerpf(current_visual_scale, target_scale, 4.0 * delta)
+	if is_equal_approx(current_visual_scale, target_scale):
+		if is_equal_approx(applied_visual_scale, target_scale):
+			return
+		current_visual_scale = target_scale
+	else:
+		current_visual_scale = lerpf(current_visual_scale, target_scale, 4.0 * delta)
+		if is_equal_approx(current_visual_scale, target_scale):
+			current_visual_scale = target_scale
 	if sprite:
 		sprite.scale = sprite_base_scale * current_visual_scale
 	if collision_shape:
 		collision_shape.scale = Vector2.ONE * current_visual_scale
 	if shield_sprite:
 		shield_sprite.scale = Vector2.ONE * (current_visual_scale * 1.05)
+	applied_visual_scale = current_visual_scale
 
 ## Heals the vehicle
 func heal(amount: float) -> void:

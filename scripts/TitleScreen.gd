@@ -16,8 +16,8 @@ func _ready() -> void:
 	
 	# Gentle hovering animation for showcase vehicle
 	var car_tween: Tween = create_tween().set_loops()
+	car_tween.tween_property(car_sprite, "position:y", -18.0, 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	car_tween.tween_property(car_sprite, "position:y", -8.0, 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	car_tween.tween_property(car_sprite, "position:y", 2.0, 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	
 	AudioManager.start_music()
 

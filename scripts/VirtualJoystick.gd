@@ -4,7 +4,7 @@ class_name GameVirtualJoystick
 ## Crown Rush: Arena Showdown - Virtual Joystick
 ## High-performance, multi-touch virtual analog stick designed for mobile landscape gaming.
 
-@export var max_radius: float = 88.0
+@export var max_radius: float = 108.0
 @export var deadzone: float = 0.12
 
 var output_vector: Vector2 = Vector2.ZERO

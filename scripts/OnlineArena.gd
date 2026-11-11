@@ -31,6 +31,7 @@ var next_crown_network_id: int = 1
 var network_crowns: Dictionary = {} # id -> Crown node
 var network_mystery_boxes: Dictionary = {} # id -> MysteryBox node
 var next_fire_time_by_peer: Dictionary = {}
+var remote_car_states: Dictionary = {}
 
 @onready var hud: GameHUD = $HUD
 @onready var player_spawns: Array[Marker2D] = [$HostSpawn, $GuestSpawn, $PlayerSpawn3, $PlayerSpawn4]
@@ -43,6 +44,7 @@ func _ready() -> void:
 	# Listen for network disconnection
 	Net.match_disconnected.connect(_on_remote_player_disconnected)
 	Net.peer_left.connect(_on_peer_left)
+	Net.player_names_updated.connect(_on_player_names_updated)
 	var tire_trail_layer: Node2D = Node2D.new()
 	tire_trail_layer.name = "TireTrailLayer"
 	add_child(tire_trail_layer)
@@ -58,7 +60,7 @@ func _ready() -> void:
 		
 	# Wire HUD
 	hud.setup_hud(local_car, 999, true)
-	hud.setup_online_players(Net.get_active_player_ids(), local_peer_id)
+	hud.setup_online_players(Net.get_active_player_ids(), local_peer_id, Net.player_names)
 	hud.pause_requested.connect(_on_pause_requested)
 	
 	# Start music
@@ -97,6 +99,7 @@ func _spawn_multiplayer_cars() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_match_active:
 		return
+	_apply_remote_car_states(delta)
 		
 	# Broadcast local car transform to remote peer
 	if is_instance_valid(local_car):
@@ -155,9 +158,18 @@ func rpc_sync_car_state(peer_id: int, pos: Vector2, rot: float, vel: Vector2) ->
 	var remote_car: PlayerCar = player_cars.get(peer_id) as PlayerCar
 	if not is_instance_valid(remote_car):
 		return
-	remote_car.global_position = remote_car.global_position.lerp(pos, 0.45)
-	remote_car.rotation = lerp_angle(remote_car.rotation, rot, 0.45)
-	remote_car.velocity = vel
+	remote_car_states[peer_id] = {"position": pos, "rotation": rot, "velocity": vel}
+
+func _apply_remote_car_states(delta: float) -> void:
+	for peer_id in remote_car_states:
+		var remote_car: PlayerCar = player_cars.get(peer_id) as PlayerCar
+		if not is_instance_valid(remote_car):
+			continue
+		var state: Dictionary = remote_car_states[peer_id]
+		var max_correction: float = maxf(8.0, remote_car.base_max_speed * delta * 1.8)
+		remote_car.global_position = remote_car.global_position.move_toward(state["position"], max_correction)
+		remote_car.rotation = lerp_angle(remote_car.rotation, state["rotation"], clampf(delta * 12.0, 0.0, 1.0))
+		remote_car.velocity = state["velocity"]
 
 func request_online_projectile(peer_id: int) -> void:
 	if not is_match_active or not player_cars.has(peer_id):
@@ -388,12 +400,21 @@ func _on_remote_player_disconnected(reason: String) -> void:
 func _on_peer_left(peer_id: int) -> void:
 	if not player_cars.has(peer_id):
 		return
+	remote_car_states.erase(peer_id)
 	var leaving_car: Node = player_cars[peer_id]
 	player_cars.erase(peer_id)
 	if is_instance_valid(leaving_car):
 		leaving_car.queue_free()
 	if hud:
 		hud.remove_online_player(peer_id)
+
+func _on_player_names_updated(names: Dictionary) -> void:
+	for peer_id in player_cars:
+		var car: PlayerCar = player_cars[peer_id] as PlayerCar
+		if is_instance_valid(car):
+			car.set_online_display_name(str(names.get(peer_id, "Player " + str(peer_id))))
+	if hud:
+		hud.setup_online_players(Net.get_active_player_ids(), local_peer_id, names)
 
 func _on_pause_requested() -> void:
 	var pause_menu: Node = pause_menu_scene.instantiate()

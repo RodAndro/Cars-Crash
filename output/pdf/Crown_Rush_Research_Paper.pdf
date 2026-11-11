@@ -1,0 +1,1032 @@
+%PDF-1.4
+%PDFGEN
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R] /Count 8 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1222 >>
+stream
+0.080 0.150 0.270 rg
+0 0 595.28 841.89 re f
+0.880 0.610 0.120 rg
+0 827.89 595.28 14 re f
+0.880 0.610 0.120 rg
+58 585 82 4 re f
+1.000 1.000 1.000 rg
+BT /F2 11 Tf 1 0 0 1 58.00 550.00 Tm (ITSD 85 | MOBILE GAME DEVELOPMENT) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 30 Tf 1 0 0 1 58.00 485.00 Tm (CROWN RUSH:) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 30 Tf 1 0 0 1 58.00 445.00 Tm (ARENA SHOWDOWN) Tj ET
+0.800 0.880 0.940 rg
+BT /F1 15.5 Tf 1 0 0 1 58.00 400.00 Tm (Architecture, networking, and usability in) Tj ET
+0.800 0.880 0.940 rg
+BT /F1 15.5 Tf 1 0 0 1 58.00 377.00 Tm (2D mobile arcade vehicular combat) Tj ET
+0.440 0.580 0.680 RG
+0.8 w 58 347 m 541.28 347 l S
+1.000 1.000 1.000 rg
+BT /F2 12 Tf 1 0 0 1 58.00 318.00 Tm (A technical research report and evaluation protocol) Tj ET
+0.750 0.820 0.880 rg
+BT /F1 9 Tf 1 0 0 1 58.00 265.00 Tm (Prepared by) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 13 Tf 1 0 0 1 58.00 245.00 Tm (Rod Andro Cutillar) Tj ET
+0.750 0.820 0.880 rg
+BT /F1 9 Tf 1 0 0 1 58.00 200.00 Tm (Godot Engine 4.7 | GDScript | Android | Local Wi-Fi multiplayer) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 10 Tf 1 0 0 1 58.00 64.00 Tm (November 10, 2026) Tj ET
+0.750 0.820 0.880 rg
+BT /F2 8 Tf 1 0 0 1 436.28 64.00 Tm (PROJECT REPORT) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 7288 >>
+stream
+0.880 0.610 0.120 rg
+0 836.89 595.28 5 re f
+0.080 0.150 0.270 rg
+BT /F2 8 Tf 1 0 0 1 58.00 806.89 Tm (CROWN RUSH: ARENA SHOWDOWN) Tj ET
+0.350 0.400 0.460 rg
+BT /F1 8 Tf 1 0 0 1 450.28 806.89 Tm (ITSD 85 | 2026) Tj ET
+0.820 0.860 0.890 RG
+0.6 w 58 797.89 m 541.28 797.89 l S
+0.080 0.150 0.270 rg
+BT /F2 15.5 Tf 1 0 0 1 58.00 765.89 Tm (Abstract) Tj ET
+0.880 0.610 0.120 RG
+1.1 w 58 757.89 m 541.28 757.89 l S
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 737.89 Tm (Mobile arcade games must make movement, combat, and progression legible on small touch screens while) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 724.79 Tm (remaining responsive on battery-powered devices. This report documents Crown Rush: Arena Showdown, a) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 711.69 Tm (Godot Engine 4.7 project developed for ITSD 85 - Mobile Game Development. Its engineering problem is) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 698.59 Tm (to combine arcade vehicle handling, a progressive single-player campaign, and lightweight local) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 685.49 Tm (wireless multiplayer without assuming server infrastructure or high-end Android hardware.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 665.39 Tm (The project uses GDScript and CharacterBody2D kinematics. Vehicle velocity is decomposed into forward) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 652.29 Tm (and lateral components; steering scales with forward motion, and lateral grip produces controllable) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 639.19 Tm (drift. A five-level campaign increases crown and player-attributed car-destruction goals, rival) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 626.09 Tm (count, hazards, and pressure. Offline progress and settings use ConfigFile persistence. Local) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 612.99 Tm (multiplayer uses ENetMultiplayerPeer through Godot MultiplayerAPI, with a listen-server host,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 599.89 Tm (peer-specific vehicle control, relayed state and projectiles, and host-authoritative damage and match) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 586.79 Tm (events. Procedural 16-bit PCM audio is synthesized at runtime.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 566.69 Tm (The evaluation combines a code and design audit with a proposed Android usability and two-device) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 553.59 Tm (Wi-Fi protocol. Project playtest artifacts contain a checklist and observation form but no completed) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 540.49 Tm (participant records, device measurements, or network traces. This report presents verified) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 527.39 Tm (implementation facts and level-design analysis as findings, while human usability, latency, packet) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 514.29 Tm (overhead, memory, battery, and thermal results remain unmeasured. The project provides an inspectable) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 501.19 Tm (classroom prototype and a reproducible evaluation plan; empirical claims require device testing.) Tj ET
+0.080 0.150 0.270 rg
+BT /F2 15.5 Tf 1 0 0 1 58.00 473.09 Tm (1. Introduction) Tj ET
+0.880 0.610 0.120 RG
+1.1 w 58 465.0899999999996 m 541.28 465.0899999999996 l S
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 442.09 Tm (1.1 Background and motivation) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 424.09 Tm (Top-down vehicular combat compresses navigation, aiming, collision avoidance, and resource collection) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 410.99 Tm (into a single view. On a phone, those tasks must map to touch input while preserving feedback and) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 397.89 Tm (avoiding accidental overlap between steering and combat controls. A short-session arcade structure) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 384.79 Tm (adds progression goals and difficulty variation; multiplayer adds a shared-state problem across) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 371.69 Tm (devices. Input lag or unclear objectives can make technically synchronized play feel unresponsive,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 358.59 Tm (while excessively frequent updates may consume bandwidth and processing time.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 335.49 Tm (1.2 Course context and research objectives) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 317.49 Tm (Crown Rush was built as a final laboratory project for ITSD 85. Its classroom value is to demonstrate) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 304.39 Tm (scene-based architecture, 2D physics, AI behavior, touch controls, save data, generated audio, and) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 291.29 Tm (local multiplayer in one application. This report asks: \(1\) how is the game structured to support) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 278.19 Tm (offline and networked modes? \(2\) how do vehicle movement and touch input implement arcade driving?) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 265.09 Tm (\(3\) how does campaign progression combine collection and combat goals? and \(4\) what can be concluded) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 251.99 Tm (from available project evidence, and what still requires human and device testing?) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 228.89 Tm (1.3 Scope and limitations) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 210.89 Tm (The scope is the inspected Godot project and its design, changelog, credits, phone checklist, and) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 197.79 Tm (playtest templates. The project targets landscape Android with a 1280 x 720 logical viewport and) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 184.69 Tm (Compatibility Renderer. It includes five campaign arenas, Endless survival, and 2-4 player local) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 171.59 Tm (Wi-Fi play. This report describes implemented behavior, not independently benchmarked performance.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 158.49 Tm (The current APK is documented as debug-signed; release signing and physical-device testing remain) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 145.39 Tm (outstanding. Art authorship and licenses also require confirmation in project credits.) Tj ET
+0.080 0.150 0.270 rg
+BT /F2 15.5 Tf 1 0 0 1 58.00 117.29 Tm (2. Literature Review and Related Work) Tj ET
+0.880 0.610 0.120 RG
+1.1 w 58 109.2899999999994 m 541.28 109.2899999999994 l S
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 86.29 Tm (2.1 Mobile interaction and driving controls) Tj ET
+0.820 0.860 0.890 RG
+0.6 w 58 40 m 541.28 40 l S
+0.350 0.400 0.460 rg
+BT /F1 7.5 Tf 1 0 0 1 58.00 26.00 Tm (Architecture, networking, and usability in a 2D mobile arcade game) Tj ET
+0.350 0.400 0.460 rg
+BT /F2 8 Tf 1 0 0 1 516.28 26.00 Tm (2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 7607 >>
+stream
+0.880 0.610 0.120 rg
+0 836.89 595.28 5 re f
+0.080 0.150 0.270 rg
+BT /F2 8 Tf 1 0 0 1 58.00 806.89 Tm (CROWN RUSH: ARENA SHOWDOWN) Tj ET
+0.350 0.400 0.460 rg
+BT /F1 8 Tf 1 0 0 1 450.28 806.89 Tm (ITSD 85 | 2026) Tj ET
+0.820 0.860 0.890 RG
+0.6 w 58 797.89 m 541.28 797.89 l S
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 773.89 Tm (Touch interfaces replace gamepad reference points with an adaptable but visually occlusive surface. A) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 760.79 Tm (virtual analog stick offers continuous directional input and is familiar to mobile players, but) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 747.69 Tm (range, dead zone, thumb reach, and visual footprint affect precision. Accelerometer steering avoids) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 734.59 Tm (an overlay but depends on posture and calibration. Dual-axis screen controls expose independent) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 721.49 Tm (commands but demand simultaneous thumb coordination. These are trade-offs: this project implements a) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 708.39 Tm (left virtual joystick and right-side Fire and Boost buttons, not accelerometer steering. The joystick) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 695.29 Tm (maps directional intent into heading correction and throttle rather than simulating a physical) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 682.19 Tm (steering wheel.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 662.09 Tm (Mobile game usability should be evaluated in context: device size, posture, handedness,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 648.99 Tm (interruptions, and task demands matter. Silva et al. describe Mobili, a mobile usability checklist) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 635.89 Tm (developed for applications and games [5]. Such inspection supports checking legibility, control) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 622.79 Tm (access, feedback, and navigation; visual polish alone is not evidence of usability.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 599.69 Tm (2.2 Local networking, authority, and synchronization) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 581.69 Tm (A listen-server design avoids remote infrastructure and suits a classroom sharing one Wi-Fi network.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 568.59 Tm (It centralizes decisions such as damage and match outcomes, but makes the host a dependency and) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 555.49 Tm (leaves connection subject to local network configuration. Godot 4.7 provides MultiplayerAPI with) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 542.39 Tm (ENetMultiplayerPeer, RPCs, peer identifiers, transfer modes, and per-node authority [1]. Its) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 529.29 Tm (documentation distinguishes reliable delivery from unreliable and unreliable-ordered delivery;) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 516.19 Tm (choices affect latency and tolerance to packet loss. Traffic and behavior still need measurement on) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 503.09 Tm (target devices.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 482.99 Tm (Research on mobile real-time games documents inconsistent remote positions, jagged motion, and missed) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 469.89 Tm (collisions as practical consequences of delay and loss. Wang et al. describe BrickBlock and discuss) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 456.79 Tm (keeping immediate collision response local while a server relays or reconciles selected shared events) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 443.69 Tm ([3, 4]. This motivates separating responsive input from authoritative shared outcomes; it does not) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 430.59 Tm (establish Crown Rush performance because topology, hardware, update frequency, and network conditions) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 417.49 Tm (differ.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 397.39 Tm (Common strategies include periodic updates, interpolation, prediction, reconciliation, and authority) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 384.29 Tm (over contested events. Interpolation adds visual delay; prediction can diverge and need correction;) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 371.19 Tm (reliable delivery may wait on retransmission. The project documents host-relayed vehicle state and) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 358.09 Tm (projectiles and host-authoritative damage. Packet ordering, interpolation quality, and measured) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 344.99 Tm (end-to-end latency are evaluation targets, not reported achievements.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 321.89 Tm (2.3 Usability measures) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 303.89 Tm (ISO 9241-11:2018 frames usability around specified users, goals, effectiveness, efficiency,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 290.79 Tm (satisfaction, and context [2]. Here, effectiveness can mean task success, efficiency can include) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 277.69 Tm (completion time and unnecessary actions, and satisfaction can be measured after use. The System) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 264.59 Tm (Usability Scale \(SUS\) can provide a standardized subjective measure [6, 7], but only when) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 251.49 Tm (administered consistently and reported with sample size and scoring. The repository contains blank) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 238.39 Tm (observation materials, not completed participant data.) Tj ET
+0.080 0.150 0.270 rg
+BT /F2 15.5 Tf 1 0 0 1 58.00 210.29 Tm (3. System Architecture and Technical Implementation) Tj ET
+0.880 0.610 0.120 RG
+1.1 w 58 202.28999999999925 m 541.28 202.28999999999925 l S
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 179.29 Tm (3.1 Scene and service structure) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 161.29 Tm (The project follows Godot resource paths under res://. TitleScreen.tscn is the startup scene.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 148.19 Tm (Persistent autoloads separate responsibilities: GameState owns mode, progression, and settings; Net) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 135.09 Tm (manages ENet session and peer lifecycle; AudioManager synthesizes and plays sound. SceneTransitions,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 121.99 Tm (ButtonEffects, and EffectPool provide shared helpers. UI scenes handle menus, lobby, level selection,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 108.89 Tm (HUD, pause, results, settings, and credits. Level scenes contain campaign arenas, EndlessArena, and) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 95.79 Tm (OnlineArena; actor scenes contain vehicles, projectiles, crowns, and mystery boxes.) Tj ET
+0.820 0.860 0.890 RG
+0.6 w 58 40 m 541.28 40 l S
+0.350 0.400 0.460 rg
+BT /F1 7.5 Tf 1 0 0 1 58.00 26.00 Tm (Architecture, networking, and usability in a 2D mobile arcade game) Tj ET
+0.350 0.400 0.460 rg
+BT /F2 8 Tf 1 0 0 1 516.28 26.00 Tm (3) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 9370 >>
+stream
+0.880 0.610 0.120 rg
+0 836.89 595.28 5 re f
+0.080 0.150 0.270 rg
+BT /F2 8 Tf 1 0 0 1 58.00 806.89 Tm (CROWN RUSH: ARENA SHOWDOWN) Tj ET
+0.350 0.400 0.460 rg
+BT /F1 8 Tf 1 0 0 1 450.28 806.89 Tm (ITSD 85 | 2026) Tj ET
+0.820 0.860 0.890 RG
+0.6 w 58 797.89 m 541.28 797.89 l S
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 770.89 Tm (3.2 Kinematic vehicle physics) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 752.89 Tm (VehicleController extends CharacterBody2D. Each physics step projects velocity onto vehicle-forward) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 739.79 Tm (and lateral axes. Throttle moves forward speed toward a target using move_toward; friction reduces) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 726.69 Tm (speed with no throttle. Lateral speed is reduced toward zero using acceleration multiplied by) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 713.59 Tm (drift_grip \(0.88\). Components are recombined and passed to move_and_slide\(\). Rotation changes at up) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 700.49 Tm (to 3.6 radians per second, scaled by forward speed, and steering reverses while backing up.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 680.39 Tm (Configured defaults include 380 px/s forward speed, 750 px/s squared acceleration, 480 px/s squared) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 667.29 Tm (friction, 190 px/s reverse speed, and 0.42 seconds between shots. Boost increases speed and) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 654.19 Tm (acceleration while consuming fuel. Nitro, Shield, and Rapid Fire are temporary power-ups with an) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 641.09 Tm (eight-second default duration. This decomposition makes arcade behavior explicit and tunable; it does) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 627.99 Tm (not show that players find handling accurate or that performance is smooth.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 604.89 Tm (3.3 Campaign AI and progression) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 586.89 Tm (EnemyAI uses wandering, crown-seeking, and combat engagement behaviors. If the player is alive and) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 573.79 Tm (within an aggression-scaled range, rivals pursue the player; otherwise they seek crowns or wander.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 560.69 Tm (Higher campaign levels expand pursuit range and rival count. Campaign completion requires both a) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 547.59 Tm (crown target and a player-attributed car-destruction target before time expires. The player loses if) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 534.49 Tm (health reaches zero or the timer expires. Clearing a level unlocks the next; remaining time) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 521.39 Tm (determines a one-to-three-star rating.) Tj ET
+0.080 0.150 0.270 rg
+58 476.2899999999996 483.28 25 re f
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 1 0 0 1 63.00 486.29 Tm (Level) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 1 0 0 1 169.32 486.29 Tm (Crown goal) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 1 0 0 1 232.15 486.29 Tm (Cars) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 1 0 0 1 275.64 486.29 Tm (Time) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 1 0 0 1 328.80 486.29 Tm (Rivals) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 1 0 0 1 377.13 486.29 Tm (Design progression) Tj ET
+0.930 0.960 0.980 rg
+58 454.2899999999996 483.28 22 re f
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 63.00 464.29 Tm (1 Training Arena) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 169.32 464.29 Tm (5) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 232.15 464.29 Tm (1) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 275.64 464.29 Tm (90 s) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 328.80 464.29 Tm (1) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 377.13 464.29 Tm (Open arena; introductory pressure) Tj ET
+0.820 0.860 0.890 RG
+0.45 w 58 454.2899999999996 m 541.28 454.2899999999996 l S
+1.000 1.000 1.000 rg
+58 432.2899999999996 483.28 22 re f
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 63.00 442.29 Tm (2 Desert Clash) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 169.32 442.29 Tm (7) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 232.15 442.29 Tm (1) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 275.64 442.29 Tm (85 s) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 328.80 442.29 Tm (2) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 377.13 442.29 Tm (Rock obstacles constrain routes) Tj ET
+0.820 0.860 0.890 RG
+0.45 w 58 432.2899999999996 m 541.28 432.2899999999996 l S
+0.930 0.960 0.980 rg
+58 410.2899999999996 483.28 22 re f
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 63.00 420.29 Tm (3 Neon Streets) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 169.32 420.29 Tm (8) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 232.15 420.29 Tm (2) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 275.64 420.29 Tm (80 s) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 328.80 420.29 Tm (3) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 377.13 420.29 Tm (Moving laser; first multi-kill goal) Tj ET
+0.820 0.860 0.890 RG
+0.45 w 58 410.2899999999996 m 541.28 410.2899999999996 l S
+1.000 1.000 1.000 rg
+58 388.2899999999996 483.28 22 re f
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 63.00 398.29 Tm (4 Junkyard Battle) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 169.32 398.29 Tm (10) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 232.15 398.29 Tm (2) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 275.64 398.29 Tm (75 s) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 328.80 398.29 Tm (3) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 377.13 398.29 Tm (Narrow arena; aggressive rivals) Tj ET
+0.820 0.860 0.890 RG
+0.45 w 58 388.2899999999996 m 541.28 388.2899999999996 l S
+0.930 0.960 0.980 rg
+58 366.2899999999996 483.28 22 re f
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 63.00 376.29 Tm (5 Champion Arena) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 169.32 376.29 Tm (12) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 232.15 376.29 Tm (3) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 275.64 376.29 Tm (70 s) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 328.80 376.29 Tm (4) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 377.13 376.29 Tm (Rotating laser; maximum rival count) Tj ET
+0.820 0.860 0.890 RG
+0.45 w 58 366.2899999999996 m 541.28 366.2899999999996 l S
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 355.29 Tm (Across the campaign, the crown goal rises from 5 to 12, destruction from 1 to 3, rivals from 1 to 4,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 342.19 Tm (and time falls from 90 to 70 seconds. Hazards and obstacle density add spatial demands. This is a) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 329.09 Tm (clear increase in objective load and threat exposure. Whether the curve is fair, both goals are) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 315.99 Tm (understood, and later levels are completable are empirical questions; no completion logs were) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 302.89 Tm (located.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 279.79 Tm (3.4 Local Wi-Fi multiplayer) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 261.79 Tm (Net.gd creates an ENetMultiplayerPeer server on UDP port 7777 with capacity for three remote clients,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 248.69 Tm (giving four total players including the host. The host discovers local IPv4 addresses for display;) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 235.59 Tm (guests enter the host address and join the lobby. The host controls match start. The design assigns) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 222.49 Tm (each vehicle a peer authority, relays vehicle state and projectiles, and reserves damage and) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 209.39 Tm (important match decisions for the host. Scores and standings appear after a timed 90-second match.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 196.29 Tm (Connection, disconnection, lobby count, and fewer-than-two-player termination have explicit handling) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 183.19 Tm (paths.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 163.09 Tm (This is a host-client listen-server topology on ENet, not a fully decentralized simulation. It suits) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 149.99 Tm (a same-network demonstration but is sensitive to host departure, Wi-Fi isolation, firewall rules, and) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 136.89 Tm (device differences. No packet capture or repeatable latency measurement is available; synchronization) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 123.79 Tm (fidelity and packet overhead cannot be quantified.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 100.69 Tm (3.5 Persistence and procedural audio) Tj ET
+0.820 0.860 0.890 RG
+0.6 w 58 40 m 541.28 40 l S
+0.350 0.400 0.460 rg
+BT /F1 7.5 Tf 1 0 0 1 58.00 26.00 Tm (Architecture, networking, and usability in a 2D mobile arcade game) Tj ET
+0.350 0.400 0.460 rg
+BT /F2 8 Tf 1 0 0 1 516.28 26.00 Tm (4) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 7499 >>
+stream
+0.880 0.610 0.120 rg
+0 836.89 595.28 5 re f
+0.080 0.150 0.270 rg
+BT /F2 8 Tf 1 0 0 1 58.00 806.89 Tm (CROWN RUSH: ARENA SHOWDOWN) Tj ET
+0.350 0.400 0.460 rg
+BT /F1 8 Tf 1 0 0 1 450.28 806.89 Tm (ITSD 85 | 2026) Tj ET
+0.820 0.860 0.890 RG
+0.6 w 58 797.89 m 541.28 797.89 l S
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 773.89 Tm (GameState stores campaign unlocks, per-level stars and high scores, separate Endless crown and car) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 760.79 Tm (records, sound settings, and touch-control opacity through ConfigFile at user://save.cfg. Save data) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 747.69 Tm (is local; it is not synchronized across peers. The checklist calls for restart and force-close) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 734.59 Tm (checks, but does not document their completion. Atomic write behavior was not verified; this report) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 721.49 Tm (describes ConfigFile persistence and treats crash-resilient atomicity as an open audit item.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 701.39 Tm (AudioManager generates mono, 16-bit PCM AudioStreamWAV data in memory at 22,050 Hz. It creates sound) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 688.29 Tm (effects and a looping four-bar music sequence at approximately 130 beats per minute. A pool of ten) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 675.19 Tm (AudioStreamPlayers serves effects. This avoids separate audio files in the inspected implementation,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 662.09 Tm (but synthesis cost, memory, and physical-device playback have not been measured.) Tj ET
+0.080 0.150 0.270 rg
+BT /F2 15.5 Tf 1 0 0 1 58.00 633.99 Tm (4. Usability Study and Experimental Methodology) Tj ET
+0.880 0.610 0.120 RG
+1.1 w 58 625.9899999999998 m 541.28 625.9899999999998 l S
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 602.99 Tm (4.1 Participants and device matrix) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 584.99 Tm (Recruit student volunteers eligible for the course and record the actual population, recruitment,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 571.89 Tm (inclusion criteria, and sample size before data collection. The repository contains blank forms) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 558.79 Tm (rather than participant records, so demographics cannot be reported. Use participant codes, not) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 545.69 Tm (names; record prior mobile-game experience, dominant hand, and familiarity with virtual joysticks.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 532.59 Tm (Record device model, Android version, screen resolution/aspect ratio, refresh rate when available,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 519.49 Tm (host/guest role, access point, and whether client isolation is enabled. Use at least two distinct) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 506.39 Tm (devices for multiplayer claims.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 483.29 Tm (4.2 Measures and instruments) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 465.29 Tm (For each task record completion \(yes/no\), completion time, navigation/control errors, restarts,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 452.19 Tm (deaths, objective counters, and observer notes. Define an error as an unintended action that blocks) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 439.09 Tm (or reverses the task, such as entering the wrong menu, losing steering through touch conflict, or) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 425.99 Tm (failing to reach a goal after a clear attempt. Distinguish network round-trip time from visible delay) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 412.89 Tm (between an input and remote movement. Report sample count, median, range, and missing observations,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 399.79 Tm (not only an average.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 379.69 Tm (After tasks, administer the ten-item SUS using standard wording and scoring [6, 7], then ask about) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 366.59 Tm (steering, button reach, goal clarity, and perceived lag. SUS is subjective and does not replace) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 353.49 Tm (observed task success or performance data. Describe a small classroom sample as exploratory rather) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 340.39 Tm (than generalizing to Android users broadly.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 317.29 Tm (4.3 Experimental procedure) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 299.29 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 299.29 Tm (1. Explain the session, obtain voluntary participation, assign a participant code, and record) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 286.79 Tm (device/context metadata.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 271.29 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 271.29 Tm (2. Ask the player to launch, enter Campaign, identify both Level 1 goals, and complete the) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 258.79 Tm (level or stop at a predeclared time limit. Record time, crowns, player-attributed destroys,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 246.29 Tm (health, stars, errors, and help requests.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 230.79 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 230.79 Tm (3. Ask the player to drive a short route and use Fire or Boost while steering. Record slips,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 218.29 Tm (unintended movement, reach adjustments, and comments.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 202.79 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 202.79 Tm (4. Test progression or a predefined later level in a separate run. Record configuration and) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 190.29 Tm (outcome; do not infer difficulty from one completion.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 174.79 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 174.79 Tm (5. Connect two devices on the same Wi-Fi. Alternate host device across sessions. Join, start,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 162.29 Tm (move, fire, collect, and finish a match. Record connection success, disconnects, visible) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 149.79 Tm (divergence, and latency samples.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 134.29 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 134.29 Tm (6. Administer SUS and brief interview prompts. Preserve anonymized forms and report protocol) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 121.79 Tm (deviations.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 103.29 Tm (4.4 Analysis and ethics) Tj ET
+0.820 0.860 0.890 RG
+0.6 w 58 40 m 541.28 40 l S
+0.350 0.400 0.460 rg
+BT /F1 7.5 Tf 1 0 0 1 58.00 26.00 Tm (Architecture, networking, and usability in a 2D mobile arcade game) Tj ET
+0.350 0.400 0.460 rg
+BT /F2 8 Tf 1 0 0 1 516.28 26.00 Tm (5) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 7983 >>
+stream
+0.880 0.610 0.120 rg
+0 836.89 595.28 5 re f
+0.080 0.150 0.270 rg
+BT /F2 8 Tf 1 0 0 1 58.00 806.89 Tm (CROWN RUSH: ARENA SHOWDOWN) Tj ET
+0.350 0.400 0.460 rg
+BT /F1 8 Tf 1 0 0 1 450.28 806.89 Tm (ITSD 85 | 2026) Tj ET
+0.820 0.860 0.890 RG
+0.6 w 58 797.89 m 541.28 797.89 l S
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 773.89 Tm (Summarize task success as completed tasks divided by attempted tasks. Report completion-time) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 760.79 Tm (median/range, error counts, and SUS scoring with participant count and response completeness. For) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 747.69 Tm (networking, report median, 95th percentile, maximum, packet loss if measured, sampling interval, and) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 734.59 Tm (device roles. Group qualitative comments by recurring issue using anonymized paraphrases.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 721.49 Tm (Participation should be voluntary; explain recording, collect only necessary data, avoid personal) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 708.39 Tm (identifiers in the repository, and follow course and institutional expectations.) Tj ET
+0.080 0.150 0.270 rg
+BT /F2 15.5 Tf 1 0 0 1 58.00 680.29 Tm (5. Results and Discussion) Tj ET
+0.880 0.610 0.120 RG
+1.1 w 58 672.2899999999998 m 541.28 672.2899999999998 l S
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 649.29 Tm (5.1 Verified design findings) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 631.29 Tm (Repository inspection confirms five campaign scenes with increasing crown and car-destruction goals,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 618.19 Tm (shorter time limits, more rivals, and additional hazards. Dual objectives mean crown collection alone) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 605.09 Tm (is insufficient; only player-attributed destroys count. This creates tension between collecting,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 591.99 Tm (combat, and preserving health and time. It may also confuse players if both goals are not visible or) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 578.89 Tm (explained. The observation form explicitly asks whether players understand that both are required.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 558.79 Tm (The movement code combines speed-dependent steering, separated forward/lateral motion, friction, and) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 545.69 Tm (drift grip. Touch input has a joystick dead zone, tracks one touch index, and exposes separate) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 532.59 Tm (Fire/Boost hooks; the testing checklist calls for simultaneous steering and right-side action. These) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 519.49 Tm (establish design intent and testable behavior, not touch accuracy, ergonomic comfort, or a 60 FPS) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 506.39 Tm (result. The 60 FPS checklist item is a target, not a measured benchmark.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 483.29 Tm (5.2 Multiplayer and performance evidence) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 465.29 Tm (The architecture supports a local host and up to three guests and centralizes damage authority. This) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 452.19 Tm (can reduce disagreement over health and elimination, but does not guarantee smooth remote positions.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 439.09 Tm (No latency traces, bandwidth measurements, packet captures, or device matrix appear in the results) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 425.99 Tm (directory. Memory footprint, battery drain, thermal behavior, and sustained frame rate are likewise) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 412.89 Tm (unreported. These outcomes are unavailable rather than negative.) Tj ET
+0.080 0.150 0.270 rg
+58 367.7899999999995 483.28 25 re f
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 1 0 0 1 63.00 377.79 Tm (Question) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 1 0 0 1 174.15 377.79 Tm (Available evidence) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8 Tf 1 0 0 1 362.63 377.79 Tm (Conclusion status) Tj ET
+0.930 0.960 0.980 rg
+58 338.38999999999953 483.28 29.4 re f
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 63.00 355.79 Tm (Campaign difficulty) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 63.00 345.59 Tm (rises?) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 174.15 355.79 Tm (Configured goals, timers, rivals, hazards) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 362.63 355.79 Tm (Design progression verified; player curve) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 362.63 345.59 Tm (untested) Tj ET
+0.820 0.860 0.890 RG
+0.45 w 58 338.38999999999953 m 541.28 338.38999999999953 l S
+1.000 1.000 1.000 rg
+58 308.98999999999955 483.28 29.4 re f
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 63.00 326.39 Tm (Touch controls) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 63.00 316.19 Tm (accurate/comfortable?) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 174.15 326.39 Tm (Input code and blank checklist/forms) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 362.63 326.39 Tm (Not measured) Tj ET
+0.820 0.860 0.890 RG
+0.45 w 58 308.98999999999955 m 541.28 308.98999999999955 l S
+0.930 0.960 0.980 rg
+58 279.5899999999996 483.28 29.4 re f
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 63.00 296.99 Tm (Wi-Fi synchronization) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 63.00 286.79 Tm (faithful?) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 174.15 296.99 Tm (ENet design and blank 2-device protocol) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 362.63 296.99 Tm (Not measured; no latency traces) Tj ET
+0.820 0.860 0.890 RG
+0.45 w 58 279.5899999999996 m 541.28 279.5899999999996 l S
+1.000 1.000 1.000 rg
+58 250.18999999999957 483.28 29.4 re f
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 63.00 267.59 Tm (CPU, memory, battery,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 63.00 257.39 Tm (thermal cost?) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 174.15 267.59 Tm (Configuration and procedural audio) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 362.63 267.59 Tm (Not measured) Tj ET
+0.820 0.860 0.890 RG
+0.45 w 58 250.18999999999957 m 541.28 250.18999999999957 l S
+0.930 0.960 0.980 rg
+58 220.78999999999957 483.28 29.4 re f
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 63.00 238.19 Tm (Save survives force) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 63.00 227.99 Tm (close?) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 174.15 238.19 Tm (ConfigFile use and checklist item) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8 Tf 1 0 0 1 362.63 238.19 Tm (Device validation pending) Tj ET
+0.820 0.860 0.890 RG
+0.45 w 58 220.78999999999957 m 541.28 220.78999999999957 l S
+0.930 0.960 0.980 rg
+58 153.78999999999957 483.28 56 re f
+0.080 0.390 0.620 rg
+58 153.78999999999957 4 56 re f
+0.080 0.150 0.270 rg
+BT /F2 9.2 Tf 1 0 0 1 71.00 192.79 Tm (Interpretation boundary) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 71.00 177.79 Tm (Findings here describe implementation and design from repository inspection. No participant) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 71.00 165.79 Tm (outcomes, SUS scores, device benchmarks, or multiplayer latency measurements are claimed.) Tj ET
+0.080 0.150 0.270 rg
+BT /F2 15.5 Tf 1 0 0 1 58.00 135.79 Tm (6. Challenges and Mitigation Strategies) Tj ET
+0.880 0.610 0.120 RG
+1.1 w 58 127.78999999999957 m 541.28 127.78999999999957 l S
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 104.79 Tm (6.1 Ordering, interpolation, and consistency) Tj ET
+0.820 0.860 0.890 RG
+0.6 w 58 40 m 541.28 40 l S
+0.350 0.400 0.460 rg
+BT /F1 7.5 Tf 1 0 0 1 58.00 26.00 Tm (Architecture, networking, and usability in a 2D mobile arcade game) Tj ET
+0.350 0.400 0.460 rg
+BT /F2 8 Tf 1 0 0 1 516.28 26.00 Tm (6) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 7494 >>
+stream
+0.880 0.610 0.120 rg
+0 836.89 595.28 5 re f
+0.080 0.150 0.270 rg
+BT /F2 8 Tf 1 0 0 1 58.00 806.89 Tm (CROWN RUSH: ARENA SHOWDOWN) Tj ET
+0.350 0.400 0.460 rg
+BT /F1 8 Tf 1 0 0 1 450.28 806.89 Tm (ITSD 85 | 2026) Tj ET
+0.820 0.860 0.890 RG
+0.6 w 58 797.89 m 541.28 797.89 l S
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 773.89 Tm (Realtime motion can tolerate slightly stale updates visually, while damage, collection, elimination,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 760.79 Tm (and match completion need stronger consistency. Document each RPC with authority, transfer mode,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 747.69 Tm (channel, payload, and expected frequency. Measure host and guest behavior under delay and loss,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 734.59 Tm (distinguishing authoritative event replication from visual smoothing. If jitter appears, interpolate) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 721.49 Tm (remote snapshots with a bounded buffer and discard stale sequence numbers. If adding local) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 708.39 Tm (prediction, reconcile the owning vehicle to host-approved state. These are proposed mitigations, not) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 695.29 Tm (claims that packet interpolation has been implemented.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 672.19 Tm (6.2 Orientation, safe areas, and aspect ratios) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 654.19 Tm (The project targets landscape at 1280 x 720 logical pixels with Canvas Items Expand. Physical devices) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 641.09 Tm (vary in aspect ratio, density, cutouts, and system gesture areas. Validate anchors on narrow and tall) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 627.99 Tm (screens and keep critical HUD/buttons within safe areas. If landscape is enforced, verify rotation) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 614.89 Tm (cannot leave a stale layout. Record screenshots and device dimensions. The checklist identifies) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 601.79 Tm (cutout overlap and UI bounds as checks but does not document completed results.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 578.69 Tm (6.3 AI aggression and objective balance) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 560.69 Tm (Rival count and pursuit pressure increase while required eliminations rise. Aggressive pursuit can) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 547.59 Tm (make encounters predictable, but may crowd players and compete with crown collection. Balance should) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 534.49 Tm (use repeated trials and record completion, time remaining, damage, restart count, and objective) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 521.39 Tm (order. If Level 5 is disproportionately unsuccessful, adjust one variable at a time, such as time,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 508.29 Tm (aggression, hazard exposure, or destruction requirement, and repeat with comparable participants.) Tj ET
+0.080 0.150 0.270 rg
+BT /F2 15.5 Tf 1 0 0 1 58.00 480.19 Tm (7. Conclusion and Future Work) Tj ET
+0.880 0.610 0.120 RG
+1.1 w 58 472.1899999999996 m 541.28 472.1899999999996 l S
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 449.19 Tm (7.1 Summary of contributions) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 431.19 Tm (Crown Rush combines a Godot scene architecture, decomposed arcade vehicle motion, touch controls, AI) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 418.09 Tm (campaign progression, two campaign objectives, local ConfigFile persistence, procedural PCM audio,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 404.99 Tm (Endless survival, and 2-4 player LAN play. It is a useful classroom case because it integrates input,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 391.89 Tm (physics, progression, persistence, audio, and networking in inspectable GDScript. The strongest) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 378.79 Tm (contribution evidenced here is the integration and documentation of these systems, paired with an) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 365.69 Tm (evaluation protocol tailored to actual gameplay tasks.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 342.59 Tm (7.2 Classroom recommendations) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 324.59 Tm (Demonstrate the game in stages: explain movement decomposition; compare campaign objectives and level) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 311.49 Tm (configurations; then connect two to four devices over shared Wi-Fi and inspect host/client) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 298.39 Tm (responsibilities. Use identical builds, record device/network conditions, and review the observation) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 285.29 Tm (form before interpreting outcomes. Keep an offline install path because network policy differs) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 272.19 Tm (between classrooms. Treat measurement and debugging as learning objectives, not evidence that the) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.3 Tf 1 0 0 1 58.00 259.09 Tm (prototype has already passed device testing.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 11 Tf 1 0 0 1 58.00 235.99 Tm (7.3 Future work) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 217.99 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 217.99 Tm (Complete a small, ethically appropriate usability study and publish anonymized task data,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 205.49 Tm (device details, SUS scoring, and qualitative themes.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 189.99 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 189.99 Tm (Instrument update rates, message sizes, latency percentiles, packet loss, disconnect recovery,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 177.49 Tm (and remote-state error on two to four devices.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 161.99 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 161.99 Tm (Profile frame time, memory, audio synthesis startup cost, battery use, and thermal behavior on) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 149.49 Tm (representative Android hardware.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 133.99 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 133.99 Tm (Validate save integrity and crash resilience; implement and verify atomic persistence if) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 121.49 Tm (required by reliability goals.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 105.99 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 105.99 Tm (Confirm team roles and asset attribution; replace the debug APK with a release-signed build for) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 93.49 Tm (distribution.) Tj ET
+0.820 0.860 0.890 RG
+0.6 w 58 40 m 541.28 40 l S
+0.350 0.400 0.460 rg
+BT /F1 7.5 Tf 1 0 0 1 58.00 26.00 Tm (Architecture, networking, and usability in a 2D mobile arcade game) Tj ET
+0.350 0.400 0.460 rg
+BT /F2 8 Tf 1 0 0 1 516.28 26.00 Tm (7) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 6597 >>
+stream
+0.880 0.610 0.120 rg
+0 836.89 595.28 5 re f
+0.080 0.150 0.270 rg
+BT /F2 8 Tf 1 0 0 1 58.00 806.89 Tm (CROWN RUSH: ARENA SHOWDOWN) Tj ET
+0.350 0.400 0.460 rg
+BT /F1 8 Tf 1 0 0 1 450.28 806.89 Tm (ITSD 85 | 2026) Tj ET
+0.820 0.860 0.890 RG
+0.6 w 58 797.89 m 541.28 797.89 l S
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 773.89 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 773.89 Tm (Consider global matchmaking, Bluetooth peer discovery, and vehicle customization after local) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 761.39 Tm (networking and usability are measured.) Tj ET
+0.080 0.150 0.270 rg
+BT /F2 15.5 Tf 1 0 0 1 58.00 737.89 Tm (References) Tj ET
+0.880 0.610 0.120 RG
+1.1 w 58 729.89 m 541.28 729.89 l S
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 709.89 Tm ([1] Godot Engine contributors. \(2026\). High-level multiplayer \(Godot Engine 4.7 documentation\).) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 697.39 Tm (https://docs.godotengine.org/en/4.7/tutorials/networking/high_level_multiplayer.html \(accessed) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 684.89 Tm (November 10, 2026\).) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 665.39 Tm ([2] International Organization for Standardization. \(2018\). ISO 9241-11:2018, Ergonomics of) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 652.89 Tm (human-system interaction - Part 11: Usability: Definitions and concepts.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 640.39 Tm (https://www.iso.org/standard/63500.html.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 620.89 Tm ([3] Wang, A. I., et al. \(2008\). Issues related to mobile multiplayer real-time games over) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 608.39 Tm (wireless networks. 2008 International Symposium on Collaborative Technologies and Systems.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 595.89 Tm (https://doi.org/10.1109/CTS.2008.4543937.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 576.39 Tm ([4] Wang, A. I., et al. \(2009\). Experiences from implementing a mobile multiplayer real-time) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 563.89 Tm (game for wireless networks with high latency. International Journal of Computer Games) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 551.39 Tm (Technology, 2009, Article 530367. https://doi.org/10.1155/2009/530367.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 531.89 Tm ([5] Silva, L. F., et al. \(2021\). Mobili: Development and use of a usability checklist for mobile) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 519.39 Tm (games and applications. Proceedings of the XIX Brazilian Symposium on Software Quality.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 506.89 Tm (https://doi.org/10.1145/3439961.3439994.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 487.39 Tm ([6] Brooke, J. \(1996\). SUS: A quick and dirty usability scale. In P. W. Jordan et al. \(Eds.\),) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 474.89 Tm (Usability evaluation in industry \(pp. 189-194\). Taylor & Francis.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 455.39 Tm ([7] Lewis, J. R. \(2018\). The System Usability Scale: Past, present, and future. International) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 442.89 Tm (Journal of Human-Computer Interaction, 34\(7\), 577-590.) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 66.00 430.39 Tm (https://doi.org/10.1080/10447318.2018.1455307.) Tj ET
+0.080 0.150 0.270 rg
+BT /F2 15.5 Tf 1 0 0 1 58.00 402.89 Tm (Appendix A. Data Collection Checklist) Tj ET
+0.880 0.610 0.120 RG
+1.1 w 58 394.89 m 541.28 394.89 l S
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 374.89 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 374.89 Tm (Participant code, voluntary participation, dominant hand, mobile-game experience, and session) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 362.39 Tm (date.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 346.89 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 346.89 Tm (Device model, Android version, screen size/resolution, orientation, refresh rate, and) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 334.39 Tm (host/guest role.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 318.89 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 318.89 Tm (Campaign completion, elapsed time, crowns, player-attributed destroys, remaining health/time,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 306.39 Tm (stars, errors, restarts, and help.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 290.89 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 290.89 Tm (Thumb reach, dead-zone behavior, simultaneous steering/button action, unintended input, and) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 278.39 Tm (comments.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 262.89 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 262.89 Tm (Network connection, lobby wait, disconnects, timestamped latency samples, visible divergence,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 250.39 Tm (and Wi-Fi conditions.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 234.89 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 234.89 Tm (SUS responses and valid score calculation, missing items, and anonymized interview notes.) Tj ET
+0.080 0.390 0.620 rg
+BT /F2 9.3 Tf 1 0 0 1 61.00 219.39 Tm (- ) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 219.39 Tm (Performance: temperature before/after, battery percentage/duration, frame-time/FPS method,) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 9.1 Tf 1 0 0 1 75.00 206.89 Tm (memory method, scene, and run length.) Tj ET
+0.930 0.960 0.980 rg
+58 135.39 483.28 56 re f
+0.080 0.390 0.620 rg
+58 135.39 4 56 re f
+0.080 0.150 0.270 rg
+BT /F2 9.2 Tf 1 0 0 1 71.00 174.39 Tm (Reporting rule) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 71.00 159.39 Tm (For every number, state participant/device count, measurement procedure, unit, and missing) Tj ET
+0.120 0.150 0.190 rg
+BT /F1 8.6 Tf 1 0 0 1 71.00 147.39 Tm (data. Label observed outcomes, estimates, and implementation facts separately.) Tj ET
+0.820 0.860 0.890 RG
+0.6 w 58 40 m 541.28 40 l S
+0.350 0.400 0.460 rg
+BT /F1 7.5 Tf 1 0 0 1 58.00 26.00 Tm (Architecture, networking, and usability in a 2D mobile arcade game) Tj ET
+0.350 0.400 0.460 rg
+BT /F2 8 Tf 1 0 0 1 516.28 26.00 Tm (8) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 19 0 R >>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000000017 00000 n 
+0000000066 00000 n 
+0000000171 00000 n 
+0000000268 00000 n 
+0000000370 00000 n 
+0000001643 00000 n 
+0000001785 00000 n 
+0000009124 00000 n 
+0000009266 00000 n 
+0000016924 00000 n 
+0000017067 00000 n 
+0000026489 00000 n 
+0000026633 00000 n 
+0000034184 00000 n 
+0000034328 00000 n 
+0000042363 00000 n 
+0000042507 00000 n 
+0000050053 00000 n 
+0000050197 00000 n 
+0000056846 00000 n 
+trailer
+<< /Size 21 /Root 1 0 R /Info << /Title (Crown Rush Research Paper) /Author (Rod Andro Cutillar) /Subject (Architecture networking and usability in a 2D mobile arcade game) >> >>
+startxref
+56990
+%%EOF
