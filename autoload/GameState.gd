@@ -161,7 +161,7 @@ func record_campaign_result(level_idx: int, won: bool, crowns: int, cars_destroy
 	return last_result
 
 ## Record online multiplayer match result
-func record_online_result(won: bool, is_draw: bool, player_crowns: int, opponent_crowns: int, reason: String = "", scores: Dictionary = {}, local_peer_id: int = 1, winner_peer_id: int = 0) -> Dictionary:
+func record_online_result(won: bool, is_draw: bool, player_crowns: int, opponent_crowns: int, reason: String = "", scores: Dictionary = {}, local_peer_id: int = 1, winner_peer_id: int = 0, player_names: Dictionary = {}) -> Dictionary:
 	last_result = {
 		"won": won,
 		"is_draw": is_draw,
@@ -175,6 +175,7 @@ func record_online_result(won: bool, is_draw: bool, player_crowns: int, opponent
 		"is_online": true,
 		"is_endless": false,
 		"scores": scores.duplicate(true),
+		"player_names": player_names.duplicate(true),
 		"local_peer_id": local_peer_id,
 		"player_crowns": player_crowns,
 		"opponent_crowns": opponent_crowns

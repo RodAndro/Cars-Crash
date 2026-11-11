@@ -8,6 +8,7 @@ class_name OnlineArena
 @export var match_duration: float = 90.0
 @export var min_crowns: int = 14
 @export var arena_bounds: Rect2 = Rect2(-1100, -750, 2200, 1500)
+const CROWN_SNAPSHOT_INTERVAL: float = 1.0
 
 var time_left: float = 90.0
 var is_match_active: bool = false
@@ -15,11 +16,6 @@ var is_match_active: bool = false
 var local_car: PlayerCar = null
 var local_peer_id: int = 1
 var player_cars: Dictionary = {}
-var opponent_skins: Array[Texture2D] = [
-	preload("res://assets/art/enemy_car_purple.svg"),
-	preload("res://assets/art/enemy_car_orange.svg"),
-	preload("res://assets/art/enemy_car_green.svg")
-]
 
 # Preloaded scenes
 var player_scene: PackedScene = preload("res://scenes/actors/PlayerCar.tscn")
@@ -32,6 +28,7 @@ var network_crowns: Dictionary = {} # id -> Crown node
 var network_mystery_boxes: Dictionary = {} # id -> MysteryBox node
 var next_fire_time_by_peer: Dictionary = {}
 var remote_car_states: Dictionary = {}
+var crown_snapshot_timer: float = 0.0
 
 @onready var hud: GameHUD = $HUD
 @onready var player_spawns: Array[Marker2D] = [$HostSpawn, $GuestSpawn, $PlayerSpawn3, $PlayerSpawn4]
@@ -45,6 +42,7 @@ func _ready() -> void:
 	Net.match_disconnected.connect(_on_remote_player_disconnected)
 	Net.peer_left.connect(_on_peer_left)
 	Net.player_names_updated.connect(_on_player_names_updated)
+	Net.player_skins_updated.connect(_on_player_skins_updated)
 	var tire_trail_layer: Node2D = Node2D.new()
 	tire_trail_layer.name = "TireTrailLayer"
 	add_child(tire_trail_layer)
@@ -55,8 +53,6 @@ func _ready() -> void:
 	if multiplayer.is_server():
 		# Host spawns initial crowns and broadcasts them
 		_host_spawn_initial_crowns()
-	else:
-		call_deferred("_request_crown_snapshot")
 		
 	# Wire HUD
 	hud.setup_hud(local_car, 999, true)
@@ -89,9 +85,8 @@ func _spawn_multiplayer_cars() -> void:
 			if remote_camera:
 				remote_camera.enabled = false
 			var car_sprite: Sprite2D = car.get_node_or_null("Sprite2D") as Sprite2D
-			var skin_index: int = (peer_id - 2) % opponent_skins.size()
-			if car_sprite and skin_index >= 0:
-				car_sprite.texture = opponent_skins[skin_index]
+			if car_sprite and Net.player_skins.has(peer_id):
+				car_sprite.texture = GameState.VEHICLE_SKIN_TEXTURES[int(Net.player_skins[peer_id])]
 
 	if is_instance_valid(local_car):
 		local_car.crowns_changed.connect(_on_local_car_crowns_changed)
@@ -100,6 +95,11 @@ func _physics_process(delta: float) -> void:
 	if not is_match_active:
 		return
 	_apply_remote_car_states(delta)
+	if not multiplayer.is_server():
+		crown_snapshot_timer -= delta
+		if crown_snapshot_timer <= 0.0:
+			_request_crown_snapshot()
+			crown_snapshot_timer = CROWN_SNAPSHOT_INTERVAL
 		
 	# Broadcast local car transform to remote peer
 	if is_instance_valid(local_car):
@@ -142,8 +142,18 @@ func rpc_request_crown_snapshot() -> void:
 
 @rpc("authority", "call_remote", "reliable")
 func rpc_sync_crown_snapshot(snapshot: Dictionary) -> void:
+	var snapshot_ids: Dictionary = {}
 	for crown_id in snapshot:
-		_ensure_network_crown(int(crown_id), snapshot[crown_id])
+		var network_id: int = int(crown_id)
+		snapshot_ids[network_id] = true
+		_ensure_network_crown(network_id, snapshot[crown_id])
+	for crown_id in network_crowns.keys():
+		if snapshot_ids.has(int(crown_id)):
+			continue
+		var stale_crown: Node = network_crowns[crown_id]
+		network_crowns.erase(crown_id)
+		if is_instance_valid(stale_crown):
+			stale_crown.queue_free()
 
 @rpc("any_peer", "call_remote", "unreliable_ordered")
 func rpc_submit_car_state(peer_id: int, pos: Vector2, rot: float, vel: Vector2) -> void:
@@ -376,6 +386,9 @@ func _host_conclude_match(survivor_peer_id: int = 0) -> void:
 @rpc("authority", "call_local", "reliable")
 func rpc_match_finished(scores: Dictionary, winner_peer_id: int, is_draw: bool, reason: String) -> void:
 	is_match_active = false
+	Net.is_match_started = false
+	if multiplayer.is_server():
+		Net.reset_player_readiness()
 	var my_crowns: int = int(scores.get(local_peer_id, 0))
 	var opp_crowns: int = 0
 	for peer_id in scores:
@@ -383,11 +396,10 @@ func rpc_match_finished(scores: Dictionary, winner_peer_id: int, is_draw: bool, 
 			opp_crowns = maxi(opp_crowns, int(scores[peer_id]))
 	var i_won: bool = not is_draw and winner_peer_id == local_peer_id
 	
-	GameState.record_online_result(i_won, is_draw, my_crowns, opp_crowns, reason, scores, local_peer_id, winner_peer_id)
+	GameState.record_online_result(i_won, is_draw, my_crowns, opp_crowns, reason, scores, local_peer_id, winner_peer_id, Net.player_names)
 	
 	var timer: SceneTreeTimer = get_tree().create_timer(1.2)
 	timer.timeout.connect(func():
-		Net.disconnect_match()
 		SceneTransitions.change_to("res://scenes/ui/Result.tscn")
 	)
 
@@ -416,9 +428,45 @@ func _on_player_names_updated(names: Dictionary) -> void:
 	if hud:
 		hud.setup_online_players(Net.get_active_player_ids(), local_peer_id, names)
 
+func _on_player_skins_updated(skins: Dictionary) -> void:
+	for peer_id in skins:
+		var peer_id_int: int = int(peer_id)
+		if peer_id_int == local_peer_id or not player_cars.has(peer_id_int):
+			continue
+		var car: PlayerCar = player_cars[peer_id_int] as PlayerCar
+		var car_sprite: Sprite2D = car.get_node_or_null("Sprite2D") as Sprite2D
+		if is_instance_valid(car_sprite):
+			var skin_index: int = clampi(int(skins[peer_id]), 0, GameState.VEHICLE_SKIN_TEXTURES.size() - 1)
+			car_sprite.texture = GameState.VEHICLE_SKIN_TEXTURES[skin_index]
+
 func _on_pause_requested() -> void:
 	var pause_menu: Node = pause_menu_scene.instantiate()
 	add_child(pause_menu)
+
+func request_return_to_lobby() -> void:
+	if not is_match_active:
+		return
+	if multiplayer.is_server():
+		Net.reset_player_readiness()
+		rpc("rpc_return_to_lobby")
+	else:
+		rpc_id(1, "rpc_request_return_to_lobby")
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_request_return_to_lobby() -> void:
+	if not multiplayer.is_server():
+		return
+	var sender_id: int = multiplayer.get_remote_sender_id()
+	if not Net.get_active_player_ids().has(sender_id):
+		return
+	Net.reset_player_readiness()
+	rpc("rpc_return_to_lobby")
+
+@rpc("authority", "call_local", "reliable")
+func rpc_return_to_lobby() -> void:
+	is_match_active = false
+	Net.is_match_started = false
+	SceneTransitions.change_to("res://scenes/ui/Lobby.tscn")
 
 func _spawn_online_mystery_boxes() -> void:
 	var positions: Array[Vector2] = [

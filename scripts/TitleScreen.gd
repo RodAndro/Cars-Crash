@@ -15,9 +15,10 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_sync_particle_bounds)
 	
 	# Gentle hovering animation for showcase vehicle
+	var car_rest_y: float = car_sprite.position.y
 	var car_tween: Tween = create_tween().set_loops()
-	car_tween.tween_property(car_sprite, "position:y", -18.0, 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	car_tween.tween_property(car_sprite, "position:y", -8.0, 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	car_tween.tween_property(car_sprite, "position:y", car_rest_y - 30.0, 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	car_tween.tween_property(car_sprite, "position:y", car_rest_y - 20.0, 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	
 	AudioManager.start_music()
 

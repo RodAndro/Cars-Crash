@@ -66,7 +66,10 @@ func _populate_results() -> void:
 		cars_value_label.visible = false
 		next_level_btn.visible = false
 		var is_draw: bool = res.get("is_draw", false)
-		var result_summary: String = reason if not reason.is_empty() else "MATCH FINISHED!"
+		var player_names: Dictionary = res.get("player_names", {})
+		var winner_peer_id: int = int(res.get("winner_peer_id", 0))
+		var winner_name: String = str(player_names.get(winner_peer_id, "Player " + str(winner_peer_id)))
+		var result_summary: String = "MATCH FINISHED!" if is_draw else winner_name + " WINS!"
 		
 		if is_draw:
 			title_label.text = "IT'S A DRAW!"
@@ -82,9 +85,8 @@ func _populate_results() -> void:
 		var peer_ids: Array = scores.keys()
 		peer_ids.sort_custom(func(first_id, second_id): return int(scores[first_id]) > int(scores[second_id]))
 		var standings: PackedStringArray = []
-		var local_peer_id: int = int(res.get("local_peer_id", 1))
 		for peer_id in peer_ids:
-			var player_label: String = "YOU" if int(peer_id) == local_peer_id else "P" + str(peer_id)
+			var player_label: String = str(player_names.get(peer_id, "Player " + str(peer_id)))
 			standings.append(player_label + " " + str(scores[peer_id]))
 		reason_label.text = result_summary + "\nFinal standings: " + "  |  ".join(standings)
 		crowns_value_label.text = str(crowns)
@@ -178,6 +180,7 @@ func _on_next_level_pressed() -> void:
 
 func _on_main_menu_pressed() -> void:
 	AudioManager.play_click()
+	Net.disconnect_match()
 	GameState.is_endless_mode = false
 	GameState.is_online_match = false
 	SceneTransitions.change_to("res://scenes/ui/MainMenu.tscn")

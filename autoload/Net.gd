@@ -16,6 +16,8 @@ var local_peer_id: int = 1
 var host_ip: String = ""
 var player_peer_ids: Array[int] = []
 var player_names: Dictionary = {}
+var player_skins: Dictionary = {}
+var player_ready: Dictionary = {}
 var is_match_started: bool = false
 
 # Signals for UI and Gameplay handlers
@@ -28,6 +30,8 @@ signal match_disconnected(reason: String)
 signal match_start_requested
 signal lobby_updated(player_ids: Array[int])
 signal player_names_updated(names: Dictionary)
+signal player_skins_updated(skins: Dictionary)
+signal player_readiness_updated(ready_states: Dictionary)
 
 func _ready() -> void:
 	# Connect to Godot multiplayer signals
@@ -53,6 +57,8 @@ func host_game(port: int = DEFAULT_PORT) -> Error:
 	opponent_peer_id = 0
 	player_peer_ids = [1]
 	player_names = {1: _normalized_player_name(GameState.player_name, 1)}
+	player_skins = {1: GameState.selected_vehicle_skin}
+	player_ready = {1: true}
 	is_match_started = false
 	
 	var ips: Array[String] = get_local_ip_addresses()
@@ -95,6 +101,8 @@ func disconnect_match(reason: String = "") -> void:
 	local_peer_id = 1
 	player_peer_ids.clear()
 	player_names.clear()
+	player_skins.clear()
+	player_ready.clear()
 	is_match_started = false
 	
 	if was_connected and not reason.is_empty():
@@ -129,11 +137,51 @@ func get_active_player_ids() -> Array[int]:
 	return ids
 
 func request_start_match() -> bool:
-	if not is_host or is_match_started or player_peer_ids.size() < 2 or player_peer_ids.size() > MAX_PLAYERS:
+	if not is_host or is_match_started or player_peer_ids.size() < 2 or player_peer_ids.size() > MAX_PLAYERS or not has_skin_for_each_player() or not are_all_players_ready():
 		return false
 	is_match_started = true
+	rpc("rpc_sync_player_skins", player_skins)
 	rpc("rpc_start_match")
 	return true
+
+func has_skin_for_each_player() -> bool:
+	for peer_id in player_peer_ids:
+		if not player_skins.has(peer_id):
+			return false
+	return true
+
+func are_all_players_ready() -> bool:
+	_ensure_host_ready()
+	for peer_id in player_peer_ids:
+		if not bool(player_ready.get(peer_id, false)):
+			return false
+	return true
+
+func get_ready_player_count() -> int:
+	_ensure_host_ready()
+	var ready_count: int = 0
+	for peer_id in player_peer_ids:
+		if bool(player_ready.get(peer_id, false)):
+			ready_count += 1
+	return ready_count
+
+func _ensure_host_ready() -> void:
+	if player_peer_ids.has(1):
+		player_ready[1] = true
+
+func set_local_player_ready(is_ready: bool) -> void:
+	if not is_connected_to_match or is_host:
+		return
+	player_ready[local_peer_id] = is_ready
+	emit_signal("player_readiness_updated", player_ready.duplicate())
+	rpc_id(1, "rpc_set_player_ready", local_peer_id, is_ready)
+
+func reset_player_readiness() -> void:
+	if not is_host:
+		return
+	for peer_id in player_peer_ids:
+		player_ready[peer_id] = peer_id == 1
+	_broadcast_player_readiness()
 
 # --- Godot Multiplayer Signal Callbacks ---
 
@@ -144,21 +192,29 @@ func _on_peer_connected(id: int) -> void:
 	if not player_peer_ids.has(id):
 		player_peer_ids.append(id)
 		player_peer_ids.sort()
+	player_ready[id] = false
+	player_ready[1] = true
 	_update_primary_opponent_peer_id()
 	is_connected_to_match = player_peer_ids.size() > 1
 	emit_signal("peer_joined", id)
 	if is_host:
 		rpc("rpc_sync_lobby_players", get_active_player_ids())
+		_broadcast_player_readiness()
 	emit_signal("lobby_updated", get_active_player_ids())
 
 func _on_peer_disconnected(id: int) -> void:
 	if player_peer_ids.has(id):
 		player_peer_ids.erase(id)
+		player_names.erase(id)
+		player_skins.erase(id)
+		player_ready.erase(id)
 	_update_primary_opponent_peer_id()
 	emit_signal("peer_left", id)
 	emit_signal("lobby_updated", get_active_player_ids())
 	if is_host:
 		rpc("rpc_sync_lobby_players", get_active_player_ids())
+		_broadcast_player_skins()
+		_broadcast_player_readiness()
 	if is_match_started and player_peer_ids.size() < 2:
 		disconnect_match("Not enough players remain to continue the match.")
 
@@ -167,10 +223,16 @@ func _on_connected_to_server() -> void:
 	player_peer_ids = [1, local_peer_id]
 	player_peer_ids.sort()
 	player_names[local_peer_id] = _normalized_player_name(GameState.player_name, local_peer_id)
+	player_skins[local_peer_id] = GameState.selected_vehicle_skin
+	player_ready[local_peer_id] = false
+	player_ready[1] = true
 	_update_primary_opponent_peer_id()
 	is_connected_to_match = true
 	emit_signal("player_names_updated", player_names.duplicate())
-	rpc_id(1, "rpc_submit_player_name", local_peer_id, GameState.player_name)
+	emit_signal("player_skins_updated", player_skins.duplicate())
+	rpc_id(1, "rpc_submit_player_name", local_peer_id, GameState.player_name, GameState.selected_vehicle_skin)
+	emit_signal("player_readiness_updated", player_ready.duplicate())
+	rpc_id(1, "rpc_set_player_ready", local_peer_id, false)
 	emit_signal("connected_ok")
 	emit_signal("lobby_updated", get_active_player_ids())
 
@@ -197,19 +259,50 @@ func _broadcast_player_names() -> void:
 	emit_signal("player_names_updated", player_names.duplicate())
 	rpc("rpc_sync_player_names", player_names)
 
+func _broadcast_player_skins() -> void:
+	emit_signal("player_skins_updated", player_skins.duplicate())
+	rpc("rpc_sync_player_skins", player_skins)
+
+func _broadcast_player_readiness() -> void:
+	_ensure_host_ready()
+	emit_signal("player_readiness_updated", player_ready.duplicate())
+	rpc("rpc_sync_player_readiness", player_ready)
+
 # --- Remote Procedure Calls ---
 
 @rpc("any_peer", "call_remote", "reliable")
-func rpc_submit_player_name(peer_id: int, candidate: String) -> void:
+func rpc_submit_player_name(peer_id: int, candidate: String, skin_index: int) -> void:
 	if not multiplayer.is_server() or multiplayer.get_remote_sender_id() != peer_id:
 		return
+	if not player_peer_ids.has(peer_id):
+		return
 	player_names[peer_id] = _normalized_player_name(candidate, peer_id)
+	player_skins[peer_id] = clampi(skin_index, 0, GameState.VEHICLE_SKIN_TEXTURES.size() - 1)
 	_broadcast_player_names()
+	_broadcast_player_skins()
 
 @rpc("authority", "call_remote", "reliable")
 func rpc_sync_player_names(names: Dictionary) -> void:
 	player_names = names.duplicate()
 	emit_signal("player_names_updated", player_names.duplicate())
+
+@rpc("authority", "call_remote", "reliable")
+func rpc_sync_player_skins(skins: Dictionary) -> void:
+	player_skins = skins.duplicate()
+	emit_signal("player_skins_updated", player_skins.duplicate())
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_set_player_ready(peer_id: int, is_ready: bool) -> void:
+	if not multiplayer.is_server() or multiplayer.get_remote_sender_id() != peer_id or peer_id == 1 or not player_peer_ids.has(peer_id):
+		return
+	player_ready[peer_id] = is_ready
+	_broadcast_player_readiness()
+
+@rpc("authority", "call_remote", "reliable")
+func rpc_sync_player_readiness(ready_states: Dictionary) -> void:
+	player_ready = ready_states.duplicate()
+	_ensure_host_ready()
+	emit_signal("player_readiness_updated", player_ready.duplicate())
 
 @rpc("authority", "call_remote", "reliable")
 func rpc_sync_lobby_players(peer_ids: Array[int]) -> void:
